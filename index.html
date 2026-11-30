@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LoveCodePlay — Инди AI-лаборатория Анны Головиной</title>
+    <title>LoveCodePlay — Открытая инди AI-лаборатория</title>
     <meta name="description" content="Открытая инди AI-лаборатория: бережные цифровые продукты, терапевтические сказки, детские тренажёры и инструменты самопомощи.">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232E6F6B'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='central' text-anchor='middle' fill='%23FFFFFF' font-family='Inter,system-ui,-apple-system,sans-serif' font-weight='800' font-size='34'%3EL%3C/text%3E%3C/svg%3E">
 
@@ -141,9 +141,9 @@
                         Привет! Я продакт-менеджер (ex-Kaspersky), 15 лет в IT, женщина и мама. Все инструменты в этой лаборатории я создаю из своих реальных потребностей: от детских истерик, устного счёта и кибербезопасности до женского здоровья, бережного взросления и самопомощи при выгорании. Тестируйте живые MVP, читайте разборы и голосуйте огоньком <strong>«🔥 +1»</strong> за то, что близко вам.
                     </p>
                     <div class="flex flex-wrap items-center gap-3">
-                        <a href="#catalog-section" class="px-6 py-3.5 rounded-xl bg-primary text-white font-semibold text-sm shadow-xs transition">
+                        <button type="button" onclick="scrollToSection('catalog-section')" class="px-6 py-3.5 rounded-xl bg-primary text-white font-semibold text-sm shadow-xs transition">
                             Смотреть все <span class="js-total-projects">11</span> проектов
-                        </a>
+                        </button>
                         <button onclick="navigateTo('/blog')" class="px-6 py-3.5 rounded-xl bg-white border border-[#CBE0DE] text-[#1E2928] hover:bg-[#F7FAFA] font-semibold text-sm transition flex items-center gap-2">
                             <span>Читать блог и разборы</span>
                             <i data-lucide="arrow-right" class="w-4 h-4 text-primary"></i>
@@ -165,24 +165,24 @@
                     </div>
                 </div>
 
-                <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-8">
-                    <button onclick="setHomeFilter('all')" id="filter-all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-primary text-white whitespace-nowrap transition shrink-0">
-                        Все проекты (<span class="js-total-projects">11</span>)
+                <div class="flex flex-wrap items-center gap-2 mb-8">
+                    <button onclick="setHomeFilter('all')" id="filter-all" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-primary text-white whitespace-nowrap transition">
+                        Все (<span class="js-total-projects">11</span>)
                     </button>
-                    <button onclick="setHomeFilter('mvp')" id="filter-mvp" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-[#CBE0DE] text-[#1E2928] hover:bg-tint whitespace-nowrap transition shrink-0">
+                    <button onclick="setHomeFilter('mvp')" id="filter-mvp" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-[#CBE0DE] text-[#1E2928] hover:bg-tint whitespace-nowrap transition">
                         🟢 Живые MVP (<span class="js-mvp-projects">4</span>)
                     </button>
-                    <button onclick="setHomeFilter('concept')" id="filter-concept" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-[#CBE0DE] text-[#1E2928] hover:bg-tint whitespace-nowrap transition shrink-0">
-                        🟡 Концепты и сбор заявок (<span class="js-concept-projects">7</span>)
+                    <button onclick="setHomeFilter('concept')" id="filter-concept" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-[#CBE0DE] text-[#1E2928] hover:bg-tint whitespace-nowrap transition">
+                        🟡 Концепты (<span class="js-concept-projects">7</span>)
                     </button>
-                    <button onclick="setHomeFilter('kids')" id="filter-kids" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-[#CBE0DE] text-[#1E2928] hover:bg-tint whitespace-nowrap transition shrink-0">
+                    <button onclick="setHomeFilter('kids')" id="filter-kids" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-[#CBE0DE] text-[#1E2928] hover:bg-tint whitespace-nowrap transition">
                         Детям и EdTech
                     </button>
-                    <button onclick="setHomeFilter('psy')" id="filter-psy" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-[#CBE0DE] text-[#1E2928] hover:bg-tint whitespace-nowrap transition shrink-0">
-                        Психология, КПТ и Женское здоровье
+                    <button onclick="setHomeFilter('psy')" id="filter-psy" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-[#CBE0DE] text-[#1E2928] hover:bg-tint whitespace-nowrap transition">
+                        Психология и здоровье
                     </button>
-                    <button onclick="setHomeFilter('pm')" id="filter-pm" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-[#CBE0DE] text-[#1E2928] hover:bg-tint whitespace-nowrap transition shrink-0">
-                        Для продактов и Творчество
+                    <button onclick="setHomeFilter('pm')" id="filter-pm" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-[#CBE0DE] text-[#1E2928] hover:bg-tint whitespace-nowrap transition">
+                        Продактам и творчество
                     </button>
                 </div>
 
@@ -605,7 +605,7 @@
                     <div class="flex items-center gap-2.5 whitespace-nowrap select-none">
                         <div onclick="handleSecretAdminLogoClick()" class="w-7 h-7 rounded-lg bg-primary text-white flex items-center justify-center font-bold text-xs cursor-default">L</div>
                         <span class="font-extrabold text-sm text-[#1E2928]">LoveCodePlay.ru</span>
-                        <span class="text-xs text-[#5A6E6C]">— Инди AI-лаборатория Анны Головиной</span>
+                        <span class="text-xs text-[#5A6E6C]">— Открытая инди AI-лаборатория</span>
                     </div>
                     <p class="text-xs text-[#5A6E6C] max-w-md leading-relaxed">
                         Авторские AI-инструменты, тренажёры и бережные цифровые продукты для детей, родителей и самопомощи. Связь: <a href="mailto:lovecodeplay@gmail.com" class="text-primary hover:underline">lovecodeplay@gmail.com</a>
@@ -657,7 +657,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const CUSTOM_FIREBASE_CONFIG = {
             apiKey: "AIzaSyAYX-9upgJPyMahMlYwG4rGQlWHIn3bSyg",
@@ -738,7 +738,7 @@
             },
             {
                 id: 'perimenopause-guide', slug: 'perimenopause-guide', title: 'Бережный гид по женскому здоровью: дочкам-подросткам и мамам 30+', shortTitle: 'Женское здоровье (Подростки и 30+)',
-                status: 'concept', category: 'psy', categoryLabel: 'Женское здоровье и Психология',
+                status: 'concept', category: 'psy', categoryLabel: 'Женское здоровье',
                 mvpUrl: '', secondaryUrl: '', baseSignals: 31,
                 tagline: 'Обучающий AI-навигатор в двух треках: бережная инструкция к взрослению для девочек-подростков и спокойная подготовка к перименопаузе для женщин 30+.',
                 problemTitle: 'Почему и растущим дочкам, и мамам нужна честная, спокойная инструкция к переменам тела',
@@ -777,7 +777,7 @@
             },
             {
                 id: 'vibe-coding-pm', slug: 'vibe-coding-pm', title: 'Инструменты Вайб-кодинга для продактов', shortTitle: 'Вайб-кодинг для PM',
-                status: 'concept', category: 'pm', categoryLabel: 'Для продактов и Творчество',
+                status: 'concept', category: 'pm', categoryLabel: 'Продактам и PM',
                 mvpUrl: '', secondaryUrl: '', baseSignals: 31,
                 tagline: 'Набор промптов, архитектурных шаблонов и пайплайнов для продакт-менеджеров: как проверять гипотезы живыми прототипами за вечер.',
                 problemTitle: 'От идеи в голове до работающего MVP и SEO-лендинга за 2 часа',
@@ -803,7 +803,7 @@
             },
             {
                 id: 'vintage-photo-coloring', slug: 'vintage-photo-coloring', title: 'Бережная реставрация архивных фото и кастомные раскраски', shortTitle: 'Реставрация фото и раскраски',
-                status: 'concept', category: 'pm', categoryLabel: 'Для продактов и Творчество',
+                status: 'concept', category: 'pm', categoryLabel: 'Творчество',
                 mvpUrl: '', secondaryUrl: '', baseSignals: 25,
                 tagline: 'ИИ-восстановление архивных монохромных и сепия-снимков без потери сходства + генератор авторских лайн-арт раскрасок для печати.',
                 problemTitle: 'Сохранить подлинные черты лица и теплоту семейного архива',
@@ -1054,16 +1054,17 @@
         let currentBlogFilter = 'all';
         let selectedGtmProjectId = PROJECTS_DATA[0].id;
         let selectedEmailProjectId = PROJECTS_DATA[0].id;
-        let webhookUrl = '';
+        let webhookUrl = localStorage.getItem('lcp_webhook_url') || '';
 
         let leadsCollectionData = [];
         let analyticsEventsData = [];
         let dynamicCmsItems = [];
         let customArticleBodies = {};
+        let currentProjectSlug = null;
         let currentArticlePostId = null;
         let currentVideoModalPostId = null;
         let isInternalHashUpdate = false;
-        let votedProjectsSet = new Set();
+        let votedProjectsSet = new Set(JSON.parse(localStorage.getItem('lcp_voted_projects') || '[]'));
         let gtmState = buildDefaultGtmState();
 
         let isOwnerSessionClaimed = localStorage.getItem('lcp_owner_claimed') === 'true';
@@ -1200,6 +1201,10 @@
             if (dd) dd.classList.toggle('hidden');
         };
 
+        window.toggleMobileMenu = function() {
+            document.getElementById('mobile-nav')?.classList.toggle('hidden');
+        };
+
         document.addEventListener('click', (e) => {
             const wrap = document.getElementById('projects-dropdown-wrap');
             const dd = document.getElementById('header-projects-dropdown');
@@ -1233,36 +1238,61 @@
             window.location.hash = targetHash;
         }
 
+        window.scrollToSection = function(sectionId) {
+            const el = document.getElementById(sectionId);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+
         window.navigateTo = function(rawRoute, options = {}) {
             const route = normalizeIncomingRoute(rawRoute);
-            const views = ['view-home', 'view-project', 'view-tales-hub', 'view-blog', 'view-article', 'view-legal', 'view-admin'];
-            views.forEach(id => document.getElementById(id)?.classList.add('hidden'));
-            const pubHeader = document.getElementById('public-header');
-            if (pubHeader) pubHeader.classList.remove('hidden');
+            ['view-home', 'view-project', 'view-tales-hub', 'view-blog', 'view-article', 'view-legal', 'view-admin'].forEach(id => {
+                document.getElementById(id)?.classList.add('hidden');
+            });
             document.getElementById('header-projects-dropdown')?.classList.add('hidden');
+            currentProjectSlug = null;
+            currentArticlePostId = null;
 
-            const topicSlug = route.replace(/^\//, '');
+            const topicSlug = route.slice(1);
 
             if (route === '/admin') {
-                if (pubHeader) pubHeader.classList.add('hidden');
                 document.getElementById('view-admin')?.classList.remove('hidden');
                 syncBrowserHash('#/admin', options);
-                updateSeoMeta('/admin — LoveCodePlay HQ', '');
-                if (isOwnerSessionClaimed) {
-                    document.getElementById('admin-auth-gate')?.classList.add('hidden');
-                    document.getElementById('admin-protected-body')?.classList.remove('hidden');
-                }
-                renderAdminHQ();
-            } else if (route === '/tariffs' || route === '/gift' || route === '/sample-tale' || TALES_TOPICS[topicSlug]) {
+                updateSeoMeta('/admin — LoveCodePlay HQ', 'Внутренняя панель управления LoveCodePlay');
+                renderAdminDashboard();
+            } else if (route.startsWith('/project/')) {
+                const slug = route.replace('/project/', '');
+                const proj = PROJECTS_DATA.find(p => p.slug === slug) || PROJECTS_DATA[0];
+                document.getElementById('view-project')?.classList.remove('hidden');
+                syncBrowserHash('#/project/' + proj.slug, options);
+                updateSeoMeta(`${proj.title} — LoveCodePlay AI Lab`, proj.tagline);
+                currentProjectSlug = proj.slug;
+                recordAnalyticsEvent('view_project', proj.id, `Лендинг (${proj.slug})`);
+                renderProjectLanding(proj.slug);
+            } else if (route === '/tariffs') {
                 document.getElementById('view-tales-hub')?.classList.remove('hidden');
-                syncBrowserHash('#' + route, options);
-                recordAnalyticsEvent('view_project', 'magic-of-calm', `Бережные сказки (${route})`);
-                renderTalesHubPage(topicSlug);
-            } else if (route === '/privacy' || route === '/offer') {
-                document.getElementById('view-legal')?.classList.remove('hidden');
-                syncBrowserHash('#' + route, options);
-                updateSeoMeta(route === '/offer' ? 'Пользовательское соглашение и Оферта — LoveCodePlay' : 'Политика конфиденциальности (152-ФЗ) — LoveCodePlay', 'Правовая информация LoveCodePlay.');
-                renderLegalDocumentPage(route.replace('/', ''));
+                syncBrowserHash('#/tariffs', options);
+                updateSeoMeta('Тарифы сервиса «Бережные сказки» — LoveCodePlay', 'Первые 3 сказки бесплатно. Пакет из 10 сказок за 490 ₽ или безлимит за 990 ₽.');
+                recordAnalyticsEvent('view_project', 'magic-of-calm', 'Тарифы (/tariffs)');
+                renderTariffsPage();
+            } else if (route === '/gift') {
+                document.getElementById('view-tales-hub')?.classList.remove('hidden');
+                syncBrowserHash('#/gift', options);
+                updateSeoMeta('Именная сказка-книга в подарок ребёнку — Бережные сказки', 'Персональная иллюстрированная PDF-книга в подарок ребёнку с его именем и любимыми игрушками.');
+                recordAnalyticsEvent('view_project', 'magic-of-calm', 'Подарок (/gift)');
+                renderGiftPage();
+            } else if (route === '/sample-tale') {
+                document.getElementById('view-tales-hub')?.classList.remove('hidden');
+                syncBrowserHash('#/sample-tale', options);
+                updateSeoMeta('Библиотека «Бережных сказок» — Примеры историй с разбором психолога', 'Примеры терапевтических сказок для 6 частых родительских ситуаций с комментарием детского психолога.');
+                recordAnalyticsEvent('view_project', 'magic-of-calm', 'Библиотека (/sample-tale)');
+                renderSampleTalePage();
+            } else if (TALES_TOPICS[topicSlug]) {
+                const topic = TALES_TOPICS[topicSlug];
+                document.getElementById('view-tales-hub')?.classList.remove('hidden');
+                syncBrowserHash('#/' + topicSlug, options);
+                updateSeoMeta(`${topic.title} — Бережные сказки`, topic.metaDesc);
+                recordAnalyticsEvent('view_project', 'magic-of-calm', `Тема (/${topicSlug})`);
+                renderTopicLandingPage(topicSlug);
             } else if (route === '/blog') {
                 document.getElementById('view-blog')?.classList.remove('hidden');
                 syncBrowserHash('#/blog', options);
@@ -1270,50 +1300,48 @@
                 recordAnalyticsEvent('view_blog', '', 'Блог (/blog)');
                 renderFullBlog();
             } else if (route.startsWith('/blog/')) {
-                const postId = route.replace('/blog/', '').trim();
-                const post = DZEN_POSTS.find(item => item.id === postId);
-                currentArticlePostId = postId;
+                const postId = route.replace('/blog/', '');
+                const post = DZEN_POSTS.find(p => p.id === postId) || DZEN_POSTS[4];
                 document.getElementById('view-article')?.classList.remove('hidden');
-                syncBrowserHash('#/blog/' + postId, options);
-                if (post) updateSeoMeta(`${post.title} — LoveCodePlay`, post.summary);
-                recordAnalyticsEvent('view_article', post ? post.relatedProject : '', `Статья (/blog/${postId})`);
-                renderDedicatedArticlePage(postId);
-            } else if (route.startsWith('/project/')) {
-                const slug = route.replace('/project/', '').trim();
-                const proj = PROJECTS_DATA.find(item => item.slug === slug);
-                document.getElementById('view-project')?.classList.remove('hidden');
-                syncBrowserHash('#/project/' + slug, options);
-                if (proj) updateSeoMeta(`${proj.title} — LoveCodePlay AI Lab`, proj.tagline);
-                recordAnalyticsEvent('view_project', proj ? proj.id : slug, `Лендинг (/project/${slug})`);
-                renderProjectLandingPage(slug);
+                syncBrowserHash('#/blog/' + post.id, options);
+                updateSeoMeta(`${post.title} — LoveCodePlay`, post.summary);
+                recordAnalyticsEvent('view_article', post.relatedProject, `Статья (${post.id})`);
+                renderDedicatedArticlePage(post.id);
+            } else if (route === '/privacy' || route === '/offer') {
+                document.getElementById('view-legal')?.classList.remove('hidden');
+                syncBrowserHash('#' + route, options);
+                updateSeoMeta(route === '/privacy' ? 'Политика конфиденциальности (152-ФЗ) — LoveCodePlay' : 'Пользовательское соглашение и Оферта — LoveCodePlay', 'Правовая информация LoveCodePlay.');
+                renderLegalPage(route.slice(1));
             } else {
                 document.getElementById('view-home')?.classList.remove('hidden');
                 syncBrowserHash('#/', options);
-                updateSeoMeta('LoveCodePlay — Инди AI-лаборатория Анны Головиной', 'Открытая инди AI-лаборатория: бережные цифровые продукты, терапевтические сказки и инструменты самопомощи.');
+                updateSeoMeta('LoveCodePlay — Открытая инди AI-лаборатория', 'Открытая инди AI-лаборатория: бережные цифровые продукты, терапевтические сказки и инструменты самопомощи.');
                 recordAnalyticsEvent('view_home', '', 'Главная (/)');
                 renderHomeCatalog();
                 renderHomeBlogPreview();
             }
 
-            if (typeof window.ym === 'function') {
-                try { window.ym(108465697, 'hit', window.location.href); } catch (e) {}
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: 'instant' });
             if (window.lucide) window.lucide.createIcons();
         };
 
         window.addEventListener('hashchange', () => {
-            if (isInternalHashUpdate) { isInternalHashUpdate = false; return; }
-            const nextRoute = window.location.hash.replace(/^#/, '') || '/';
-            window.navigateTo(nextRoute, { fromHashChange: true });
+            if (isInternalHashUpdate) {
+                isInternalHashUpdate = false;
+                return;
+            }
+            const hash = window.location.hash || '#/';
+            if (hash.startsWith('#/')) {
+                window.navigateTo(hash.slice(1), { fromHashChange: true });
+            }
         });
 
-        // 5. ГЛАВНАЯ ВИТРИНА И ШАПКА
+        // 5. РЕНДЕР ШАПКИ И ГЛАВНОЙ ВИТРИНЫ
         function renderHeaderDropdown() {
-            const box = document.getElementById('header-projects-dropdown');
-            if (!box) return;
-            box.innerHTML = PROJECTS_DATA.map(p => `
-                <a href="#/project/${p.slug}" onclick="navigateTo('/project/${p.slug}'); return false;" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl hover:bg-tint text-xs font-medium text-[#1E2928] transition">
+            const dd = document.getElementById('header-projects-dropdown');
+            if (!dd) return;
+            dd.innerHTML = PROJECTS_DATA.map(p => `
+                <a href="#/project/${p.slug}" onclick="navigateTo('/project/${p.slug}'); return false;" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl hover:bg-[#F7FAFA] text-xs font-medium text-[#1E2928] transition">
                     <span class="truncate">${p.shortTitle}</span>
                     <span class="text-[10px] px-1.5 py-0.5 rounded-md shrink-0 ${p.status === 'mvp' ? 'bg-tint text-primary font-bold' : 'bg-[#F2F6F6] text-[#5A6E6C]'}">${p.status === 'mvp' ? 'MVP' : 'Концепт'}</span>
                 </a>
@@ -1323,6 +1351,7 @@
         function renderHomeCatalog() {
             const grid = document.getElementById('home-projects-grid');
             if (!grid) return;
+
             const filtered = PROJECTS_DATA.filter(p => {
                 if (currentHomeFilter === 'all') return true;
                 if (currentHomeFilter === 'mvp') return p.status === 'mvp';
@@ -1336,13 +1365,13 @@
                 const publicSignals = getPublicSignalCount(p.id);
                 const linkedArticlesCount = DZEN_POSTS.filter(post => post.relatedProject === p.id).length;
                 const badgeHtml = isMvp
-                    ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-tint text-primary border border-tint"><span class="w-1.5 h-1.5 rounded-full bg-[#2E6F6B]"></span>Живой MVP внутри</span>`
-                    : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#F2F6F6] text-[#5A6E6C] border border-[#DCE5E4]"><span class="w-1.5 h-1.5 rounded-full bg-[#5C938E]"></span>Концепт • Лист ожидания</span>`;
+                    ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-tint text-primary border border-tint whitespace-nowrap shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-[#2E6F6B] shrink-0"></span>Живой MVP внутри</span>`
+                    : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#F2F6F6] text-[#5A6E6C] border border-[#DCE5E4] whitespace-nowrap shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-[#5C938E] shrink-0"></span>Концепт • Лист ожидания</span>`;
 
                 return `
                     <div onclick="navigateTo('/project/${p.slug}')" class="card-calm cursor-pointer bg-white rounded-2xl border border-[#E6EFEF] p-6 flex flex-col justify-between group">
                         <div>
-                            <div class="flex items-center justify-between gap-2 mb-4">${badgeHtml}<span class="text-[11px] font-medium text-[#5A6E6C] whitespace-nowrap">${p.categoryLabel}</span></div>
+                            <div class="flex items-center justify-between gap-2 mb-4">${badgeHtml}<span class="text-[11px] font-medium text-[#5A6E6C] text-right truncate" title="${p.categoryLabel}">${p.categoryLabel}</span></div>
                             <h3 class="text-lg font-bold text-[#1E2928] group-hover:text-[#2E6F6B] transition mb-2 leading-snug">${p.title}</h3>
                             <p class="text-sm text-[#5A6E6C] leading-relaxed mb-4">${p.tagline}</p>
                             ${linkedArticlesCount > 0 ? `<div class="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#2E6F6B] bg-[#F7FAFA] px-2.5 py-1 rounded-lg border border-[#E6EFEF] mb-5"><i data-lucide="file-text" class="w-3.5 h-3.5"></i><span>Статей и видео по теме: ${linkedArticlesCount}</span></div>` : '<div class="mb-5"></div>'}
@@ -1368,244 +1397,15 @@
         window.setHomeFilter = function(filter) {
             currentHomeFilter = filter;
             document.querySelectorAll('.filter-btn').forEach(btn => {
-                btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-[#CBE0DE] text-[#1E2928] hover:bg-tint whitespace-nowrap transition shrink-0';
+                btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-[#CBE0DE] text-[#1E2928] hover:bg-tint whitespace-nowrap transition';
             });
             const active = document.getElementById('filter-' + filter);
-            if (active) active.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-primary text-white whitespace-nowrap transition shrink-0';
+            if (active) active.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-primary text-white whitespace-nowrap transition';
             renderHomeCatalog();
         };
 
-        // 6. МИГРИРОВАННЫЕ СТРАНИЦЫ «БЕРЕЖНЫХ СКАЗОК» (ЕДИНЫЙ H1 INTER)
-        function renderThematicTopicsGrid(excludeSlug = '') {
-            return `
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    ${Object.values(TALES_TOPICS).filter(t => t.slug !== excludeSlug).map(t => `
-                        <a href="#/${t.slug}" onclick="navigateTo('/${t.slug}'); return false;" class="card-calm bg-white rounded-2xl border border-gold-soft p-5 flex flex-col justify-between group">
-                            <div>
-                                <div class="text-xs font-bold text-teal-deep mb-1.5">${t.emoji} ${t.badge}</div>
-                                <div class="font-bold text-sm text-[#2A2520] group-hover:text-teal-deep transition mb-2">${t.taleTitle.replace(/^✨\s*/, '')}</div>
-                                <p class="text-xs text-[#5A6E6C] leading-relaxed">${t.psychologistComment}</p>
-                            </div>
-                            <div class="text-xs font-bold text-teal-deep mt-4 flex items-center gap-1"><span>Читать сказку и разбор</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></div>
-                        </a>
-                    `).join('')}
-                </div>
-            `;
-        }
-
-        function renderTalesSubNav(activeSlug) {
-            const links = [
-                { slug: 'project/magic-of-calm', label: '🐼 О Бережных сказках' },
-                { slug: 'sample-tale', label: '📚 Библиотека примеров' },
-                { slug: 'gift', label: '🎁 Книга в подарок' },
-                { slug: 'tariffs', label: '💎 Тарифы' }
-            ];
-            return `
-                <div class="bg-white/80 border-b border-gold-soft py-3">
-                    <div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex flex-wrap items-center gap-2">
-                            ${links.map(l => `
-                                <a href="#/${l.slug}" onclick="navigateTo('/${l.slug}'); return false;" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${activeSlug === l.slug ? 'bg-teal-deep text-white' : 'bg-[#FCFAF6] text-[#2A2520] border border-gold-soft hover:bg-tint'}">${l.label}</a>
-                            `).join('')}
-                        </div>
-                        <a href="https://magic-of-calm.ai.studio/" onclick="trackMvpOutboundClick('magic-of-calm', 'tales-nav')" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-xl bg-teal-deep text-white text-xs font-bold transition">Создать сказку ↗</a>
-                    </div>
-                </div>
-            `;
-        }
-
-        function renderTalesHubPage(slug) {
-            const container = document.getElementById('tales-hub-container');
-            if (!container) return;
-
-            if (slug === 'tariffs') {
-                updateSeoMeta('Тарифы сервиса «Бережные сказки» — LoveCodePlay', 'Первые 3 сказки бесплатно. Пакет из 10 сказок за 490 ₽ или безлимит за 990 ₽.');
-                container.innerHTML = `
-                    ${renderTalesSubNav('tariffs')}
-                    <section class="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-10">
-                        <div class="text-center max-w-2xl mx-auto">
-                            <span class="inline-block px-3 py-1 rounded-full bg-tint text-teal-deep text-xs font-bold mb-3">Тарифы «Бережных сказок»</span>
-                            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#1E2928] leading-[1.15] mb-4">Выберите свой формат «Бережных сказок»</h1>
-                            <p class="text-sm sm:text-base text-[#4A433C]">Первые <strong>3 персональные сказки всегда остаются бесплатными</strong>, чтобы вы сами убедились, как работает бережный ритуал.</p>
-                        </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div class="bg-white rounded-3xl border border-gold-soft p-7 flex flex-col justify-between">
-                                <div>
-                                    <div class="text-xs font-bold uppercase tracking-wider text-teal-deep mb-1">Пакет из 10 уникальных сказок</div>
-                                    <h2 class="text-2xl font-extrabold text-[#1E2928] mb-2">Прогулка по лесу</h2>
-                                    <div class="text-3xl font-extrabold text-teal-deep mb-4">490 ₽</div>
-                                    <p class="text-sm text-[#4A433C] leading-relaxed mb-6">Идеально, чтобы помочь ребёнку прожить конкретный этап: первый день в саду, поход к стоматологу, страх темноты или кризис капризов.</p>
-                                </div>
-                                <a href="https://web.tribute.tg/p/uvH" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-5 rounded-xl bg-teal-deep text-white font-bold text-sm text-center transition">Купить за 490 ₽ в Tribute ↗</a>
-                            </div>
-                            <div class="bg-white rounded-3xl border-2 border-[#008080] p-7 flex flex-col justify-between shadow-sm">
-                                <div>
-                                    <div class="text-xs font-bold uppercase tracking-wider text-teal-deep mb-1">Безлимитный доступ</div>
-                                    <h2 class="text-2xl font-extrabold text-[#1E2928] mb-2">Жизнь в роще</h2>
-                                    <div class="text-3xl font-extrabold text-teal-deep mb-4">990 ₽</div>
-                                    <p class="text-sm text-[#4A433C] leading-relaxed mb-6">Для тех, кому нужен надёжный ежедневный островок спокойствия перед сном каждый вечер. Сказки от всех тревог без ограничений.</p>
-                                </div>
-                                <a href="https://web.tribute.tg/p/uvI" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-5 rounded-xl bg-teal-deep text-white font-bold text-sm text-center transition">Купить за 990 ₽ в Tribute ↗</a>
-                            </div>
-                        </div>
-                        <div class="bg-white rounded-3xl border border-gold-soft p-6 sm:p-8 space-y-4">
-                            <h3 class="text-xl font-extrabold text-[#1E2928]">Как безопасно оплатить через Telegram Tribute</h3>
-                            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm text-[#4A433C]">
-                                <div><strong class="text-teal-deep block mb-1">01. Нажмите кнопку покупки</strong>Вы перейдёте в официальный сервис Telegram Tribute для цифровых товаров.</div>
-                                <div><strong class="text-teal-deep block mb-1">02. Удобная оплата</strong>Поддерживаются банковские карты, СБП и оплата из-за рубежа.</div>
-                                <div><strong class="text-teal-deep block mb-1">03. Активация ключа</strong>После оплаты вы получите секретный код — вставьте его в поле «Магический ключ» в приложении.</div>
-                            </div>
-                        </div>
-                    </section>
-                `;
-            } else if (slug === 'gift') {
-                updateSeoMeta('Именная сказка-книга в подарок ребёнку — Бережные сказки', 'Персональная иллюстрированная PDF-книга в подарок ребёнку с его именем и любимыми игрушками.');
-                container.innerHTML = `
-                    ${renderTalesSubNav('gift')}
-                    <section class="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-10">
-                        <div class="bg-white rounded-3xl border border-gold-soft p-7 sm:p-10 text-center space-y-5">
-                            <span class="inline-block px-3 py-1 rounded-full bg-tint text-teal-deep text-xs font-bold">🎁 Именной подарок со смыслом</span>
-                            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#1E2928] leading-[1.15]">Персональная иллюстрированная книга-сказка в подарок ребёнку</h1>
-                            <p class="text-sm sm:text-base text-[#4A433C] max-w-2xl mx-auto leading-relaxed">Подарите не очередной пластиковый конструктор, а волшебную терапевтическую PDF-книгу, созданную индивидуально под вашего ребёнка — с его именем, возрастом, любимыми игрушками и иллюстрациями.</p>
-                            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-                                <a href="https://t.me/tribute/app?startapp=ptL2" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-teal-deep text-white font-bold text-sm transition">Заказать персональную книгу за 2 088 ₽ ↗</a>
-                                <a href="pdf/polina-book.pdf" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-xl bg-[#FCFAF6] border border-[#008080] text-teal-deep font-bold text-sm hover:bg-tint transition">📄 Скачать пример книги (Полина, PDF)</a>
-                            </div>
-                        </div>
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                            <div class="bg-white rounded-2xl border border-gold-soft p-5"><div class="font-bold text-teal-deep text-xs mb-1">01. ОПЛАТА В TRIBUTE</div><p class="text-xs sm:text-sm text-[#4A433C]">Перейдите в безопасный бот Tribute и оплатите заказ (2 088 ₽).</p></div>
-                            <div class="bg-white rounded-2xl border border-gold-soft p-5"><div class="font-bold text-teal-deep text-xs mb-1">02. ЗАПОЛНЕНИЕ АНКЕТЫ</div><p class="text-xs sm:text-sm text-[#4A433C]">В подтверждении придёт ссылка на анкету — укажите имя ребёнка, увлечения и ситуацию.</p></div>
-                            <div class="bg-white rounded-2xl border border-gold-soft p-5"><div class="font-bold text-teal-deep text-xs mb-1">03. ГОТОВАЯ PDF-КНИГА</div><p class="text-xs sm:text-sm text-[#4A433C]">Авторский алгоритм и редактор подготовят иллюстрированный PDF высокого разрешения на следующий день.</p></div>
-                        </div>
-                        <div class="bg-white rounded-3xl border border-gold-soft p-6 sm:p-8 space-y-4">
-                            <div class="text-xs font-bold uppercase tracking-wider text-teal-deep">Пример сказки-подарка</div>
-                            <h2 class="text-2xl font-extrabold text-[#1E2928]">✨ Полина и Звёздный Единорог</h2>
-                            <p class="text-sm text-[#2A2520] leading-relaxed whitespace-pre-line">Привет, Полина. Это я, панда Тихая Вода. Когда внутри становится тихо и ты молчишь, это не значит, что магия исчезла — она затаилась и готовится проявиться, как первый лучик солнца.\n\nНа тихой поляне стоит мольберт из чистого лунного света. Пять лет — это пять волшебных звёзд в твоей палитре. От плавных движений твоей руки появляется твой личный Звёздный Единорог. Он понимает твой язык тишины и дарит светящуюся искорку в твои пальчики, которыми ты держишь карандаш.</p>
-                            <div class="p-4 rounded-2xl bg-[#FCFAF6] border border-gold-soft text-xs text-[#4A433C]">
-                                <strong>📖 Подсказка для мамы:</strong> Когда Полина замыкается, предложите порисовать вместе в тишине.<br>
-                                <strong>👂 Шепнуть в конце:</strong> «Ты — настоящее чудо, и твоё доброе сердце светит ярче всех звёзд».
-                            </div>
-                        </div>
-                    </section>
-                `;
-            } else if (slug === 'sample-tale') {
-                updateSeoMeta('Библиотека «Бережных сказок» — Примеры историй с разбором психолога', 'Примеры терапевтических сказок для 6 частых родительских ситуаций с комментарием детского психолога.');
-                container.innerHTML = `
-                    ${renderTalesSubNav('sample-tale')}
-                    <section class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-10">
-                        <div class="text-center max-w-2xl mx-auto">
-                            <span class="inline-block px-3 py-1 rounded-full bg-tint text-teal-deep text-xs font-bold mb-3">📚 Библиотека примеров</span>
-                            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#1E2928] leading-[1.15] mb-4">Библиотека «Бережных сказок»: как работает магия слов</h1>
-                            <p class="text-sm sm:text-base text-[#4A433C]">Выберите актуальную ситуацию, чтобы прочитать пример терапевтической сказки, разбор детского психолога и подсказку для мамы.</p>
-                        </div>
-                        ${renderThematicTopicsGrid()}
-                        <div class="bg-white rounded-3xl border-2 border-[#008080] p-7 text-center space-y-3">
-                            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1E2928]">Персональная сказка с именем вашего ребёнка работает в 4 раза глубже</h2>
-                            <p class="text-sm text-[#4A433C] max-w-xl mx-auto">Первые 3 сказки в генераторе бесплатны — попробуйте прямо сейчас за 1 минуту.</p>
-                            <div class="pt-2"><a href="https://magic-of-calm.ai.studio/" onclick="trackMvpOutboundClick('magic-of-calm', 'sample-tale')" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-teal-deep text-white font-bold text-sm transition">Создать свою сказку бесплатно ↗</a></div>
-                        </div>
-                    </section>
-                `;
-            } else if (TALES_TOPICS[slug]) {
-                const t = TALES_TOPICS[slug];
-                updateSeoMeta(`${t.title} — Бережные сказки`, t.metaDesc);
-                container.innerHTML = `
-                    ${renderTalesSubNav(slug)}
-                    <section class="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-10">
-                        <div class="space-y-4">
-                            <span class="inline-block px-3 py-1 rounded-full bg-tint text-teal-deep text-xs font-bold">${t.emoji} ${t.badge}</span>
-                            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#1E2928] leading-[1.15]">${t.title}</h1>
-                            <p class="text-base sm:text-lg text-[#4A433C] leading-relaxed">${t.lead}</p>
-                            <div class="flex flex-wrap items-center gap-3 pt-2">
-                                <a href="https://magic-of-calm.ai.studio/" onclick="trackMvpOutboundClick('magic-of-calm', 'topic-${t.slug}')" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-teal-deep text-white font-bold text-sm transition">${t.ctaBtn} ↗</a>
-                                ${t.pdfUrl ? `<a href="${t.pdfUrl}" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-xl bg-white border border-[#008080] text-teal-deep font-bold text-sm hover:bg-tint transition">📄 ${t.pdfLabel}</a>` : ''}
-                            </div>
-                        </div>
-
-                        <div class="bg-white rounded-3xl border border-gold-soft p-6 sm:p-8 space-y-3">
-                            <h2 class="text-2xl font-extrabold text-[#1E2928]">${t.whyTitle}</h2>
-                            ${t.whyParagraphs.map(p => `<p class="text-sm sm:text-base text-[#4A433C] leading-relaxed">${p}</p>`).join('')}
-                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
-                                ${t.cards.map(c => `<div class="p-4 rounded-2xl bg-[#FCFAF6] border border-gold-soft"><div class="text-xs font-extrabold text-teal-deep mb-1">${c.num}. ${c.title}</div><p class="text-xs text-[#4A433C]">${c.desc}</p></div>`).join('')}
-                            </div>
-                        </div>
-
-                        <div class="bg-white rounded-3xl border-2 border-gold-soft p-6 sm:p-8 space-y-4">
-                            <div class="text-xs font-bold uppercase tracking-wider text-teal-deep">Пример терапевтической сказки</div>
-                            <h2 class="text-2xl font-extrabold text-[#1E2928]">${t.taleTitle}</h2>
-                            <p class="text-sm sm:text-base text-[#2A2520] leading-relaxed whitespace-pre-line">${t.taleText}</p>
-                            <div class="p-4 rounded-2xl bg-tint/60 border border-[#CBE0DE] text-xs sm:text-sm text-[#1E2928]">
-                                <strong>🧠 Разбор детского психолога:</strong> ${t.psychologistComment}
-                            </div>
-                            <div class="p-4 rounded-2xl bg-[#FCFAF6] border border-gold-soft text-xs sm:text-sm text-[#4A433C] space-y-1.5">
-                                <div><strong>📖 Подсказка для мамы:</strong> ${t.momTip}</div>
-                                <div><strong>👂 Шепнуть ребёнку в конце:</strong> ${t.whisper}</div>
-                            </div>
-                        </div>
-
-                        ${t.reviews?.length ? `
-                            <div class="space-y-4">
-                                <h3 class="text-2xl font-extrabold text-[#1E2928]">Отзывы родителей</h3>
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    ${t.reviews.map(r => `<div class="bg-white rounded-2xl border border-gold-soft p-5"><div class="text-xs font-bold text-teal-deep mb-1.5">${r.author}</div><p class="text-xs sm:text-sm text-[#4A433C] leading-relaxed">${r.text}</p></div>`).join('')}
-                                </div>
-                            </div>
-                        ` : ''}
-
-                        ${t.faqs?.length ? `
-                            <div class="bg-white rounded-3xl border border-gold-soft p-6 sm:p-8 space-y-4">
-                                <h3 class="text-2xl font-extrabold text-[#1E2928]">Частые вопросы родителей</h3>
-                                ${t.faqs.map(f => `<div class="border-b border-[#E6EFEF] last:border-0 pb-3 last:pb-0"><div class="font-bold text-sm text-[#2A2520] mb-1">${f.q}</div><p class="text-xs sm:text-sm text-[#4A433C]">${f.a}</p></div>`).join('')}
-                            </div>
-                        ` : ''}
-
-                        <div class="pt-4 space-y-4">
-                            <h3 class="text-xl font-extrabold text-[#1E2928]">Другие темы «Бережных сказок»</h3>
-                            ${renderThematicTopicsGrid(t.slug)}
-                        </div>
-                    </section>
-                `;
-            }
-            if (window.lucide) window.lucide.createIcons();
-        }
-
-        // 7. ЮРИДИЧЕСКИЕ ДОКУМЕНТЫ (`/privacy` и `/offer`)
-        function renderLegalDocumentPage(type) {
-            const container = document.getElementById('legal-page-container');
-            if (!container) return;
-
-            if (type === 'privacy') {
-                container.innerHTML = `
-                    <div class="bg-white rounded-3xl border border-[#CBE0DE] p-6 sm:p-10 space-y-6">
-                        <button onclick="navigateTo('/')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"><i data-lucide="arrow-left" class="w-4 h-4"></i>На главную</button>
-                        <h1 class="text-2xl sm:text-3xl font-extrabold text-[#1E2928]">Политика конфиденциальности и обработки персональных данных (152-ФЗ)</h1>
-                        <div class="text-sm text-[#4A433C] space-y-4 leading-relaxed">
-                            <p><strong>1. Оператор данных:</strong> Анна Головина (инди AI-лаборатория LoveCodePlay, сайт <code>lovecodeplay.ru</code>). Контактный email по вопросам персональных данных: <a href="mailto:lovecodeplay@gmail.com" class="text-primary underline">lovecodeplay@gmail.com</a>.</p>
-                            <p><strong>2. Какие данные собираются:</strong> только те данные, которые пользователь добровольно указывает в формах обратной связи или листах ожидания (адрес электронной почты или никнейм в Telegram, текст комментария), а также обезличенные данные аналитики (Яндекс.Метрика).</p>
-                            <p><strong>3. Цели обработки:</strong> информирование о запуске прототипов (MVP), направление запрошенных материалов и обратная связь по проектам лаборатории.</p>
-                            <p><strong>4. Защита и отзыв согласия:</strong> данные не передаются третьим лицам для рекламы или рассылок. Пользователь может в любой момент запросить удаление своих данных, написав на <a href="mailto:lovecodeplay@gmail.com" class="text-primary underline">lovecodeplay@gmail.com</a>.</p>
-                        </div>
-                    </div>
-                `;
-            } else {
-                container.innerHTML = `
-                    <div class="bg-white rounded-3xl border border-[#CBE0DE] p-6 sm:p-10 space-y-6">
-                        <button onclick="navigateTo('/')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"><i data-lucide="arrow-left" class="w-4 h-4"></i>На главную</button>
-                        <h1 class="text-2xl sm:text-3xl font-extrabold text-[#1E2928]">Пользовательское соглашение, Публичная оферта и Отказ от ответственности (Disclaimer)</h1>
-                        <div class="text-sm text-[#4A433C] space-y-4 leading-relaxed">
-                            <p><strong>1. Общие положения:</strong> Сайт <code>lovecodeplay.ru</code> и связанные с ним прототипы представляют собой авторскую инди AI-лабораторию Анны Головиной (связь: <a href="mailto:lovecodeplay@gmail.com" class="text-primary underline">lovecodeplay@gmail.com</a>).</p>
-                            <p><strong>2. Медицинский, психологический и педагогический дисклеймер:</strong> Все материалы и прототипы («Бережные сказки», «Компас Спокойствия CBASP», «Дневник Схем ABCDE», «Гид по женскому здоровью» и др.) носят исключительно информационно-просветительский характер. Они <strong>не являются медицинской услугой, психотерапией, постановкой диагноза или назначением лечения</strong> и не заменяют консультацию врача или квалифицированного специалиста.</p>
-                            <p><strong>3. Дисклеймер об использовании ИИ («КАК ЕСТЬ» / «AS IS»):</strong> Интерактивные MVP-прототипы работают на базе генеративных языковых моделей в режиме открытого бета-тестирования и предоставляются «как есть». Автор не несёт ответственности за возможные неточности генерации ИИ или сбои сторонних платформ.</p>
-                            <p><strong>4. Авторские права и обратная связь:</strong> Все тексты, промпты, методики и визуальные материалы защищены авторским правом. Отправляя идеи и пожелания через формы на сайте, пользователь соглашается с возможностью их свободного использования автором для развития продуктов.</p>
-                        </div>
-                    </div>
-                `;
-            }
-            if (window.lucide) window.lucide.createIcons();
-        }
-
-        // 8. ЛЕНДИНГ ПРОЕКТА (`/project/:slug`) — БЕЗ URL-ПЛАШКИ, ЕДИНЫЙ H1
-        function renderProjectLandingPage(slug) {
+        // 6. РЕНДЕР ЛЕНДИНГА ПРОЕКТА
+        function renderProjectLanding(slug) {
             const p = PROJECTS_DATA.find(item => item.slug === slug) || PROJECTS_DATA[0];
             const container = document.getElementById('project-landing-container');
             if (!container) return;
@@ -1614,75 +1414,75 @@
             const isVoted = votedProjectsSet.has(p.id);
             const publicSignals = getPublicSignalCount(p.id);
             const relatedPosts = DZEN_POSTS.filter(post => post.relatedProject === p.id);
-            const heroBgClass = p.isStillwaterTheme ? 'bg-[#FCFAF6]' : 'hero-air';
-
-            const stillwaterEcosystemBlock = p.isStillwaterTheme ? `
-                <div class="bg-[#FCFAF6] rounded-3xl border border-gold-soft p-6 sm:p-8 mb-10 space-y-6">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div>
-                            <div class="text-xs font-bold uppercase tracking-wider text-teal-deep mb-1">Мастерская Тихой Воды</div>
-                            <h2 class="text-2xl font-extrabold text-[#1E2928]">Примеры сказок, подарочные книги и темы</h2>
-                        </div>
-                        <div class="flex flex-wrap gap-2">
-                            <button onclick="navigateTo('/sample-tale')" class="px-3.5 py-2 rounded-xl bg-teal-deep text-white text-xs font-bold transition">📚 Библиотека примеров (6)</button>
-                            <button onclick="navigateTo('/gift')" class="px-3.5 py-2 rounded-xl bg-white border border-[#008080] text-teal-deep text-xs font-bold hover:bg-tint transition">🎁 Книга в подарок</button>
-                            <button onclick="navigateTo('/tariffs')" class="px-3.5 py-2 rounded-xl bg-white border border-[#CBE0DE] text-[#2A2520] text-xs font-bold hover:bg-tint transition">💎 Тарифы</button>
-                        </div>
-                    </div>
-                    ${renderThematicTopicsGrid()}
-                </div>
-            ` : '';
 
             const mvpActionBlock = isMvp ? `
-                <div class="bg-white rounded-3xl border-2 border-[#2E6F6B] p-6 sm:p-8 shadow-sm mb-10">
-                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                        <div>
-                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tint text-primary text-xs font-bold mb-2">
-                                <span class="w-2 h-2 rounded-full bg-[#2E6F6B]"></span><span>РАБОЧИЙ ПРОТОТИП (MVP) ДОСТУПЕН ДЛЯ ТЕСТА</span>
-                            </div>
-                            <h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2928] mb-1.5">Протестируйте «${p.shortTitle}» прямо сейчас</h2>
-                            <p class="text-sm text-[#5A6E6C] max-w-xl">Откройте приложение в соседней вкладке, попробуйте его в деле, а затем поделитесь впечатлениями в форме ниже.</p>
-                        </div>
-                        <div class="flex flex-col gap-3 shrink-0">
-                            <a href="${p.mvpUrl}" onclick="trackMvpOutboundClick('${p.id}', '${p.slug}')" target="_blank" rel="noopener noreferrer" class="px-6 py-4 rounded-2xl bg-primary text-white font-bold text-sm sm:text-base transition flex items-center justify-center gap-2 shadow-sm">
-                                <span>Запустить живой MVP</span><i data-lucide="external-link" class="w-4 h-4"></i>
-                            </a>
-                        </div>
+                <div class="p-6 sm:p-8 rounded-3xl bg-white border-2 border-[#2E6F6B] shadow-sm mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tint text-primary text-xs font-bold mb-2"><span class="w-2 h-2 rounded-full bg-[#2E6F6B]"></span><span>РАБОЧИЙ ПРОТОТИП (MVP) ДОСТУПЕН ДЛЯ ТЕСТА</span></div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2928] mb-1">Протестируйте «${p.shortTitle}» прямо сейчас</h2>
+                        <p class="text-sm text-[#5A6E6C]">Откройте приложение в соседней вкладке, попробуйте его в деле, а затем поделитесь впечатлениями в форме ниже.</p>
                     </div>
+                    <a href="${p.mvpUrl}" onclick="trackMvpOutboundClick('${p.id}', '${p.slug}')" target="_blank" rel="noopener noreferrer" class="px-6 py-4 rounded-2xl bg-primary text-white font-bold text-sm sm:text-base whitespace-nowrap flex items-center justify-center gap-2 shadow-sm transition shrink-0">
+                        <span>Запустить живой MVP</span><i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
                 </div>
             ` : `
-                <div class="bg-[#F7FAFA] rounded-3xl border border-[#CBE0DE] p-6 sm:p-8 mb-10">
-                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                        <div>
-                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-tint text-primary text-xs font-bold mb-2"><span>🟡 КОНЦЕПТ И ПРОВЕРКА СПРОСА</span></div>
-                            <h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2928] mb-1.5">Хотите, чтобы я собрала этот MVP следующим?</h2>
-                            <p class="text-sm text-[#5A6E6C] max-w-xl">Нажмите <strong>«🔥 +1»</strong> или оставьте контакт ниже — вы первыми получите доступ к прототипу.</p>
-                        </div>
-                        <button onclick="handleAnonymousSignal('${p.id}', 'Главный блок лендинга ${p.slug}', event)" class="px-6 py-4 rounded-2xl font-bold text-sm sm:text-base transition shrink-0 ${isVoted ? 'bg-primary text-white' : 'bg-[#1E2928] text-white hover:opacity-90'}">
-                            🔥 +1 Мне нужен этот продукт (${publicSignals})
-                        </button>
+                <div class="p-6 sm:p-8 rounded-3xl bg-[#F7FAFA] border border-[#CBE0DE] mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-tint text-primary text-xs font-bold mb-2">🟡 КОНЦЕПТ В ОЧЕРЕДИ НА ЗАПУСК</div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2928] mb-1">Голосуйте «🔥 +1», чтобы ускорить выход</h2>
+                        <p class="text-sm text-[#5A6E6C]">Я запускаю в первую очередь те инструменты, которые набирают больше всего живых откликов и заявок.</p>
                     </div>
+                    <button type="button" onclick="scrollToSection('landing-feedback-form')" class="px-6 py-3.5 rounded-2xl bg-[#1E2928] text-white font-semibold text-sm whitespace-nowrap hover:opacity-90 transition shrink-0">Записаться в ранний доступ ↓</button>
                 </div>
             `;
 
+            const stillwaterEcosystemBlock = p.id === 'magic-of-calm' ? `
+                <div class="mb-10 p-6 sm:p-8 rounded-3xl bg-parchment border border-gold-soft space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <div class="text-xs font-bold uppercase tracking-wider text-teal-deep mb-1">Экосистема «Бережных сказок»</div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-[#1E2928]">Примеры сказок, подарочная книга и разборы ситуаций</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="navigateTo('/sample-tale')" class="px-4 py-2 rounded-xl bg-white border border-gold-soft text-xs font-bold text-[#1E2928] hover:bg-tint transition">📚 Библиотека примеров</button>
+                            <button onclick="navigateTo('/gift')" class="px-4 py-2 rounded-xl bg-white border border-gold-soft text-xs font-bold text-[#1E2928] hover:bg-tint transition">🎁 Книга в подарок</button>
+                            <button onclick="navigateTo('/tariffs')" class="px-4 py-2 rounded-xl bg-teal-deep text-white text-xs font-bold transition">💎 Тарифы</button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        ${Object.values(TALES_TOPICS).map(t => `
+                            <button onclick="navigateTo('/${t.slug}')" class="text-left p-4 rounded-2xl bg-white border border-gold-soft hover:border-[#008080] transition group">
+                                <div class="text-lg mb-1">${t.emoji}</div>
+                                <div class="font-bold text-sm text-[#1E2928] group-hover:text-[#008080] transition mb-1">${t.badge}</div>
+                                <div class="text-xs text-[#5A6E6C] line-clamp-2">${t.lead}</div>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            ` : '';
+
             container.innerHTML = `
-                <section class="${heroBgClass} border-b border-[#E6EFEF] py-10 sm:py-16">
+                <section class="${p.isStillwaterTheme ? 'bg-parchment border-b border-gold-soft' : 'hero-air border-b border-[#E6EFEF]'} py-10 sm:py-16">
                     <div class="max-w-4xl mx-auto px-4 sm:px-6">
                         <div class="mb-6">
-                            <button onclick="navigateTo('/')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-primary hover:underline"><i data-lucide="arrow-left" class="w-4 h-4"></i><span>Все ${PROJECTS_DATA.length} проектов LoveCodePlay</span></button>
+                            <button onclick="navigateTo('/')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-primary hover:underline">
+                                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                                <span>Все <span class="js-total-projects">${PROJECTS_DATA.length}</span> проектов LoveCodePlay</span>
+                            </button>
                         </div>
-                        <div class="flex flex-wrap items-center gap-2.5 mb-4">
+                        <div class="flex flex-wrap items-center gap-2 mb-4">
                             <span class="px-3 py-1 rounded-full text-xs font-semibold bg-tint text-primary border border-tint">${p.categoryLabel}</span>
-                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white border border-[#DCE5E4] text-[#5A6E6C]">${isMvp ? '🟢 Живой MVP запущен' : '🟡 Сбор сигналов и лист ожидания'}</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white border border-[#DCE5E4] text-[#1E2928]">${isMvp ? '🟢 Живой MVP запущен' : '🟡 Концепт • Лист ожидания'}</span>
                         </div>
                         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#1E2928] leading-[1.15] mb-5">${p.title}</h1>
-                        <p class="text-base sm:text-xl text-[#5A6E6C] leading-relaxed mb-8">${p.tagline}</p>
-                        ${p.imageUrl ? `<div class="mb-8 rounded-3xl overflow-hidden border border-[#CBE0DE] bg-white shadow-xs"><img src="${p.imageUrl}" alt="${p.title}" class="w-full max-h-96 object-cover"></div>` : ''}
+                        <p class="text-base sm:text-xl text-[#5A6E6C] leading-relaxed mb-8 max-w-3xl">${p.tagline}</p>
+                        ${p.imageUrl ? `<div class="rounded-3xl overflow-hidden border border-[#CBE0DE] mb-8 bg-white"><img src="${p.imageUrl}" alt="${p.title}" class="w-full max-h-96 object-cover"></div>` : ''}
                         <div class="flex flex-wrap items-center gap-3">
                             <button onclick="handleAnonymousSignal('${p.id}', 'Шапка лендинга ${p.slug}', event)" class="px-5 py-3 rounded-xl border font-bold text-sm transition flex items-center gap-2 ${isVoted ? 'bg-primary text-white border-[#2E6F6B]' : 'bg-white hover:bg-tint text-[#1E2928] border-[#CBE0DE]'}">
                                 <span>🔥 +1 Поддержать проект</span><span class="px-2 py-0.5 rounded-md bg-black/10 text-xs">${publicSignals}</span>
                             </button>
-                            <a href="#landing-feedback-form" class="px-5 py-3 rounded-xl bg-tint text-primary font-semibold text-sm hover:bg-[#dfeeec] transition">${isMvp ? 'Оставить фидбек по MVP ↓' : 'Записаться в лист ожидания ↓'}</a>
+                            <button type="button" onclick="scrollToSection('landing-feedback-form')" class="px-5 py-3 rounded-xl bg-tint text-primary font-semibold text-sm hover:bg-[#dfeeec] transition">${isMvp ? 'Оставить фидбек по MVP ↓' : 'Записаться в лист ожидания ↓'}</button>
                         </div>
                     </div>
                 </section>
@@ -1755,6 +1555,211 @@
                         ` : ''}
                     </div>
                 </section>
+            `;
+            if (window.lucide) window.lucide.createIcons();
+        }
+
+        // 7. МИГРИРОВАННЫЕ СТРАНИЦЫ «БЕРЕЖНЫХ СКАЗОК» (/tariffs, /gift, /sample-tale, 6 тем)
+        function renderTalesSubnav(activePath) {
+            const btn = (path, label) => {
+                const isActive = activePath === path;
+                return `<button onclick="navigateTo('${path}')" class="px-3.5 py-2 rounded-full text-xs font-semibold transition whitespace-nowrap ${isActive ? 'bg-teal-deep text-white shadow-xs' : 'bg-white border border-gold-soft text-[#1E2928] hover:bg-tint'}">${label}</button>`;
+            };
+            return `
+                <div class="bg-white/90 border-b border-gold-soft py-3">
+                    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            ${btn('/project/magic-of-calm', '🐼 О Бережных сказках')}
+                            ${btn('/sample-tale', '📚 Библиотека примеров')}
+                            ${btn('/gift', '🎁 Книга в подарок')}
+                            ${btn('/tariffs', '💎 Тарифы')}
+                        </div>
+                        <a href="https://magic-of-calm.ai.studio/" onclick="trackMvpOutboundClick('magic-of-calm', 'tales-subnav')" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-teal-deep text-white text-xs font-bold transition whitespace-nowrap">Создать сказку ↗</a>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderTariffsPage() {
+            const box = document.getElementById('tales-hub-container');
+            if (!box) return;
+            box.innerHTML = `
+                ${renderTalesSubnav('/tariffs')}
+                <section class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-tint text-teal-deep text-xs font-bold mb-3">Тарифы «Бережных сказок»</span>
+                        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#1E2928] leading-[1.15] mb-4">Выберите свой формат «Бережных сказок»</h1>
+                        <p class="text-sm sm:text-base text-[#5A6E6C]">Первые <strong>3 персональные сказки всегда остаются бесплатными</strong>, чтобы вы сами убедились, как работает бережный ритуал.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-10">
+                        <div class="bg-white rounded-3xl border border-gold-soft p-7 sm:p-8 flex flex-col justify-between shadow-xs">
+                            <div>
+                                <div class="text-xs font-bold uppercase tracking-wider text-teal-deep mb-2">Пакет из 10 уникальных сказок</div>
+                                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1E2928] mb-2">Прогулка по лесу</h2>
+                                <div class="text-3xl sm:text-4xl font-extrabold text-teal-deep mb-4">490 ₽</div>
+                                <p class="text-sm text-[#5A6E6C] leading-relaxed mb-6">Идеально, чтобы помочь ребёнку прожить конкретный этап: первый день в саду, поход к стоматологу, страх темноты или кризис капризов.</p>
+                            </div>
+                            <a href="https://web.tribute.tg/p/uvH" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-6 rounded-2xl bg-teal-deep text-white font-bold text-sm text-center transition">Купить за 490 ₽ в Tribute ↗</a>
+                        </div>
+                        <div class="bg-white rounded-3xl border-2 border-[#008080] p-7 sm:p-8 flex flex-col justify-between shadow-md">
+                            <div>
+                                <div class="text-xs font-bold uppercase tracking-wider text-teal-deep mb-2">Безлимитный доступ</div>
+                                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1E2928] mb-2">Жизнь в роще</h2>
+                                <div class="text-3xl sm:text-4xl font-extrabold text-teal-deep mb-4">990 ₽</div>
+                                <p class="text-sm text-[#5A6E6C] leading-relaxed mb-6">Для тех, кому нужен надёжный ежедневный островок спокойствия перед сном каждый вечер. Сказки от всех тревог без ограничений.</p>
+                            </div>
+                            <a href="https://web.tribute.tg/p/uvI" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-6 rounded-2xl bg-teal-deep text-white font-bold text-sm text-center transition">Купить за 990 ₽ в Tribute ↗</a>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <a href="https://magic-of-calm.ai.studio/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-teal-deep hover:underline">Сначала попробовать 3 сказки бесплатно →</a>
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderGiftPage() {
+            const box = document.getElementById('tales-hub-container');
+            if (!box) return;
+            box.innerHTML = `
+                ${renderTalesSubnav('/gift')}
+                <section class="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-10">
+                    <div class="text-center max-w-3xl mx-auto">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-tint text-teal-deep text-xs font-bold mb-3">🎁 Уникальный персональный подарок</span>
+                        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#1E2928] leading-[1.15] mb-4">Именная иллюстрированная сказка-книга в подарок ребёнку</h1>
+                        <p class="text-base sm:text-lg text-[#5A6E6C] leading-relaxed mb-8">Персональная книга в PDF с именем ребёнка, его любимой игрушкой и бережным терапевтическим сюжетом. Готова к чтению с экрана и печати в типографии.</p>
+                        <div class="flex flex-wrap items-center justify-center gap-3">
+                            <a href="https://t.me/tribute/app?startapp=ptL2" target="_blank" rel="noopener noreferrer" class="px-7 py-4 rounded-2xl bg-teal-deep text-white font-bold text-sm sm:text-base shadow-sm transition">Заказать именную книгу (2 088 ₽) ↗</a>
+                            <a href="pdf/polina-book.pdf" target="_blank" rel="noopener noreferrer" class="px-6 py-4 rounded-2xl bg-white border border-gold-soft text-[#1E2928] font-bold text-sm hover:bg-tint transition flex items-center gap-2">
+                                <i data-lucide="file-down" class="w-4 h-4 text-teal-deep"></i>
+                                <span>Скачать пример книги (Полина, PDF)</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <div class="bg-white rounded-2xl border border-gold-soft p-6"><div class="text-xs font-bold text-teal-deep mb-2">01 • ПЕРСОНАЛИЗАЦИЯ</div><h3 class="font-bold text-base mb-2">Ребёнок — главный герой</h3><p class="text-xs sm:text-sm text-[#5A6E6C]">В сюжет вплетаются имя, возраст, любимый питомец, игрушка и реальные увлечения малыша.</p></div>
+                        <div class="bg-white rounded-2xl border border-gold-soft p-6"><div class="text-xs font-bold text-teal-deep mb-2">02 • ИЛЛЮСТРАЦИИ</div><h3 class="font-bold text-base mb-2">Единый сказочный стиль</h3><p class="text-xs sm:text-sm text-[#5A6E6C]">Тёплые акварельные иллюстрации и аккуратная книжная вёрстка, которую приятно держать в руках.</p></div>
+                        <div class="bg-white rounded-2xl border border-gold-soft p-6"><div class="text-xs font-bold text-teal-deep mb-2">03 • ФОРМАТ PDF</div><h3 class="font-bold text-base mb-2">Удобно дарить и печатать</h3><p class="text-xs sm:text-sm text-[#5A6E6C]">Книга приходит в высоком качестве — можно сразу читать на планшете или распечатать в твёрдой обложке.</p></div>
+                    </div>
+                </section>
+            `;
+            if (window.lucide) window.lucide.createIcons();
+        }
+
+        function renderSampleTalePage() {
+            const box = document.getElementById('tales-hub-container');
+            if (!box) return;
+            box.innerHTML = `
+                ${renderTalesSubnav('/sample-tale')}
+                <section class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-10">
+                    <div class="text-center max-w-3xl mx-auto">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-tint text-teal-deep text-xs font-bold mb-3">Библиотека примеров</span>
+                        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#1E2928] leading-[1.15] mb-4">Примеры «Бережных сказок» с разбором психолога</h1>
+                        <p class="text-base text-[#5A6E6C]">Почитайте, как именно мягкий ритм речи и соматические образы помогают в 6 частых родительских ситуациях.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        ${Object.values(TALES_TOPICS).map(t => `
+                            <div class="bg-white rounded-3xl border border-gold-soft p-6 sm:p-7 flex flex-col justify-between space-y-5">
+                                <div class="space-y-3">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="px-3 py-1 rounded-full bg-tint text-teal-deep text-xs font-bold">${t.emoji} ${t.badge}</span>
+                                        <button onclick="navigateTo('/${t.slug}')" class="text-xs font-semibold text-teal-deep hover:underline">Открыть тему →</button>
+                                    </div>
+                                    <h2 class="text-lg sm:text-xl font-extrabold text-[#1E2928]">${t.taleTitle}</h2>
+                                    <p class="text-xs sm:text-sm text-[#1E2928]/85 leading-relaxed whitespace-pre-line line-clamp-6">${t.taleText}</p>
+                                    <div class="p-3.5 rounded-2xl bg-parchment border border-gold-soft text-xs text-[#5A6E6C]">
+                                        <strong class="text-teal-deep">Комментарий психолога:</strong> ${t.psychologistComment}
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2 pt-2">
+                                    <button onclick="navigateTo('/${t.slug}')" class="px-4 py-2.5 rounded-xl bg-tint text-teal-deep font-bold text-xs hover:bg-[#dfeeec] transition">Читать целиком</button>
+                                    ${t.pdfUrl ? `<a href="${t.pdfUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl border border-gold-soft text-[#1E2928] font-semibold text-xs hover:bg-parchment transition">📄 Скачать PDF</a>` : ''}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderTopicLandingPage(topicKey) {
+            const t = TALES_TOPICS[topicKey];
+            const box = document.getElementById('tales-hub-container');
+            if (!t || !box) return;
+
+            box.innerHTML = `
+                ${renderTalesSubnav('/' + t.slug)}
+                <section class="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-12">
+                    <div class="text-center max-w-3xl mx-auto">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-tint text-teal-deep text-xs font-bold mb-3">${t.emoji} ${t.badge}</span>
+                        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#1E2928] leading-[1.15] mb-5">${t.title}</h1>
+                        <p class="text-base sm:text-lg text-[#5A6E6C] leading-relaxed mb-8">${t.lead}</p>
+                        <div class="flex flex-wrap items-center justify-center gap-3">
+                            <a href="https://magic-of-calm.ai.studio/" onclick="trackMvpOutboundClick('magic-of-calm', '${t.slug}')" target="_blank" rel="noopener noreferrer" class="px-7 py-4 rounded-2xl bg-teal-deep text-white font-bold text-sm sm:text-base shadow-sm transition">${t.ctaBtn} ↗</a>
+                            ${t.pdfUrl ? `<a href="${t.pdfUrl}" target="_blank" rel="noopener noreferrer" class="px-6 py-4 rounded-2xl bg-white border border-gold-soft text-[#1E2928] font-bold text-sm hover:bg-tint transition flex items-center gap-2"><i data-lucide="file-down" class="w-4 h-4 text-teal-deep"></i><span>${t.pdfLabel}</span></a>` : ''}
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl border border-gold-soft p-6 sm:p-8 space-y-4">
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2928]">${t.whyTitle}</h2>
+                        ${t.whyParagraphs.map(p => `<p class="text-sm sm:text-base text-[#1E2928]/85 leading-relaxed">${p}</p>`).join('')}
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
+                            ${t.cards.map(c => `<div class="p-4 rounded-2xl bg-parchment border border-gold-soft"><div class="text-xs font-bold text-teal-deep mb-1">${c.num}</div><div class="font-bold text-sm text-[#1E2928] mb-1">${c.title}</div><div class="text-xs text-[#5A6E6C]">${c.desc}</div></div>`).join('')}
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl border-2 border-[#008080]/30 p-6 sm:p-8 space-y-5">
+                        <div class="text-xs font-bold uppercase tracking-wider text-teal-deep">Пример готовой терапевтической сказки</div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2928]">${t.taleTitle}</h2>
+                        <div class="text-sm sm:text-base text-[#1E2928]/90 leading-relaxed whitespace-pre-line">${t.taleText}</div>
+                        <div class="p-4 rounded-2xl bg-tint/70 text-xs sm:text-sm text-[#1E2928]"><strong>💡 Совет маме:</strong> ${t.momTip}</div>
+                        <div class="p-4 rounded-2xl bg-parchment border border-gold-soft text-xs sm:text-sm text-[#5A6E6C] italic"><strong>Шёпот на ушко:</strong> ${t.whisper}</div>
+                        <div class="p-4 rounded-2xl bg-[#F7FAFA] border border-[#CBE0DE] text-xs sm:text-sm text-[#1E2928]"><strong>🧠 Комментарий психолога:</strong> ${t.psychologistComment}</div>
+                    </div>
+
+                    ${t.reviews && t.reviews.length ? `
+                        <div class="space-y-4">
+                            <h3 class="text-xl font-extrabold text-[#1E2928]">Отзывы мам</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                ${t.reviews.map(r => `<div class="bg-white rounded-2xl border border-gold-soft p-5"><p class="text-sm text-[#1E2928] mb-3 leading-relaxed">«${r.text}»</p><div class="text-xs font-bold text-teal-deep">— ${r.author}</div></div>`).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    ${t.faqs && t.faqs.length ? `
+                        <div class="bg-white rounded-3xl border border-gold-soft p-6 sm:p-8 space-y-4">
+                            <h3 class="text-xl font-extrabold text-[#1E2928]">Частые вопросы</h3>
+                            ${t.faqs.map(f => `<div class="border-b border-gold-soft pb-4 last:border-0 last:pb-0"><div class="font-bold text-sm sm:text-base text-[#1E2928] mb-1">${f.q}</div><div class="text-xs sm:text-sm text-[#5A6E6C]">${f.a}</div></div>`).join('')}
+                        </div>
+                    ` : ''}
+                </section>
+            `;
+            if (window.lucide) window.lucide.createIcons();
+        }
+
+        // 8. ЮРИДИЧЕСКИЕ СТРАНИЦЫ (/privacy, /offer — данные оператора оставляем для 152-ФЗ)
+        function renderLegalPage(type) {
+            const box = document.getElementById('legal-page-container');
+            if (!box) return;
+            const isPrivacy = type === 'privacy';
+            box.innerHTML = `
+                <div class="mb-6">
+                    <button onclick="navigateTo('/')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-primary hover:underline"><i data-lucide="arrow-left" class="w-4 h-4"></i><span>Вернуться на главную</span></button>
+                </div>
+                <div class="bg-white rounded-3xl border border-[#CBE0DE] p-6 sm:p-10 space-y-5 text-sm text-[#1E2928] leading-relaxed">
+                    <h1 class="text-2xl sm:text-3xl font-extrabold">${isPrivacy ? 'Политика конфиденциальности (152-ФЗ)' : 'Пользовательское соглашение и Публичная оферта'}</h1>
+                    <p class="text-xs text-[#5A6E6C]">Редакция от 2026 года • Сайт lovecodeplay.ru</p>
+                    ${isPrivacy ? `
+                        <p><strong>1. Общие положения.</strong> Настоящая Политика обработки персональных данных составлена в соответствии с требованиями Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных». Оператор персональных данных: Анна Головина (контактный e-mail: <a href="mailto:lovecodeplay@gmail.com" class="text-primary underline">lovecodeplay@gmail.com</a>).</p>
+                        <p><strong>2. Какие данные мы собираем.</strong> Только те контактные данные (e-mail или ник в Telegram) и текст комментария, которые пользователь добровольно вводит в формах обратной связи и листа ожидания, а также обезличенные данные аналитики (Яндекс.Метрика).</p>
+                        <p><strong>3. Цели обработки.</strong> Направление запрошенных материалов, доступа к прототипам (MVP), ответов на обратную связь и уведомлений о запуске продуктов лаборатории LoveCodePlay.</p>
+                        <p><strong>4. Отзыв согласия.</strong> Вы можете в любой момент запросить удаление ваших данных, написав на <a href="mailto:lovecodeplay@gmail.com" class="text-primary underline">lovecodeplay@gmail.com</a>.</p>
+                    ` : `
+                        <p><strong>1. Предмет соглашения.</strong> Сайт lovecodeplay.ru является открытой авторской AI-лабораторией (оператор: Анна Головина, e-mail: <a href="mailto:lovecodeplay@gmail.com" class="text-primary underline">lovecodeplay@gmail.com</a>) и предоставляет доступ к информационным материалам и интерактивным прототипам.</p>
+                        <p><strong>2. Важный дисклеймер (не является медицинской услугой).</strong> Все терапевтические сказки, упражнения КПТ/CBASP, дневники и материалы по здоровью носят исключительно информационный и образовательный характер, не являются медицинской или психотерапевтической услугой и не заменяют консультацию профильного врача или клинического психолога.</p>
+                        <p><strong>3. Оплата и цифровые продукты.</strong> Приобретение пакетов сказок и подарочных PDF-книг осуществляется через платёжного партнёра Tribute в соответствии с его условиями. По любым вопросам поддержки обращайтесь на <a href="mailto:lovecodeplay@gmail.com" class="text-primary underline">lovecodeplay@gmail.com</a>.</p>
+                    `}
+                </div>
             `;
             if (window.lucide) window.lucide.createIcons();
         }
@@ -2115,249 +2120,144 @@
             currentVideoModalPostId = null;
         };
 
-        // 10. СИГНАЛЫ, ЗАЯВКИ И ПИСЕМНЫЕ СЦЕНАРИИ
-        function buildProductSpecificEmails(proj) {
-            const isMvp = proj.status === 'mvp';
-            const linkOrWaitlist = isMvp
-                ? `Прототип «${proj.shortTitle}» уже открыт: ${proj.mvpUrl}\nСтраница проекта: https://lovecodeplay.ru/#/project/${proj.slug}`
-                : `Проект «${proj.shortTitle}» в очереди на сборку MVP. Вы в приоритетном списке — напишу лично при открытии теста.\nСтраница: https://lovecodeplay.ru/#/project/${proj.slug}`;
-
-            return {
-                emailA: `Тема: Ваш доступ и материалы по проекту «${proj.shortTitle}» (LoveCodePlay)\n\nПривет! На связи Анна Головина — продакт-менеджер (ex-Kaspersky), 15 лет в IT и мама.\n\nСпасибо за отклик на проект «${proj.title}».\n${linkOrWaitlist}\n\nОтветьте в двух словах: какую главную задачу вы хотите решить с помощью «${proj.shortTitle}»?`,
-                emailB: `Тема: Почему стандартные подходы в теме «${proj.shortTitle}» часто дают сбой\n\nПривет! Это Анна из LoveCodePlay.\n\n${proj.problemText}\n\nНапишите в ответ одну фразу: с какой самой сложной ситуацией в этой теме вы сталкиваетесь сейчас?`,
-                emailC: `Тема: Как устроен «${proj.shortTitle}» внутри и план обновлений\n\nПривет! Сессия занимает 5–10 минут, интерфейс спокойный и бережный, а всё открывается в браузере.\n\nПерейти к проекту: https://lovecodeplay.ru/#/project/${proj.slug}`
-            };
-        }
-
-        window.renderDynamicProductEmails = function(projectId) {
-            selectedEmailProjectId = projectId || selectedEmailProjectId;
-            const proj = PROJECTS_DATA.find(p => p.id === selectedEmailProjectId) || PROJECTS_DATA[0];
-            const emails = buildProductSpecificEmails(proj);
-            const setTxt = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
-            setTxt('hq-email-caption-1', `ПИСЬМО A ДЛЯ «${proj.shortTitle.toUpperCase()}» • МГНОВЕННО`);
-            setTxt('hq-email-caption-2', `ПИСЬМО B ДЛЯ «${proj.shortTitle.toUpperCase()}» • ДЕНЬ 2`);
-            setTxt('hq-email-caption-3', `ПИСЬМО C ДЛЯ «${proj.shortTitle.toUpperCase()}» • ДЕНЬ 5`);
-            setTxt('hq-email-1', emails.emailA);
-            setTxt('hq-email-2', emails.emailB);
-            setTxt('hq-email-3', emails.emailC);
-        };
-
-        window.copyPersonalizedReplyForLead = function(projectId, contactEmail, btn) {
-            const proj = PROJECTS_DATA.find(p => p.id === projectId) || PROJECTS_DATA[0];
-            const { emailA } = buildProductSpecificEmails(proj);
-            navigator.clipboard?.writeText(`Кому: ${contactEmail}\n` + emailA).catch(() => {});
-            const old = btn.textContent;
-            btn.textContent = 'Скопировано ✓';
-            setTimeout(() => { btn.textContent = old; }, 1600);
-        };
-
-        async function pushRealLeadEvent(entry, forceRecord = false) {
+        // 10. СИГНАЛЫ («🔥 +1»), ЗАЯВКИ И ФОРМЫ
+        async function pushRealLeadEvent(payload, forceRecord = false) {
             if (shouldIgnoreCurrentAction(forceRecord)) return;
-            const proj = PROJECTS_DATA.find(p => p.id === entry.projectId) || PROJECTS_DATA[0];
-            const { emailA } = buildProductSpecificEmails(proj);
-            const enriched = {
-                ...entry, projectStatus: proj.status,
-                projectMvpUrl: proj.mvpUrl || `https://lovecodeplay.ru/#/project/${proj.slug}`,
-                autoEmailSubject: `Ваш доступ по проекту «${proj.shortTitle}» (LoveCodePlay)`,
-                autoEmailBody: emailA,
-                journey: currentVisitorJourney.slice(-5).join(' → ')
-            };
-            leadsCollectionData.unshift(enriched);
-            if (enriched.projectId && typeof realSignalCountsMap[enriched.projectId] === 'number') realSignalCountsMap[enriched.projectId] += 1;
-
-            if (webhookUrl) {
-                try { fetch(webhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(enriched) }); } catch (e) {}
+            leadsCollectionData.unshift(payload);
+            if (payload.type === 'upvote' && payload.projectId) {
+                realSignalCountsMap[payload.projectId] = (realSignalCountsMap[payload.projectId] || 0) + 1;
             }
             if (db && currentUser) {
-                try { await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'leads'), enriched); } catch (e) {}
+                try {
+                    const docRef = await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'leads'), payload);
+                    payload._docId = docRef.id;
+                } catch (e) {}
             }
-            renderAdminHQ();
+            if (webhookUrl && payload.type === 'signup') {
+                try {
+                    fetch(webhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                } catch (e) {}
+            }
         }
+
+        window.handleAnonymousSignal = async function(projectId, sourceCta, e) {
+            if (e) e.stopPropagation();
+            if (votedProjectsSet.has(projectId)) return;
+            votedProjectsSet.add(projectId);
+            localStorage.setItem('lcp_voted_projects', JSON.stringify(Array.from(votedProjectsSet)));
+
+            const proj = PROJECTS_DATA.find(p => p.id === projectId);
+            await pushRealLeadEvent({
+                type: 'upvote', status: 'new', email: '', projectId,
+                projectTitle: proj ? proj.shortTitle : projectId,
+                sourceCta: sourceCta || 'Кнопка +1', comment: '', createdAt: new Date().toISOString()
+            });
+
+            renderHomeCatalog();
+            if (currentProjectSlug) renderProjectLanding(currentProjectSlug);
+            if (currentArticlePostId) renderDedicatedArticlePage(currentArticlePostId);
+            if (currentVideoModalPostId) openVideoModal(currentVideoModalPostId);
+        };
 
         window.submitProjectLandingForm = async function(e, projectId, slug) {
             e.preventDefault();
-            const contactInput = document.getElementById('landing-input-contact');
-            const errorEl = document.getElementById('landing-contact-error');
-            const statusEl = document.getElementById('landing-form-status');
-            const contact = contactInput.value.trim();
-            const comment = document.getElementById('landing-input-comment').value.trim();
-            const proj = PROJECTS_DATA.find(item => item.id === projectId);
-
+            const contactEl = document.getElementById('landing-input-contact');
+            const errEl = document.getElementById('landing-contact-error');
+            const commentEl = document.getElementById('landing-input-comment');
+            const contact = contactEl.value.trim();
             if (!isValidContact(contact)) {
-                errorEl.textContent = CONTACT_ERROR_TEXT;
-                errorEl.classList.remove('hidden');
-                statusEl?.classList.add('hidden');
-                contactInput.focus();
+                errEl.textContent = CONTACT_ERROR_TEXT;
+                errEl.classList.remove('hidden');
+                contactEl.focus();
                 return;
             }
-            errorEl?.classList.add('hidden');
+            const proj = PROJECTS_DATA.find(p => p.id === projectId);
             await pushRealLeadEvent({
                 type: 'signup', status: 'new', email: contact, projectId,
-                projectTitle: proj ? proj.shortTitle : slug, sourceCta: `Лендинг /project/${slug}`, comment, createdAt: new Date().toISOString()
+                projectTitle: proj ? proj.shortTitle : slug,
+                sourceCta: `Лендинг /project/${slug}`, comment: commentEl.value.trim(), createdAt: new Date().toISOString()
             });
-            statusEl?.classList.remove('hidden');
-            contactInput.value = '';
-            document.getElementById('landing-input-comment').value = '';
+            document.getElementById('landing-form-status')?.classList.remove('hidden');
+            contactEl.value = '';
+            commentEl.value = '';
         };
 
         window.submitInlineWaitlistForm = async function(e, projectId, sourceLabel) {
             e.preventDefault();
             const form = e.target;
+            const wrap = form.parentElement;
             const input = form.querySelector('.wait-contact-input');
-            const errorMsg = form.parentElement.querySelector('.wait-error-msg');
-            const statusMsg = form.parentElement.querySelector('.wait-status-msg');
-            const contact = input ? input.value.trim() : '';
-            const proj = PROJECTS_DATA.find(item => item.id === projectId);
-
+            const errEl = wrap.querySelector('.wait-error-msg');
+            const statusEl = wrap.querySelector('.wait-status-msg');
+            const contact = (input?.value || '').trim();
             if (!isValidContact(contact)) {
-                if (errorMsg) { errorMsg.textContent = CONTACT_ERROR_TEXT; errorMsg.classList.remove('hidden'); }
-                statusMsg?.classList.add('hidden');
+                if (errEl) { errEl.textContent = CONTACT_ERROR_TEXT; errEl.classList.remove('hidden'); }
                 input?.focus();
                 return;
             }
-            errorMsg?.classList.add('hidden');
+            const proj = PROJECTS_DATA.find(p => p.id === projectId);
             await pushRealLeadEvent({
                 type: 'signup', status: 'new', email: contact, projectId,
-                projectTitle: proj ? proj.shortTitle : projectId, sourceCta: sourceLabel,
-                comment: 'Запись в лист ожидания со страницы статьи/видео', createdAt: new Date().toISOString()
+                projectTitle: proj ? proj.shortTitle : projectId,
+                sourceCta: sourceLabel, comment: 'Запись из статьи/видео', createdAt: new Date().toISOString()
             });
+            if (statusEl) statusEl.classList.remove('hidden');
             if (input) input.value = '';
-            statusMsg?.classList.remove('hidden');
         };
 
-        window.handleAnonymousSignal = async function(projectId, sourceLabel, event) {
-            if (event) event.stopPropagation();
-            const proj = PROJECTS_DATA.find(p => p.id === projectId);
-            if (!proj) return;
-
-            if (votedProjectsSet.has(projectId)) {
-                votedProjectsSet.delete(projectId);
-                if (!shouldIgnoreCurrentAction()) realSignalCountsMap[projectId] = Math.max(0, (realSignalCountsMap[projectId] || 0) - 1);
+        // 11. АДМИНКА (`/admin`): АВТОРИЗАЦИЯ, ВОРОНКА, GTM, ПИСЬМА, CMS, SITEMAP
+        function refreshAdminGateUI() {
+            const gate = document.getElementById('admin-auth-gate');
+            const body = document.getElementById('admin-protected-body');
+            if (!gate || !body) return;
+            if (isOwnerSessionClaimed) {
+                gate.classList.add('hidden');
+                body.classList.remove('hidden');
+                const toggle = document.getElementById('hq-ignore-own-toggle');
+                if (toggle) toggle.checked = ignoreOwnerTraffic;
+                window.toggleIgnoreOwnVisits(ignoreOwnerTraffic);
             } else {
-                votedProjectsSet.add(projectId);
-                await pushRealLeadEvent({
-                    type: 'upvote', email: 'Анонимный клик 🔥 +1', projectId: proj.id,
-                    projectTitle: proj.shortTitle, sourceCta: sourceLabel, comment: '', createdAt: new Date().toISOString()
-                });
+                gate.classList.remove('hidden');
+                body.classList.add('hidden');
             }
-
-            if (!document.getElementById('view-home').classList.contains('hidden')) renderHomeCatalog();
-            if (!document.getElementById('view-project').classList.contains('hidden')) renderProjectLandingPage(proj.slug);
-            if (!document.getElementById('view-article').classList.contains('hidden') && currentArticlePostId) renderDedicatedArticlePage(currentArticlePostId);
-            const modalOverlay = document.getElementById('modal-overlay');
-            if (modalOverlay && !modalOverlay.classList.contains('hidden') && currentVideoModalPostId) window.openVideoModal(currentVideoModalPostId);
-            renderAdminHQ();
-        };
-
-        // 11. АДМИНКА `/admin` И ГЕНЕРАЦИЯ SITEMAP.XML
-        window.downloadFreshSitemapXml = function() {
-            const today = getMoscowDateKey();
-            const urls = [
-                { loc: 'https://lovecodeplay.ru/', changefreq: 'weekly', priority: '1.0' },
-                { loc: 'https://lovecodeplay.ru/tariffs', changefreq: 'monthly', priority: '0.8' },
-                { loc: 'https://lovecodeplay.ru/gift', changefreq: 'monthly', priority: '0.8' },
-                { loc: 'https://lovecodeplay.ru/sample-tale', changefreq: 'monthly', priority: '0.8' },
-                { loc: 'https://lovecodeplay.ru/fears', changefreq: 'monthly', priority: '0.8' },
-                { loc: 'https://lovecodeplay.ru/siblings', changefreq: 'monthly', priority: '0.8' },
-                { loc: 'https://lovecodeplay.ru/courage', changefreq: 'monthly', priority: '0.8' },
-                { loc: 'https://lovecodeplay.ru/hero', changefreq: 'monthly', priority: '0.8' },
-                { loc: 'https://lovecodeplay.ru/night', changefreq: 'monthly', priority: '0.8' },
-                { loc: 'https://lovecodeplay.ru/caprizy', changefreq: 'monthly', priority: '0.8' },
-                { loc: 'https://lovecodeplay.ru/blog', changefreq: 'weekly', priority: '0.8' }
-            ];
-            PROJECTS_DATA.forEach(p => {
-                urls.push({
-                    loc: `https://lovecodeplay.ru/project/${p.slug}`,
-                    changefreq: p.status === 'mvp' ? 'weekly' : 'monthly',
-                    priority: p.slug === 'magic-of-calm' ? '0.9' : (p.status === 'mvp' ? '0.7' : '0.6')
-                });
-            });
-            DZEN_POSTS.filter(post => post.type === 'Статья').forEach(post => {
-                urls.push({ loc: `https://lovecodeplay.ru/blog/${post.id}`, changefreq: 'monthly', priority: '0.6' });
-            });
-
-            const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-                urls.map(u => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`).join('\n') +
-                `\n</urlset>\n`;
-
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(new Blob([xml], { type: 'application/xml;charset=utf-8;' }));
-            a.download = 'sitemap.xml';
-            a.click();
-        };
+        }
 
         window.signInOwnerWithGoogle = async function() {
             const msg = document.getElementById('admin-auth-msg');
-            if (!auth) { window.claimOwnerInPreview(); return; }
+            if (!auth) {
+                window.claimOwnerInPreview();
+                return;
+            }
             try {
                 const provider = new GoogleAuthProvider();
-                await signInWithPopup(auth, provider);
+                const res = await signInWithPopup(auth, provider);
+                currentUser = res.user;
                 isOwnerSessionClaimed = true;
                 localStorage.setItem('lcp_owner_claimed', 'true');
-                document.getElementById('admin-auth-gate')?.classList.add('hidden');
-                document.getElementById('admin-protected-body')?.classList.remove('hidden');
-                renderAdminHQ();
+                if (msg) msg.textContent = `Вход выполнен: ${res.user.email || 'Owner'}`;
+                renderAdminDashboard();
             } catch (err) {
-                if (msg) msg.textContent = 'Не удалось открыть окно Google: ' + (err.message || 'попробуйте кнопку превью');
+                if (msg) msg.textContent = 'Не удалось открыть окно Google (возможно, домен в превью) — используй кнопку «Открыть сессию владельца в превью».';
             }
         };
 
         window.claimOwnerInPreview = function() {
             isOwnerSessionClaimed = true;
             localStorage.setItem('lcp_owner_claimed', 'true');
-            document.getElementById('admin-auth-gate')?.classList.add('hidden');
-            document.getElementById('admin-protected-body')?.classList.remove('hidden');
-            renderAdminHQ();
+            renderAdminDashboard();
         };
 
         window.lockAdminSession = function() {
             isOwnerSessionClaimed = false;
             localStorage.removeItem('lcp_owner_claimed');
-            document.getElementById('admin-auth-gate')?.classList.remove('hidden');
-            document.getElementById('admin-protected-body')?.classList.add('hidden');
+            refreshAdminGateUI();
         };
 
-        window.saveWebhookUrl = async function(val) {
-            webhookUrl = (val || '').trim();
-            if (db && currentUser) {
-                try { await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'hq_webhook'), { webhookUrl }); } catch (e) {}
-            }
-        };
-
-        window.updateLeadStatus = async function(leadIndex, newStatus) {
-            const lead = leadsCollectionData[leadIndex];
-            if (!lead) return;
-            lead.status = newStatus;
-            if (db && currentUser && lead.id) {
-                try { await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'leads', lead.id), { status: newStatus }); } catch (e) {}
-            }
-        };
-
-        window.exportLeadsToCsv = function() {
-            const rows = [['Дата (МСК)', 'Тип', 'Статус', 'Контакт', 'Продукт', 'Источник', 'Комментарий']];
-            leadsCollectionData.forEach(l => {
-                const stLabel = LEAD_STATUS_OPTIONS.find(o => o.value === (l.status || 'new'))?.label || 'Новая';
-                rows.push([formatMoscowTime(l.createdAt), l.type, stLabel, l.email, l.projectTitle, l.sourceCta, (l.comment || '').replace(/\n/g, ' ')]);
-            });
-            const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(';')).join('\n');
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-            a.download = `lovecodeplay_leads_${getMoscowDateKey()}.csv`;
-            a.click();
-        };
-
-        window.clearRealLeadsForTest = function() {
-            leadsCollectionData = [];
-            analyticsEventsData = [];
-            PROJECTS_DATA.forEach(p => { realSignalCountsMap[p.id] = 0; realViewsCountsMap[p.id] = 0; realMvpClicksMap[p.id] = 0; });
-            renderAdminHQ();
-        };
-
-        function populateAdminSelects() {
+        function populateAdminProjectSelects() {
             const opts = PROJECTS_DATA.map(p => `<option value="${p.id}">${p.shortTitle} (${p.status === 'mvp' ? 'MVP' : 'Концепт'})</option>`).join('');
             ['hq-gtm-project-select', 'hq-email-project-select', 'vp-project'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el && !el.options.length) el.innerHTML = opts;
+                const sel = document.getElementById(id);
+                if (sel) sel.innerHTML = opts;
             });
             const gtmSel = document.getElementById('hq-gtm-project-select');
             if (gtmSel) gtmSel.value = selectedGtmProjectId;
@@ -2365,167 +2265,255 @@
             if (emSel) emSel.value = selectedEmailProjectId;
         }
 
-        function renderAdminHQ() {
+        function renderAdminDashboard() {
+            refreshAdminGateUI();
             if (!isOwnerSessionClaimed) return;
-            populateAdminSelects();
+            populateAdminProjectSelects();
 
-            const toggle = document.getElementById('hq-ignore-own-toggle');
-            if (toggle) toggle.checked = ignoreOwnerTraffic;
+            const whInput = document.getElementById('hq-webhook-url');
+            if (whInput) whInput.value = webhookUrl;
 
-            const views = analyticsEventsData.filter(e => ['view_home', 'view_project', 'view_blog', 'view_article'].includes(e.kind));
-            const projViews = analyticsEventsData.filter(e => e.kind === 'view_project').length;
-            const mvpClicks = analyticsEventsData.filter(e => e.kind === 'click_mvp').length;
+            const viewsCount = analyticsEventsData.filter(e => e.kind && e.kind.startsWith('view_')).length;
+            const projectViewsCount = analyticsEventsData.filter(e => e.kind === 'view_project').length;
+            const mvpClicksCount = analyticsEventsData.filter(e => e.kind === 'click_mvp').length;
             const signups = leadsCollectionData.filter(l => l.type === 'signup');
             const upvotes = leadsCollectionData.filter(l => l.type === 'upvote');
             const todayKey = getMoscowDateKey();
-            const todaySignals = leadsCollectionData.filter(l => getMoscowDateKey(l.createdAt) === todayKey).length;
+            const todayCount = leadsCollectionData.filter(l => getMoscowDateKey(l.createdAt) === todayKey).length;
 
-            const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-            setTxt('hq-stat-views', views.length);
-            setTxt('hq-stat-total-signals', leadsCollectionData.length);
-            setTxt('hq-stat-leads', signups.length);
-            setTxt('hq-stat-upvotes', upvotes.length);
-            setTxt('hq-stat-today', todaySignals);
+            document.getElementById('hq-stat-views').textContent = viewsCount;
+            document.getElementById('hq-stat-total-signals').textContent = leadsCollectionData.length;
+            document.getElementById('hq-stat-leads').textContent = signups.length;
+            document.getElementById('hq-stat-upvotes').textContent = upvotes.length;
+            document.getElementById('hq-stat-today').textContent = todayCount;
 
-            const baseV = Math.max(1, views.length);
-            const funnelBox = document.getElementById('hq-funnel-steps');
-            if (funnelBox) {
-                funnelBox.innerHTML = `
-                    <div class="flex justify-between"><span>Шаг 1. Все просмотры страниц гостями</span><strong>${views.length} (100%)</strong></div>
-                    <div class="flex justify-between"><span>Шаг 2. Переходы на лендинги продуктов</span><strong>${projViews} (${((projViews / baseV) * 100).toFixed(1)}%)</strong></div>
-                    <div class="flex justify-between"><span>Шаг 3. Целевые действия: 🔥 +1 (${upvotes.length}) + клики в MVP (${mvpClicks})</span><strong>${upvotes.length + mvpClicks} (${(((upvotes.length + mvpClicks) / baseV) * 100).toFixed(1)}%)</strong></div>
-                    <div class="flex justify-between"><span>Шаг 4. Оставленные контакты</span><strong>${signups.length} (${((signups.length / baseV) * 100).toFixed(1)}%)</strong></div>
-                `;
-            }
+            const baseV = Math.max(1, viewsCount);
+            const targetActions = upvotes.length + mvpClicksCount;
+            document.getElementById('hq-funnel-steps').innerHTML = `
+                <div class="flex justify-between"><span>Шаг 1. Все просмотры страниц гостями</span><strong>${viewsCount} (100%)</strong></div>
+                <div class="flex justify-between"><span>Шаг 2. Переходы на лендинги продуктов</span><strong>${projectViewsCount} (${((projectViewsCount / baseV) * 100).toFixed(1)}%)</strong></div>
+                <div class="flex justify-between"><span>Шаг 3. Целевые действия: 🔥 +1 (${upvotes.length}) + клики в MVP (${mvpClicksCount})</span><strong>${targetActions} (${((targetActions / baseV) * 100).toFixed(1)}%)</strong></div>
+                <div class="flex justify-between"><span>Шаг 4. Оставленные контакты</span><strong>${signups.length} (${((signups.length / baseV) * 100).toFixed(1)}%)</strong></div>
+            `;
 
-            const perDay = {};
-            leadsCollectionData.forEach(l => { const k = getMoscowDateKey(l.createdAt); perDay[k] = (perDay[k] || 0) + 1; });
-            const perDayRow = document.getElementById('hq-per-day-row');
-            if (perDayRow) {
-                const entries = Object.entries(perDay).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 7);
-                perDayRow.innerHTML = entries.length ? entries.map(([d, c]) => `<span>${d}: <strong class="text-primary">${c}</strong></span>`).join('') : '<span class="text-xs text-[#64748B]">Пока нет событий</span>';
-            }
+            const dayCounts = {};
+            leadsCollectionData.forEach(l => {
+                const k = getMoscowDateKey(l.createdAt);
+                dayCounts[k] = (dayCounts[k] || 0) + 1;
+            });
+            const dayEntries = Object.entries(dayCounts).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 7);
+            document.getElementById('hq-per-day-row').innerHTML = dayEntries.length
+                ? dayEntries.map(([d, c]) => `<span>${d}: <strong>${c}</strong></span>`).join('')
+                : '<span class="text-xs text-[#64748B]">Пока нет зафиксированных событий по дням.</span>';
 
-            const rankBox = document.getElementById('hq-projects-ranking');
-            if (rankBox) {
-                rankBox.innerHTML = PROJECTS_DATA.map(p => {
-                    const pv = realViewsCountsMap[p.id] || 0;
-                    const ps = leadsCollectionData.filter(l => l.projectId === p.id && l.type === 'signup').length;
-                    const pu = leadsCollectionData.filter(l => l.projectId === p.id && l.type === 'upvote').length;
-                    const cr = pv > 0 ? ((ps / pv) * 100).toFixed(1) : '0.0';
-                    return `<div class="flex flex-wrap items-center justify-between gap-2 py-1.5 border-b border-[#F0F5F5] text-xs"><span class="font-semibold text-[#1E2928]">${p.shortTitle}</span><span class="text-[#5A6E6C]">Просм: <b>${pv}</b> • 🔥: <b>${pu}</b> • Контакты: <b>${ps}</b> • CR: <b>${cr}%</b></span></div>`;
-                }).join('');
-            }
+            document.getElementById('hq-projects-ranking').innerHTML = PROJECTS_DATA.map(p => {
+                const pv = analyticsEventsData.filter(e => e.kind === 'view_project' && e.projectId === p.id).length;
+                const pu = upvotes.filter(l => l.projectId === p.id).length;
+                const pl = signups.filter(l => l.projectId === p.id).length;
+                const cr = pv > 0 ? (((pu + pl) / pv) * 100).toFixed(1) : '0.0';
+                return `<div class="flex flex-wrap items-center justify-between gap-2 py-1 border-b border-[#F0F5F5] last:border-0"><span class="font-semibold text-[#1E2928]">${p.shortTitle}</span><span class="text-xs text-[#5A6E6C]">Просм: <strong>${pv}</strong> • 🔥: <strong>${pu}</strong> • Контакты: <strong>${pl}</strong> • CR: <strong>${cr}%</strong></span></div>`;
+            }).join('');
 
-            const jBox = document.getElementById('hq-journeys-list');
-            if (jBox) {
-                const last = analyticsEventsData.slice(0, 6);
-                jBox.innerHTML = last.length ? last.map(e => `<div>[${e.source}] ${e.journey || e.stepLabel} <span class="opacity-60">(${formatMoscowTime(e.createdAt)})</span></div>`).join('') : '<div>Пока нет переходов гостей.</div>';
-            }
+            const journeys = analyticsEventsData.slice(0, 6);
+            document.getElementById('hq-journeys-list').innerHTML = journeys.length
+                ? journeys.map(j => `<div class="p-2.5 rounded-xl bg-[#F7FAFA] border border-[#E6EFEF]"><strong>${formatMoscowTime(j.createdAt)}</strong> • ${j.source} • ${j.journey || j.stepLabel}</div>`).join('')
+                : '<div class="text-xs text-[#64748B]">Пока нет записей переходов реальных гостей.</div>';
 
-            const streamBox = document.getElementById('hq-leads-stream');
-            if (streamBox) {
-                streamBox.innerHTML = leadsCollectionData.length ? leadsCollectionData.slice(0, 30).map((l, idx) => `
-                    <div class="py-3.5 space-y-2">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div>
-                                <span class="font-bold text-[#1E2928]">${l.email}</span>
-                                <span class="text-xs text-primary font-semibold ml-2">${l.projectTitle}</span>
-                                <span class="text-[11px] text-[#64748B] ml-2">${l.sourceCta || ''}</span>
+            document.getElementById('hq-leads-stream').innerHTML = signups.length
+                ? signups.map((l, idx) => `
+                    <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <strong class="text-[#1E2928]">${l.email}</strong>
+                                <span class="px-2 py-0.5 rounded-md bg-tint text-primary text-[11px] font-semibold">${l.projectTitle || l.projectId}</span>
+                                <span class="text-[11px] text-[#64748B]">${formatMoscowTime(l.createdAt)}</span>
                             </div>
-                            <span class="text-[11px] text-[#64748B]">${formatMoscowTime(l.createdAt)}</span>
+                            <div class="text-xs text-[#5A6E6C]">${l.sourceCta || ''}${l.comment ? ' • «' + l.comment + '»' : ''}</div>
                         </div>
-                        ${l.comment ? `<div class="text-xs text-[#4A433C] bg-[#F7FAFA] p-2.5 rounded-xl">${l.comment}</div>` : ''}
-                        ${l.type === 'signup' ? `
-                            <div class="flex flex-wrap items-center gap-2 pt-1">
-                                <select onchange="updateLeadStatus(${idx}, this.value)" class="px-2.5 py-1 rounded-lg border border-[#CBE0DE] text-xs bg-white text-[#1E2928]">
-                                    ${LEAD_STATUS_OPTIONS.map(o => `<option value="${o.value}" ${(l.status || 'new') === o.value ? 'selected' : ''}>${o.label}</option>`).join('')}
-                                </select>
-                                <button onclick="copyPersonalizedReplyForLead('${l.projectId}', '${l.email}', this)" class="px-2.5 py-1 rounded-lg bg-tint text-primary text-xs font-semibold hover:bg-[#dfeeec] transition">
-                                    Скопировать письмо под «${l.projectTitle}»
-                                </button>
-                            </div>
-                        ` : ''}
+                        <select onchange="updateLeadStatus(${idx}, this.value)" class="px-2.5 py-1.5 rounded-lg border border-[#CBE0DE] text-xs bg-[#F7FAFA] shrink-0">
+                            ${LEAD_STATUS_OPTIONS.map(o => `<option value="${o.value}" ${(l.status || 'new') === o.value ? 'selected' : ''}>${o.label}</option>`).join('')}
+                        </select>
                     </div>
-                `).join('') : '<div class="py-4 text-xs text-[#64748B]">Реальных заявок пока нет.</div>';
-            }
+                `).join('')
+                : '<div class="py-4 text-xs text-[#64748B]">Пока нет заявок с контактами.</div>';
 
             renderGtmMatrix();
             renderDynamicProductEmails(selectedEmailProjectId);
             calculateHqVerdict();
+            renderCmsPublishedList();
+        }
 
-            const cmsList = document.getElementById('hq-cms-published-list');
-            if (cmsList && dynamicCmsItems.length) {
-                cmsList.innerHTML = dynamicCmsItems.map(item => `<div>• [${item.kind === 'landing' ? 'Лендинг' : item.type}] <strong>${item.title}</strong></div>`).join('');
+        window.updateLeadStatus = async function(signupIdx, newStatus) {
+            const signups = leadsCollectionData.filter(l => l.type === 'signup');
+            const target = signups[signupIdx];
+            if (!target) return;
+            target.status = newStatus;
+            if (db && currentUser && target._docId) {
+                try {
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'leads', target._docId), { status: newStatus });
+                } catch (e) {}
+            }
+        };
+
+        window.saveWebhookUrl = function(val) {
+            webhookUrl = (val || '').trim();
+            localStorage.setItem('lcp_webhook_url', webhookUrl);
+        };
+
+        window.exportLeadsToCsv = function() {
+            const rows = [['Date_MSK', 'Type', 'Status', 'Contact', 'Project', 'Source', 'Comment']];
+            leadsCollectionData.forEach(l => {
+                rows.push([
+                    formatMoscowTime(l.createdAt), l.type || '', l.status || 'new', l.email || '',
+                    l.projectTitle || l.projectId || '', l.sourceCta || '', (l.comment || '').replace(/\n/g, ' ')
+                ]);
+            });
+            const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `lovecodeplay-leads-${getMoscowDateKey()}.csv`;
+            a.click();
+        };
+
+        window.clearRealLeadsForTest = function() {
+            leadsCollectionData = [];
+            analyticsEventsData = [];
+            PROJECTS_DATA.forEach(p => { realSignalCountsMap[p.id] = 0; realViewsCountsMap[p.id] = 0; });
+            renderAdminDashboard();
+        };
+
+        window.triggerSimulatedLead = async function() {
+            const proj = PROJECTS_DATA[0];
+            await recordAnalyticsEvent('view_project', proj.id, 'Симуляция лендинга', true);
+            await pushRealLeadEvent({
+                type: 'signup', status: 'new', email: 'demo-mama@yandex.ru', projectId: proj.id,
+                projectTitle: proj.shortTitle, sourceCta: 'Симуляция визита', comment: 'Очень жду PDF-книгу!', createdAt: new Date().toISOString()
+            }, true);
+            renderAdminDashboard();
+        };
+
+        // GTM МАТРИЦА
+        function persistGtmState() {
+            localStorage.setItem('lcp_gtm_state', JSON.stringify(gtmState));
+            if (db && currentUser) {
+                setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'gtm_state', 'main'), gtmState).catch(() => {});
             }
         }
 
         function renderGtmMatrix() {
             const globalBox = document.getElementById('hq-global-gtm-box');
-            if (globalBox) {
-                globalBox.innerHTML = gtmState.globalTasks.map((t, i) => `
-                    <label class="flex items-start gap-2.5 text-xs sm:text-sm cursor-pointer">
-                        <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleGtmGlobalTask(${i}, this.checked)" class="mt-0.5 rounded border-[#CBE0DE] text-[#2E6F6B]">
-                        <span class="${t.done ? 'line-through text-[#94A8A6]' : 'text-[#1E2928]'}">${t.label}</span>
-                    </label>
-                `).join('');
+            const detailsBox = document.getElementById('hq-product-gtm-details');
+            const summaryEl = document.getElementById('hq-gtm-overall-summary');
+            if (!globalBox || !detailsBox) return;
+
+            globalBox.innerHTML = gtmState.globalTasks.map((t, idx) => `
+                <label class="flex items-start gap-2.5 text-sm cursor-pointer">
+                    <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleGlobalGtmTask(${idx}, this.checked)" class="mt-1 rounded border-[#CBE0DE] text-[#2E6F6B]">
+                    <span class="${t.done ? 'line-through text-[#64748B]' : 'text-[#1E2928]'}">${t.label}</span>
+                </label>
+            `).join('');
+
+            if (!gtmState.byProject[selectedGtmProjectId]) {
+                gtmState.byProject[selectedGtmProjectId] = { dzen: [false,false,false,false,false], pinCarousels: [false,false,false], pinVideos: [false,false,false], pinStatic: [false,false,false,false] };
             }
-            const state = gtmState.byProject[selectedGtmProjectId] || { dzen: [false,false,false,false,false], pinCarousels: [false,false,false], pinVideos: [false,false,false], pinStatic: [false,false,false,false] };
-            const details = document.getElementById('hq-product-gtm-details');
-            if (details) {
-                const mkGroup = (key, title, items) => `
-                    <div>
-                        <div class="hq-caption mb-2">${title} (${items.filter(Boolean).length}/${items.length})</div>
-                        <div class="flex flex-wrap gap-2">
-                            ${items.map((done, idx) => `<label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs cursor-pointer ${done ? 'bg-tint border-[#2E6F6B] text-primary font-semibold' : 'bg-[#F7FAFA] border-[#DCE5E4]'}"><input type="checkbox" ${done ? 'checked' : ''} onchange="toggleGtmProductItem('${key}', ${idx}, this.checked)" class="rounded"><span>#${idx + 1}</span></label>`).join('')}
-                        </div>
+            const st = gtmState.byProject[selectedGtmProjectId];
+            const renderGroup = (title, key, arr) => `
+                <div>
+                    <div class="hq-caption mb-2">${title} (${arr.filter(Boolean).length}/${arr.length})</div>
+                    <div class="flex flex-wrap gap-2">
+                        ${arr.map((done, i) => `
+                            <button type="button" onclick="toggleProductGtmTask('${key}', ${i})" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${done ? 'bg-primary text-white border-[#2E6F6B]' : 'bg-[#F7FAFA] text-[#1E2928] border-[#CBE0DE] hover:bg-tint'}">
+                                ${done ? '✓' : '○'} #${i + 1}
+                            </button>
+                        `).join('')}
                     </div>
-                `;
-                details.innerHTML = mkGroup('dzen', 'Статьи Дзен', state.dzen) + mkGroup('pinCarousels', 'Pinterest Карусели', state.pinCarousels) + mkGroup('pinVideos', 'Pinterest Видео', state.pinVideos) + mkGroup('pinStatic', 'Pinterest Статика', state.pinStatic);
-            }
+                </div>
+            `;
+            detailsBox.innerHTML = renderGroup('Статьи на Яндекс.Дзен', 'dzen', st.dzen)
+                + renderGroup('Карусели Pinterest', 'pinCarousels', st.pinCarousels)
+                + renderGroup('Видео-пины Pinterest', 'pinVideos', st.pinVideos)
+                + renderGroup('Статичные пины Pinterest', 'pinStatic', st.pinStatic);
+
+            const allItems = [...st.dzen, ...st.pinCarousels, ...st.pinVideos, ...st.pinStatic];
+            if (summaryEl) summaryEl.textContent = `Выполнено по продукту: ${allItems.filter(Boolean).length} из ${allItems.length}`;
         }
 
-        async function saveGtmStateToCloud() {
-            if (db && currentUser) {
-                try { await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'hq_gtm_matrix'), { stateJson: JSON.stringify(gtmState) }); } catch (e) {}
-            }
-        }
-
-        window.selectGtmProject = function(id) { selectedGtmProjectId = id; renderGtmMatrix(); };
-        window.toggleGtmGlobalTask = function(i, val) { gtmState.globalTasks[i].done = val; renderGtmMatrix(); saveGtmStateToCloud(); };
-        window.toggleGtmProductItem = function(key, idx, val) {
-            if (!gtmState.byProject[selectedGtmProjectId]) gtmState.byProject[selectedGtmProjectId] = { dzen:[false,false,false,false,false], pinCarousels:[false,false,false], pinVideos:[false,false,false], pinStatic:[false,false,false,false] };
-            gtmState.byProject[selectedGtmProjectId][key][idx] = val;
+        window.selectGtmProject = function(pid) {
+            selectedGtmProjectId = pid;
             renderGtmMatrix();
-            saveGtmStateToCloud();
+        };
+
+        window.toggleGlobalGtmTask = function(idx, checked) {
+            gtmState.globalTasks[idx].done = checked;
+            persistGtmState();
+            renderGtmMatrix();
+        };
+
+        window.toggleProductGtmTask = function(groupKey, idx) {
+            gtmState.byProject[selectedGtmProjectId][groupKey][idx] = !gtmState.byProject[selectedGtmProjectId][groupKey][idx];
+            persistGtmState();
+            renderGtmMatrix();
+        };
+
+        // ПИСЬМА (С «НА СВЯЗИ LOVECODEPLAY»)
+        function buildProductSpecificEmails(proj) {
+            const isMvp = proj.status === 'mvp';
+            const linkOrWaitlist = isMvp
+                ? `Прототип «${proj.shortTitle}» уже открыт: ${proj.mvpUrl}\nСтраница проекта: https://lovecodeplay.ru/#/project/${proj.slug}`
+                : `Проект «${proj.shortTitle}» в очереди на сборку MVP. Вы в приоритетном списке — напишу лично при открытии теста.\nСтраница: https://lovecodeplay.ru/#/project/${proj.slug}`;
+
+            return {
+                emailA: `Тема: Ваш доступ и материалы по проекту «${proj.shortTitle}» (LoveCodePlay)\n\nПривет! На связи LoveCodePlay — открытая инди AI-лаборатория.\n\nСпасибо за отклик на проект «${proj.title}».\n${linkOrWaitlist}\n\nОтветьте в двух словах: какую главную задачу вы хотите решить с помощью «${proj.shortTitle}»?`,
+                emailB: `Тема: Почему стандартные подходы в теме «${proj.shortTitle}» часто дают сбой\n\nПривет! На связи LoveCodePlay.\n\n${proj.problemText}\n\nНапишите в ответ одну фразу: с какой самой сложной ситуацией в этой теме вы сталкиваетесь сейчас?`,
+                emailC: `Тема: Как устроен «${proj.shortTitle}» внутри и план обновлений\n\nПривет! Сессия занимает 5–10 минут, интерфейс спокойный и бережный, а всё открывается в браузере.\n\nПерейти к проекту: https://lovecodeplay.ru/#/project/${proj.slug}`
+            };
+        }
+
+        window.renderDynamicProductEmails = function(projectId) {
+            selectedEmailProjectId = projectId;
+            const proj = PROJECTS_DATA.find(p => p.id === projectId) || PROJECTS_DATA[0];
+            const emails = buildProductSpecificEmails(proj);
+            document.getElementById('hq-email-1').textContent = emails.emailA;
+            document.getElementById('hq-email-2').textContent = emails.emailB;
+            document.getElementById('hq-email-3').textContent = emails.emailC;
         };
 
         window.copyElementText = function(elId, btn) {
             const text = document.getElementById(elId)?.textContent || '';
-            navigator.clipboard?.writeText(text).catch(() => {});
-            const old = btn.textContent;
-            btn.textContent = 'Скопировано ✓';
-            setTimeout(() => { btn.textContent = old; }, 1600);
+            navigator.clipboard?.writeText(text).then(() => {
+                const orig = btn.textContent;
+                btn.textContent = '✓ Скопировано!';
+                setTimeout(() => { btn.textContent = orig; }, 1600);
+            });
         };
 
+        // КАЛЬКУЛЯТОР ВЕРДИКТА
         window.calculateHqVerdict = function() {
             const visitors = Math.max(1, parseInt(document.getElementById('hq-visitors-num')?.value || '100', 10));
             const incUpvotes = document.getElementById('hq-verdict-include-upvotes')?.checked;
-            const signals = incUpvotes ? leadsCollectionData.length : leadsCollectionData.filter(l => l.type === 'signup').length;
-            const cr = (signals / visitors) * 100;
-            const mathEl = document.getElementById('hq-verdict-math');
+            const signups = leadsCollectionData.filter(l => l.type === 'signup').length;
+            const upvotes = leadsCollectionData.filter(l => l.type === 'upvote').length;
+            const total = signups + (incUpvotes ? upvotes : 0);
+            const cr = (total / visitors) * 100;
+            document.getElementById('hq-verdict-math').textContent = `КОНВЕРСИЯ: ${cr.toFixed(1)}% (${total} из ${visitors})`;
             const textEl = document.getElementById('hq-verdict-text');
-            if (mathEl) mathEl.textContent = `КОНВЕРСИЯ: ${cr.toFixed(1)}% (${signals} сигналов ÷ ${visitors} гостей)`;
-            if (textEl) {
-                textEl.textContent = cr >= 5 ? '🟢 Сильный отклик (5%+) — продукт точно стоит развивать!' : (cr >= 2 ? '🟡 Есть интерес (2–5%) — стоит докрутить оффер и собрать больше отзывов.' : '⚪ Пока рано делать вывод — приведите первые 100 целевых гостей.');
-            }
+            if (cr >= 8) textEl.textContent = 'Сильный спрос! Можно смело инвестировать время в полноценный релиз и платную подписку.';
+            else if (cr >= 3) textEl.textContent = 'Хороший рабочий интерес — стоит провести 3–5 коротких интервью с оставившими контакт.';
+            else textEl.textContent = 'Пока мало данных или оффер требует уточнения — продолжай привлекать трафик с Pinterest и Дзена.';
         };
 
+        // ВИЗУАЛЬНЫЙ РЕДАКТОР CMS И ГЕНЕРАЦИЯ SITEMAP.XML
         window.switchVisualCmsMode = function(mode) {
-            document.getElementById('visual-form-post')?.classList.toggle('hidden', mode !== 'post');
-            document.getElementById('visual-form-landing')?.classList.toggle('hidden', mode !== 'landing');
-            document.getElementById('cms-tab-post').className = mode === 'post' ? 'px-4 py-2 rounded-xl bg-primary text-white text-xs font-semibold transition' : 'px-4 py-2 rounded-xl bg-[#F7FAFA] text-[#1E2928] border border-[#CBE0DE] text-xs font-semibold transition';
-            document.getElementById('cms-tab-landing').className = mode === 'landing' ? 'px-4 py-2 rounded-xl bg-primary text-white text-xs font-semibold transition' : 'px-4 py-2 rounded-xl bg-[#F7FAFA] text-[#1E2928] border border-[#CBE0DE] text-xs font-semibold transition';
+            const isPost = mode === 'post';
+            document.getElementById('visual-form-post')?.classList.toggle('hidden', !isPost);
+            document.getElementById('visual-form-landing')?.classList.toggle('hidden', isPost);
+            document.getElementById('cms-tab-post').className = isPost
+                ? 'px-4 py-2 rounded-xl bg-primary text-white text-xs font-semibold transition'
+                : 'px-4 py-2 rounded-xl bg-[#F7FAFA] text-[#1E2928] border border-[#CBE0DE] text-xs font-semibold transition';
+            document.getElementById('cms-tab-landing').className = !isPost
+                ? 'px-4 py-2 rounded-xl bg-primary text-white text-xs font-semibold transition'
+                : 'px-4 py-2 rounded-xl bg-[#F7FAFA] text-[#1E2928] border border-[#CBE0DE] text-xs font-semibold transition';
         };
 
         window.handleCmsImageUpload = function(input, targetInputId, previewId) {
@@ -2536,13 +2524,14 @@
                 const img = new Image();
                 img.onload = () => {
                     const canvas = document.createElement('canvas');
-                    const maxW = 900;
+                    const maxW = 800;
                     const scale = Math.min(1, maxW / img.width);
                     canvas.width = img.width * scale;
                     canvas.height = img.height * scale;
                     canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-                    const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
-                    document.getElementById(targetInputId).value = dataUrl;
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.75);
+                    const urlInput = document.getElementById(targetInputId);
+                    if (urlInput) urlInput.value = dataUrl;
                     window.updateImagePreviewFromUrl(dataUrl, previewId);
                 };
                 img.src = ev.target.result;
@@ -2553,223 +2542,225 @@
         window.updateImagePreviewFromUrl = function(url, previewId) {
             const box = document.getElementById(previewId);
             if (!box) return;
-            if (!url) { box.classList.add('hidden'); return; }
-            box.innerHTML = `<img src="${url}" class="h-32 rounded-xl border border-[#CBE0DE] object-cover">`;
+            if (!url) { box.classList.add('hidden'); box.innerHTML = ''; return; }
             box.classList.remove('hidden');
+            box.innerHTML = `<img src="${url}" class="h-32 rounded-xl border border-[#CBE0DE] object-cover">`;
         };
-
-        function applyDynamicCmsItem(payload) {
-            if (!payload) return;
-            if (payload.kind === 'landing') {
-                if (!PROJECTS_DATA.some(p => p.id === payload.id)) {
-                    PROJECTS_DATA.push(payload);
-                    realSignalCountsMap[payload.id] = 0;
-                    realViewsCountsMap[payload.id] = 0;
-                    realMvpClicksMap[payload.id] = 0;
-                    renderHeaderDropdown();
-                    updateProjectCountersUI();
-                }
-            } else if (payload.kind === 'post') {
-                if (!DZEN_POSTS.some(p => p.id === payload.id)) {
-                    DZEN_POSTS.unshift(payload);
-                }
-            }
-        }
 
         window.publishVisualPost = async function(e) {
             e.preventDefault();
-            const id = 'post-' + Date.now();
-            const body = document.getElementById('vp-body').value.trim();
-            const payload = {
-                kind: 'post', id, date: formatMoscowTime(new Date().toISOString()).slice(0, 10),
+            const item = {
+                kind: 'post',
+                id: 'cms-post-' + Date.now(),
+                date: new Intl.DateTimeFormat('ru-RU').format(new Date()),
                 type: document.getElementById('vp-type').value,
                 relatedProject: document.getElementById('vp-project').value,
                 title: document.getElementById('vp-title').value.trim(),
                 summary: document.getElementById('vp-summary').value.trim(),
                 imageUrl: document.getElementById('vp-image-url').value.trim(),
+                body: document.getElementById('vp-body').value.trim(),
                 cheatSheet: document.getElementById('vp-cheatsheet').value.trim(),
                 url: document.getElementById('vp-dzen-url').value.trim() || 'https://dzen.ru/id/6ac757758d6fbc56baeeb16d',
-                sections: body ? [{ h2: '', p: body }] : []
+                createdAt: new Date().toISOString()
             };
-            applyDynamicCmsItem(payload);
-            dynamicCmsItems.unshift(payload);
+            DZEN_POSTS.unshift(item);
+            if (item.body) customArticleBodies[item.id] = item.body;
+            dynamicCmsItems.unshift(item);
             if (db && currentUser) {
-                try { await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'cms_pages'), { payloadJson: JSON.stringify(payload), createdAt: new Date().toISOString() }); } catch (err) {}
+                try { await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'cms_items', item.id), item); } catch (err) {}
             }
+            document.getElementById('vp-status-msg').textContent = '✓ Опубликовано в блог!';
             e.target.reset();
-            document.getElementById('vp-image-preview')?.classList.add('hidden');
-            const st = document.getElementById('vp-status-msg');
-            if (st) st.innerHTML = `✓ Опубликовано! <button type="button" onclick="navigateTo('/blog/${id}')" class="underline font-bold ml-1">Открыть →</button>`;
-            renderAdminHQ();
+            renderCmsPublishedList();
         };
 
         window.publishVisualLanding = async function(e) {
             e.preventDefault();
-            const title = document.getElementById('vl-title').value.trim();
-            const slug = document.getElementById('vl-slug').value.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '-');
-            const rawFeats = [document.getElementById('vl-feat-1').value.trim(), document.getElementById('vl-feat-2').value.trim(), document.getElementById('vl-feat-3').value.trim()].filter(Boolean);
-            const parsedFeatures = rawFeats.map(line => {
-                const parts = line.split(/\s[—–-]\s/);
-                return { title: parts[0] || line, desc: parts[1] || '' };
-            });
-            const category = document.getElementById('vl-category').value;
-            const payload = {
-                kind: 'landing', id: slug, slug, title, shortTitle: title.slice(0, 28),
-                status: document.getElementById('vl-status').value, category,
-                categoryLabel: category === 'kids' ? 'Детям и EdTech' : (category === 'psy' ? 'Психология и Здоровье' : 'Продактам и Творчество'),
+            const slug = document.getElementById('vl-slug').value.trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
+            if (!slug) return;
+            const parseFeat = (v, fb) => {
+                const parts = (v || '').split('—');
+                return { title: (parts[0] || fb).trim(), desc: (parts[1] || '').trim() };
+            };
+            const cat = document.getElementById('vl-category').value;
+            const catMap = { kids: 'Детям и EdTech', psy: 'Психология и Здоровье', pm: 'Продактам и Творчество' };
+            const item = {
+                kind: 'landing',
+                id: slug, slug,
+                title: document.getElementById('vl-title').value.trim(),
+                shortTitle: document.getElementById('vl-title').value.trim(),
+                status: document.getElementById('vl-status').value,
+                category: cat, categoryLabel: catMap[cat] || 'Лаборатория',
                 mvpUrl: document.getElementById('vl-mvp-url').value.trim(),
                 imageUrl: document.getElementById('vl-image-url').value.trim(),
                 tagline: document.getElementById('vl-tagline').value.trim(),
-                problemTitle: 'Почему я создаю этот инструмент',
+                problemTitle: 'Зачем нужен этот инструмент',
                 problemText: document.getElementById('vl-problem').value.trim(),
-                features: parsedFeatures.length ? parsedFeatures : [{ title: 'Бережный подход', desc: 'Без лишнего шума и давления.' }]
+                baseSignals: 12,
+                features: [
+                    parseFeat(document.getElementById('vl-feat-1').value, 'Принцип 1'),
+                    parseFeat(document.getElementById('vl-feat-2').value, 'Принцип 2'),
+                    parseFeat(document.getElementById('vl-feat-3').value, 'Принцип 3')
+                ],
+                createdAt: new Date().toISOString()
             };
-            applyDynamicCmsItem(payload);
-            dynamicCmsItems.unshift(payload);
+            PROJECTS_DATA.push(item);
+            realSignalCountsMap[item.id] = 0;
+            dynamicCmsItems.unshift(item);
             if (db && currentUser) {
-                try { await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'cms_pages'), { payloadJson: JSON.stringify(payload), createdAt: new Date().toISOString() }); } catch (err) {}
+                try { await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'cms_items', item.id), item); } catch (err) {}
             }
+            document.getElementById('vl-status-msg').textContent = `✓ Страница /project/${slug} создана!`;
             e.target.reset();
-            document.getElementById('vl-image-preview')?.classList.add('hidden');
-            const st = document.getElementById('vl-status-msg');
-            if (st) st.innerHTML = `✓ Создано! <button type="button" onclick="navigateTo('/project/${slug}')" class="underline font-bold ml-1">Открыть лендинг →</button>`;
-            renderAdminHQ();
+            renderHeaderDropdown();
+            updateProjectCountersUI();
+            renderCmsPublishedList();
         };
 
-        window.triggerSimulatedLead = async function() {
-            const p = PROJECTS_DATA[Math.floor(Math.random() * PROJECTS_DATA.length)];
-            await recordAnalyticsEvent('view_home', '', 'Главная (/)', true);
-            await recordAnalyticsEvent('view_project', p.id, `Лендинг (/project/${p.slug})`, true);
-            await pushRealLeadEvent({
-                type: 'signup', status: 'new', email: `reader.${Math.floor(10 + Math.random() * 89)}@yandex.ru`,
-                projectId: p.id, projectTitle: p.shortTitle, sourceCta: `Лендинг /project/${p.slug}`,
-                comment: `Мне очень актуален проект «${p.shortTitle}», жду доступ!`, createdAt: new Date().toISOString()
-            }, true);
+        function renderCmsPublishedList() {
+            const box = document.getElementById('hq-cms-published-list');
+            if (!box) return;
+            if (!dynamicCmsItems.length) {
+                box.innerHTML = 'Пока нет дополнительных страниц поверх базовых.';
+                return;
+            }
+            box.innerHTML = dynamicCmsItems.map(item => `
+                <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#F7FAFA] border border-[#E6EFEF]">
+                    <span><strong>${item.kind === 'landing' ? '🚀 Лендинг' : '📄 Пост'}:</strong> ${item.title}</span>
+                    <button onclick="deleteCmsItem('${item.id}')" class="text-red-600 hover:underline text-[11px] font-semibold">Удалить</button>
+                </div>
+            `).join('');
+        }
+
+        window.deleteCmsItem = async function(id) {
+            dynamicCmsItems = dynamicCmsItems.filter(i => i.id !== id);
+            if (db && currentUser) {
+                try { await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'cms_items', id)); } catch (e) {}
+            }
+            renderCmsPublishedList();
         };
 
-        window.toggleMobileMenu = function() {
-            document.getElementById('mobile-nav')?.classList.toggle('hidden');
+        window.downloadFreshSitemapXml = function() {
+            const today = getMoscowDateKey();
+            const urls = [
+                { loc: 'https://lovecodeplay.ru/', freq: 'weekly', prio: '1.0' },
+                { loc: 'https://lovecodeplay.ru/project/magic-of-calm', freq: 'weekly', prio: '0.9' },
+                { loc: 'https://lovecodeplay.ru/tariffs', freq: 'monthly', prio: '0.8' },
+                { loc: 'https://lovecodeplay.ru/gift', freq: 'monthly', prio: '0.8' },
+                { loc: 'https://lovecodeplay.ru/sample-tale', freq: 'monthly', prio: '0.8' },
+                ...Object.keys(TALES_TOPICS).map(slug => ({ loc: `https://lovecodeplay.ru/${slug}`, freq: 'monthly', prio: '0.8' })),
+                { loc: 'https://lovecodeplay.ru/blog', freq: 'weekly', prio: '0.8' },
+                ...PROJECTS_DATA.filter(p => p.slug !== 'magic-of-calm').map(p => ({
+                    loc: `https://lovecodeplay.ru/project/${p.slug}`, freq: 'monthly', prio: p.status === 'mvp' ? '0.7' : '0.6'
+                }))
+            ];
+            const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`
+                + urls.map(u => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${u.freq}</changefreq>\n    <priority>${u.prio}</priority>\n  </url>`).join('\n')
+                + `\n</urlset>\n`;
+            const blob = new Blob([xml], { type: 'application/xml;charset=utf-8;' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'sitemap.xml';
+            a.click();
         };
 
-        // 12. СТАРТ ПРИЛОЖЕНИЯ И ПОДКЛЮЧЕНИЕ FIREBASE
-        function resolveInitialRoute() {
+        // 12. ЗАГРУЗКА ПРИЛОЖЕНИЯ И ПОДКЛЮЧЕНИЕ FIREBASE
+        function bootInitialRoute() {
+            renderHeaderDropdown();
+            updateProjectCountersUI();
+
             const params = new URLSearchParams(window.location.search);
             const redirectedPath = params.get('p');
             if (redirectedPath) {
-                const cleanSearch = window.location.search.replace(/([?&])p=[^&]+(&|$)/, (m, p1, p2) => p2 ? p1 : '');
-                const basePath = window.location.pathname.startsWith('/lovecodeplay-site') ? '/lovecodeplay-site/' : '/';
-                try { window.history.replaceState(null, '', basePath + cleanSearch); } catch (e) {}
-                return redirectedPath;
+                try { window.history.replaceState(null, '', '/'); } catch (e) {}
+                window.navigateTo(redirectedPath, { replaceHash: true });
+                return;
             }
-            const hashRoute = window.location.hash.replace(/^#/, '');
-            if (hashRoute) return hashRoute;
-            const pathname = window.location.pathname;
-            if (pathname && pathname !== '/' && pathname !== '/lovecodeplay-site' && pathname !== '/lovecodeplay-site/') return pathname;
-            return '/';
+            const hash = window.location.hash;
+            if (hash && hash.startsWith('#/')) {
+                window.navigateTo(hash.slice(1), { replaceHash: true });
+            } else {
+                window.navigateTo('/', { replaceHash: true });
+            }
         }
 
-        async function bootApplication() {
-            renderHeaderDropdown();
-            window.navigateTo(resolveInitialRoute(), { replaceHash: true });
-
+        async function initFirebase() {
             try {
-                const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
-                    ? JSON.parse(__firebase_config)
-                    : CUSTOM_FIREBASE_CONFIG;
+                const cfg = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : CUSTOM_FIREBASE_CONFIG;
+                const app = initializeApp(cfg);
+                auth = getAuth(app);
+                db = getFirestore(app);
 
-                if (firebaseConfig && firebaseConfig.apiKey) {
-                    const app = initializeApp(firebaseConfig);
-                    db = getFirestore(app);
-                    auth = getAuth(app);
-
-                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                        await signInWithCustomToken(auth, __initial_auth_token);
-                    } else {
-                        await signInAnonymously(auth);
-                    }
-                    currentUser = auth.currentUser;
-
-                    if (currentUser) {
-                        try {
-                            const whSnap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'hq_webhook'));
-                            if (whSnap.exists() && whSnap.data().webhookUrl) {
-                                webhookUrl = whSnap.data().webhookUrl;
-                                const whInput = document.getElementById('hq-webhook-url');
-                                if (whInput) whInput.value = webhookUrl;
-                            }
-                            const gtmSnap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'hq_gtm_matrix'));
-                            if (gtmSnap.exists() && gtmSnap.data().stateJson) gtmState = JSON.parse(gtmSnap.data().stateJson);
-
-                            const legacyBodiesSnap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'article_bodies'));
-                            if (legacyBodiesSnap.exists() && legacyBodiesSnap.data().bodiesJson) {
-                                Object.assign(customArticleBodies, JSON.parse(legacyBodiesSnap.data().bodiesJson));
-                            }
-                        } catch (e) {}
-
-                        onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'article_bodies'), (snap) => {
-                            snap.forEach(d => {
-                                if (d.data()?.body) customArticleBodies[d.id] = d.data().body;
-                            });
-                            if (!document.getElementById('view-article').classList.contains('hidden') && currentArticlePostId) {
-                                renderDedicatedArticlePage(currentArticlePostId);
-                            }
-                        }, () => {});
-
-                        onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'leads'), (snap) => {
-                            const arr = [];
-                            const counts = {};
-                            PROJECTS_DATA.forEach(p => { counts[p.id] = 0; });
-                            snap.forEach(d => {
-                                const data = d.data();
-                                arr.push({ id: d.id, ...data });
-                                if (data.projectId && typeof counts[data.projectId] === 'number') counts[data.projectId] += 1;
-                            });
-                            arr.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
-                            leadsCollectionData = arr;
-                            realSignalCountsMap = counts;
-                            renderAdminHQ();
-                            renderHomeCatalog();
-                        }, () => {});
-
-                        onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'analytics_events'), (snap) => {
-                            const evts = [];
-                            const vMap = {};
-                            const mMap = {};
-                            PROJECTS_DATA.forEach(p => { vMap[p.id] = 0; mMap[p.id] = 0; });
-                            snap.forEach(d => {
-                                const data = d.data();
-                                evts.push({ id: d.id, ...data });
-                                if (data.kind === 'view_project' && data.projectId && typeof vMap[data.projectId] === 'number') vMap[data.projectId] += 1;
-                                if (data.kind === 'click_mvp' && data.projectId && typeof mMap[data.projectId] === 'number') mMap[data.projectId] += 1;
-                            });
-                            evts.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
-                            analyticsEventsData = evts;
-                            realViewsCountsMap = vMap;
-                            realMvpClicksMap = mMap;
-                            renderAdminHQ();
-                        }, () => {});
-
-                        onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'cms_pages'), (snap) => {
-                            const items = [];
-                            snap.forEach(d => {
-                                try {
-                                    const parsed = JSON.parse(d.data().payloadJson);
-                                    items.push(parsed);
-                                    applyDynamicCmsItem(parsed);
-                                } catch (e) {}
-                            });
-                            dynamicCmsItems = items;
-                            renderAdminHQ();
-                            renderHomeCatalog();
-                        }, () => {});
-                    }
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
                 }
-            } catch (err) {
-                console.warn("Локальный режим превью:", err);
+
+                onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'leads'), (snap) => {
+                    const items = [];
+                    PROJECTS_DATA.forEach(p => { realSignalCountsMap[p.id] = 0; });
+                    snap.forEach(d => {
+                        const data = { ...d.data(), _docId: d.id };
+                        items.push(data);
+                        if (data.type === 'upvote' && data.projectId) {
+                            realSignalCountsMap[data.projectId] = (realSignalCountsMap[data.projectId] || 0) + 1;
+                        }
+                    });
+                    items.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+                    leadsCollectionData = items;
+                    renderHomeCatalog();
+                    if (currentProjectSlug) renderProjectLanding(currentProjectSlug);
+                    if (!document.getElementById('view-admin')?.classList.contains('hidden')) renderAdminDashboard();
+                });
+
+                onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'analytics_events'), (snap) => {
+                    const evts = [];
+                    snap.forEach(d => evts.push(d.data()));
+                    evts.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+                    analyticsEventsData = evts;
+                    if (!document.getElementById('view-admin')?.classList.contains('hidden')) renderAdminDashboard();
+                });
+
+                onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'article_bodies'), (snap) => {
+                    snap.forEach(d => {
+                        if (d.data()?.body) customArticleBodies[d.id] = d.data().body;
+                    });
+                    if (currentArticlePostId) renderDedicatedArticlePage(currentArticlePostId);
+                });
+
+                onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'cms_items'), (snap) => {
+                    dynamicCmsItems = [];
+                    snap.forEach(d => {
+                        const item = d.data();
+                        dynamicCmsItems.push(item);
+                        if (item.kind === 'post' && !DZEN_POSTS.some(p => p.id === item.id)) {
+                            DZEN_POSTS.unshift(item);
+                            if (item.body) customArticleBodies[item.id] = item.body;
+                        }
+                        if (item.kind === 'landing' && !PROJECTS_DATA.some(p => p.slug === item.slug)) {
+                            PROJECTS_DATA.push(item);
+                            realSignalCountsMap[item.id] = 0;
+                        }
+                    });
+                    renderHeaderDropdown();
+                    renderHomeCatalog();
+                    renderHomeBlogPreview();
+                    if (!document.getElementById('view-admin')?.classList.contains('hidden')) renderCmsPublishedList();
+                });
+
+                const gtmSnap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'gtm_state', 'main'));
+                if (gtmSnap.exists()) gtmState = { ...buildDefaultGtmState(), ...gtmSnap.data() };
+            } catch (e) {
+                const savedGtm = localStorage.getItem('lcp_gtm_state');
+                if (savedGtm) { try { gtmState = JSON.parse(savedGtm); } catch (err) {} }
             }
         }
 
-        window.addEventListener('DOMContentLoaded', bootApplication);
+        bootInitialRoute();
+        initFirebase();
     </script>
 </body>
 </html>
