@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Перенаправление — LoveCodePlay</title>
+    <script>
+        (function() {
+            try {
+                // В окне встроенного превью (blob:/about:) редирект не запускаем
+                if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') {
+                    return;
+                }
+                var origin = window.location.origin || '';
+                var pathname = window.location.pathname || '/';
+                var search = window.location.search || '';
+                var base = pathname.indexOf('/lovecodeplay-site') === 0 ? '/lovecodeplay-site/' : '/';
+                var cleanPath = pathname.indexOf('/lovecodeplay-site') === 0
+                    ? (pathname.replace(/^\/lovecodeplay-site/, '') || '/')
+                    : pathname;
+
+                var target = origin + base + '?p=' + encodeURIComponent(cleanPath) + (search ? '&' + search.slice(1) : '');
+                window.location.replace(target);
+            } catch (e) {
+                console.warn('Redirect skipped in sandbox:', e);
+            }
+        })();
+    </script>
+</head>
+<body>
+    <p style="font-family: sans-serif; color: #5A6E6C; padding: 24px;">Перенаправляем на страницу LoveCodePlay...</p>
+</body>
+</html>
