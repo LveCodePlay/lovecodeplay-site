@@ -296,10 +296,10 @@
                     <h1 class="text-xl font-bold text-[#1E2928] mt-0.5">/admin — Воронки, реальные сигналы, сценарии писем и визуальный редактор</h1>
                 </div>
                 <div class="flex flex-wrap items-center gap-2.5">
-                    <button onclick="downloadFreshSitemapXml()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-tint text-primary border border-[#CBE0DE] hover:bg-[#dfeeec] transition">
+                    <button id="admin-header-sitemap-btn" onclick="downloadFreshSitemapXml()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-tint text-primary border border-[#CBE0DE] hover:bg-[#dfeeec] transition">
                         🗺️ Скачать sitemap.xml
                     </button>
-                    <button onclick="triggerSimulatedLead()" class="text-xs font-medium text-[#5A6E6C] hover:text-[#1E2928] underline">
+                    <button id="admin-header-simulate-btn" onclick="triggerSimulatedLead()" class="hidden text-xs font-medium text-[#5A6E6C] hover:text-[#1E2928] underline">
                         + Симулировать визит
                     </button>
                     <button onclick="navigateTo('/')" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-[#CBE0DE] bg-white text-[#1E2928] hover:bg-[#EBF3F2] transition">
@@ -311,14 +311,11 @@
             <div id="admin-auth-gate" class="bg-white rounded-2xl border border-[#DCE5E4] p-6">
                 <div class="hq-caption mb-2">ДОСТУП ВЛАДЕЛЬЦА (FIREBASE GOOGLE SIGN-IN GATE)</div>
                 <p class="hq-doc-text mb-4">
-                    Роут /admin закрыт от индексации и посторонних. На публичной витрине гости видят стартовый социальный пруф на кнопках «🔥 +1», но внутри /admin все счётчики стартуют строго с 0 и показывают только реальные клики, просмотры и заявки.
+                    Роут /admin закрыт от индексации и посторонних. Войдите через Google-аккаунт владельца, чтобы просматривать реальную статистику, заявки и управлять публикациями.
                 </p>
                 <div class="flex flex-wrap items-center gap-3">
-                    <button onclick="signInOwnerWithGoogle()" class="px-4 py-2.5 rounded-xl bg-primary text-white text-sm font-semibold transition">
-                        Войти через Google (Claim Owner)
-                    </button>
-                    <button onclick="claimOwnerInPreview()" class="px-4 py-2.5 rounded-xl border border-[#CBE0DE] text-[#1E2928] text-sm font-medium hover:bg-[#F7FAFA] transition">
-                        Открыть сессию владельца в превью
+                    <button id="admin-google-signin-btn" type="button" onclick="signInOwnerWithGoogle()" class="px-4 py-2.5 rounded-xl bg-primary text-white text-sm font-semibold transition">
+                        Войти через Google
                     </button>
                 </div>
                 <div id="admin-auth-msg" class="text-xs text-[#64748B] mt-3"></div>
@@ -381,9 +378,17 @@
                             <div class="hq-caption">КУДА ПАДАЮТ ЗАЯВКИ И АВТО-ОТПРАВКА ЧЕРЕЗ MAKE.COM</div>
                             <div class="flex flex-col sm:flex-row gap-2 pt-1">
                                 <input id="hq-webhook-url" type="url" placeholder="Вставь Webhook URL из Make.com (необязательно)" onchange="saveWebhookUrl(this.value)" class="flex-1 px-3.5 py-2 rounded-xl border border-[#CBE0DE] text-xs text-[#1E2928] focus:outline-none focus:border-[#2E6F6B]">
-                                <button onclick="exportLeadsToCsv()" class="px-4 py-2 rounded-xl bg-primary text-white text-xs font-semibold whitespace-nowrap transition">Скачать все контакты (CSV)</button>
-                                <button onclick="clearRealLeadsForTest()" class="px-3 py-2 rounded-xl border border-[#CBE0DE] text-xs text-[#5A6E6C] hover:text-[#1E2928] whitespace-nowrap transition">Обнулить тест</button>
+                                <button type="button" onclick="exportLeadsToCsv()" class="px-4 py-2 rounded-xl bg-primary text-white text-xs font-semibold whitespace-nowrap transition">Скачать все контакты (CSV)</button>
+                                <button type="button" onclick="toggleClearTestConfirm(true)" class="px-3 py-2 rounded-xl border border-[#CBE0DE] text-xs text-[#5A6E6C] hover:text-[#1E2928] whitespace-nowrap transition">Обнулить тест</button>
                             </div>
+                            <div id="hq-clear-confirm-box" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+                                <span class="text-red-800 font-medium">Удалить все записи заявок, аналитики и обнулить публичные счётчики голосов в облаке?</span>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <button id="hq-clear-confirm-btn" type="button" onclick="clearRealLeadsForTest()" class="px-3 py-1.5 rounded-lg bg-red-600 text-white font-semibold hover:bg-red-700 transition">Да, очистить</button>
+                                    <button type="button" onclick="toggleClearTestConfirm(false)" class="px-3 py-1.5 rounded-lg bg-white border border-red-200 text-[#1E2928] font-semibold hover:bg-red-100/40 transition">Отмена</button>
+                                </div>
+                            </div>
+                            <div id="hq-admin-action-status" class="hidden text-xs font-medium"></div>
                         </div>
 
                         <div>
@@ -656,8 +661,8 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, addDoc, deleteDoc, collection, onSnapshot, increment, writeBatch } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const CUSTOM_FIREBASE_CONFIG = {
             apiKey: "AIzaSyAYX-9upgJPyMahMlYwG4rGQlWHIn3bSyg",
@@ -1044,17 +1049,136 @@
             };
         }
 
-        // 3. СОСТОЯНИЕ И УТИЛИТЫ
+        // 3. СОСТОЯНИЕ, БЕЗОПАСНЫЕ УТИЛИТЫ И ГОТОВНОСТЬ FIREBASE
+        const ALLOWED_OWNER_EMAILS = new Set([
+            'ania.golovina@gmail.com',
+            'lovecodeplay@gmail.com'
+        ]);
+        const MAX_FIRESTORE_DOC_BYTES = 900 * 1024;
+        const RESERVED_SLUGS = new Set([
+            'admin', 'blog', 'tariffs', 'gift', 'sample-tale', 'privacy', 'offer',
+            'stillwater', 'skazkoterapia', 'aboutme', ...Object.keys(TALES_TOPICS)
+        ]);
+        const BASE_PROJECT_IDS = new Set(PROJECTS_DATA.map(p => p.id));
+        const BASE_POST_IDS = new Set(DZEN_POSTS.map(p => p.id));
+
+        const memoryStorageFallback = new Map();
+        function safeStorageGet(key, fallback = null) {
+            try {
+                const value = window.localStorage.getItem(key);
+                return value === null ? fallback : value;
+            } catch (e) {
+                return memoryStorageFallback.has(key) ? memoryStorageFallback.get(key) : fallback;
+            }
+        }
+
+        function safeStorageSet(key, value) {
+            const strVal = String(value);
+            memoryStorageFallback.set(key, strVal);
+            try { window.localStorage.setItem(key, strVal); } catch (e) {}
+        }
+
+        function safeStorageRemove(key) {
+            memoryStorageFallback.delete(key);
+            try { window.localStorage.removeItem(key); } catch (e) {}
+        }
+
+        function safeJsonParse(raw, fallback) {
+            if (typeof raw !== 'string' || !raw) return fallback;
+            try {
+                const parsed = JSON.parse(raw);
+                return parsed === null || parsed === undefined ? fallback : parsed;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function sanitizeUrl(rawUrl, options = {}) {
+            const val = String(rawUrl || '').trim();
+            if (!val) return '';
+            if (options.allowDataImage && /^data:image\/(png|jpe?g|webp|gif);base64,[a-zA-Z0-9+/=\s]+$/i.test(val)) {
+                return val.replace(/\s+/g, '');
+            }
+            if (/^(pdf\/|\/(?!\/))/.test(val)) {
+                return val;
+            }
+            try {
+                const parsed = new URL(val, window.location.origin);
+                if (parsed.protocol === 'https:' || parsed.protocol === 'http:' || parsed.protocol === 'mailto:') {
+                    return parsed.href;
+                }
+            } catch (e) {}
+            return '';
+        }
+
+        function getByteSize(str) {
+            try { return new Blob([String(str || '')]).size; } catch (e) { return String(str || '').length * 2; }
+        }
+
+        function isAuthorizedOwnerUser(user) {
+            if (!user || user.isAnonymous || !user.email) return false;
+            return ALLOWED_OWNER_EMAILS.has(user.email.trim().toLowerCase());
+        }
+
         let db = null;
         let auth = null;
         let currentUser = null;
         let appId = typeof __app_id !== 'undefined' ? __app_id : 'lovecodeplay-hub';
+        let firebaseReadyResolve = null;
+        let firebaseReadyDone = false;
+        const firebaseReadyPromise = new Promise(resolve => { firebaseReadyResolve = resolve; });
+
+        function markFirebaseReady(ok) {
+            if (!firebaseReadyDone) {
+                firebaseReadyDone = true;
+                firebaseReadyResolve?.(ok);
+            }
+        }
+
+        async function waitForFirebaseReady(timeoutMs = 5000) {
+            if (db && currentUser) return true;
+            const timeout = new Promise(resolve => setTimeout(() => resolve(false), timeoutMs));
+            await Promise.race([firebaseReadyPromise, timeout]);
+            return Boolean(db && currentUser);
+        }
+
+        const inFlightActions = new Set();
+        async function withFormSubmitLock(lockKey, submitBtn, loadingLabel, taskFn) {
+            if (inFlightActions.has(lockKey)) return null;
+            inFlightActions.add(lockKey);
+            const origText = submitBtn ? submitBtn.textContent : '';
+            const origDisabled = submitBtn ? submitBtn.disabled : false;
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.classList.add('opacity-60', 'cursor-not-allowed');
+                if (loadingLabel) submitBtn.textContent = loadingLabel;
+            }
+            try {
+                return await taskFn();
+            } finally {
+                inFlightActions.delete(lockKey);
+                if (submitBtn) {
+                    submitBtn.disabled = origDisabled;
+                    submitBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+                    if (loadingLabel) submitBtn.textContent = origText;
+                }
+            }
+        }
 
         let currentHomeFilter = 'all';
         let currentBlogFilter = 'all';
         let selectedGtmProjectId = PROJECTS_DATA[0].id;
         let selectedEmailProjectId = PROJECTS_DATA[0].id;
-        let webhookUrl = localStorage.getItem('lcp_webhook_url') || '';
+        let webhookUrl = safeStorageGet('lcp_webhook_url', '');
 
         let leadsCollectionData = [];
         let analyticsEventsData = [];
@@ -1064,18 +1188,26 @@
         let currentArticlePostId = null;
         let currentVideoModalPostId = null;
         let isInternalHashUpdate = false;
-        let votedProjectsSet = new Set(JSON.parse(localStorage.getItem('lcp_voted_projects') || '[]'));
+
+        const savedVotedList = safeJsonParse(safeStorageGet('lcp_voted_projects', '[]'), []);
+        let votedProjectsSet = new Set(Array.isArray(savedVotedList) ? savedVotedList.filter(v => typeof v === 'string') : []);
         let gtmState = buildDefaultGtmState();
 
-        let isOwnerSessionClaimed = localStorage.getItem('lcp_owner_claimed') === 'true';
-        let ignoreOwnerTraffic = localStorage.getItem('lcp_ignore_own_traffic') !== 'false';
+        // Реальный статус владельца вычисляется исключительно из Firebase Google Auth
+        let isOwnerSessionClaimed = false;
+        let ownerSubscriptionsUid = null;
+        let ownerUnsubscribers = [];
+        let ignoreOwnerTraffic = safeStorageGet('lcp_ignore_own_traffic', 'true') !== 'false';
         let currentVisitorJourney = [];
+        const pendingOptimisticVotes = new Set();
 
+        let publicVoteCountsMap = {};
         let realSignalCountsMap = {};
         let realViewsCountsMap = {};
         let realMvpClicksMap = {};
 
         PROJECTS_DATA.forEach(p => {
+            publicVoteCountsMap[p.id] = 0;
             realSignalCountsMap[p.id] = 0;
             realViewsCountsMap[p.id] = 0;
             realMvpClicksMap[p.id] = 0;
@@ -1098,12 +1230,12 @@
         function formatMoscowTime(isoString) {
             if (!isoString) return '';
             const d = new Date(isoString);
-            if (Number.isNaN(d.getTime())) return isoString;
+            if (Number.isNaN(d.getTime())) return String(isoString);
             try {
                 return new Intl.DateTimeFormat('ru-RU', {
                     timeZone: 'Europe/Moscow', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
                 }).format(d) + ' МСК';
-            } catch (e) { return isoString.slice(0, 16).replace('T', ' '); }
+            } catch (e) { return String(isoString).slice(0, 16).replace('T', ' '); }
         }
 
         function getMoscowDateKey(isoString) {
@@ -1132,20 +1264,54 @@
         function getPublicSignalCount(projectId) {
             const proj = PROJECTS_DATA.find(p => p.id === projectId);
             const base = proj ? (proj.baseSignals || 20) : 20;
-            const real = realSignalCountsMap[projectId] || 0;
+            const publicVotes = Number(publicVoteCountsMap[projectId]) || 0;
+            const ownerLeadVotes = isOwnerSessionClaimed ? (Number(realSignalCountsMap[projectId]) || 0) : 0;
+            const dynamicVotes = Math.max(publicVotes, ownerLeadVotes);
+            const pendingBump = pendingOptimisticVotes.has(projectId) ? 1 : 0;
             const localOwnerPreviewVote = (shouldIgnoreCurrentAction() && votedProjectsSet.has(projectId)) ? 1 : 0;
-            return base + real + localOwnerPreviewVote;
+            return base + dynamicVotes + pendingBump + localOwnerPreviewVote;
+        }
+
+        function applySignalButtonStyle(btn, variant, isVoted) {
+            if (variant === 'card') {
+                btn.className = `py-2.5 px-3 rounded-xl border text-xs font-bold transition flex items-center gap-1.5 shrink-0 ${isVoted ? 'bg-primary text-white border-[#2E6F6B]' : 'bg-[#F7FAFA] hover:bg-tint text-[#1E2928] border-[#CBE0DE]'}`;
+            } else if (variant === 'landing') {
+                btn.className = `px-5 py-3 rounded-xl border font-bold text-sm transition flex items-center gap-2 ${isVoted ? 'bg-primary text-white border-[#2E6F6B]' : 'bg-white hover:bg-tint text-[#1E2928] border-[#CBE0DE]'}`;
+            } else if (variant === 'cta-mvp') {
+                btn.className = `px-4 py-3.5 rounded-xl border font-bold text-xs sm:text-sm transition ${isVoted ? 'bg-[#1E2928] text-white border-[#1E2928]' : 'bg-white text-[#1E2928] border-[#CBE0DE] hover:bg-white/80'}`;
+            } else if (variant === 'cta-concept') {
+                btn.className = `px-3 py-1 rounded-lg border text-xs font-bold transition ${isVoted ? 'bg-primary text-white border-[#2E6F6B]' : 'bg-white text-[#1E2928] border-[#CBE0DE]'}`;
+            }
+            btn.setAttribute('aria-pressed', isVoted ? 'true' : 'false');
+        }
+
+        // Точечное обновление счётчиков «🔥 +1» без перерисовки форм и сброса скролла
+        function updateSignalCountsInPlace() {
+            const totalEl = document.getElementById('hero-total-signals');
+            if (totalEl) {
+                totalEl.textContent = PROJECTS_DATA.reduce((acc, p) => acc + getPublicSignalCount(p.id), 0);
+            }
+            document.querySelectorAll('[data-signal-count]').forEach(el => {
+                const pid = el.getAttribute('data-signal-count');
+                if (pid) el.textContent = String(getPublicSignalCount(pid));
+            });
+            document.querySelectorAll('[data-signal-btn]').forEach(btn => {
+                const pid = btn.getAttribute('data-signal-btn');
+                const variant = btn.getAttribute('data-signal-variant') || '';
+                if (pid) applySignalButtonStyle(btn, variant, votedProjectsSet.has(pid));
+            });
         }
 
         window.toggleIgnoreOwnVisits = function(checked) {
             ignoreOwnerTraffic = Boolean(checked);
-            localStorage.setItem('lcp_ignore_own_traffic', ignoreOwnerTraffic ? 'true' : 'false');
+            safeStorageSet('lcp_ignore_own_traffic', ignoreOwnerTraffic ? 'true' : 'false');
             const label = document.getElementById('owner-ignore-status-label');
             if (label) {
                 label.textContent = ignoreOwnerTraffic
                     ? 'Режим «Не учитывать мои переходы и клики» ВКЛЮЧЁН — в статистику идут только реальные гости.'
                     : 'Режим «Не учитывать мои переходы и клики» ВЫКЛЮЧЕН — все твои клики сейчас записываются для теста.';
             }
+            updateSignalCountsInPlace();
         };
 
         async function recordAnalyticsEvent(kind, projectId = '', stepLabel = '', forceRecord = false) {
@@ -1162,12 +1328,20 @@
                 createdAt: new Date().toISOString()
             };
 
-            analyticsEventsData.unshift(evt);
-            if (kind === 'view_project' && projectId && typeof realViewsCountsMap[projectId] === 'number') realViewsCountsMap[projectId] += 1;
-            if (kind === 'click_mvp' && projectId && typeof realMvpClicksMap[projectId] === 'number') realMvpClicksMap[projectId] += 1;
+            const ready = await waitForFirebaseReady(5000);
+            if (!ready) return;
+            if (shouldIgnoreCurrentAction(forceRecord)) return;
 
-            if (db && currentUser) {
-                try { await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'analytics_events'), evt); } catch (e) {}
+            if (isOwnerSessionClaimed) {
+                analyticsEventsData.unshift(evt);
+                if (kind === 'view_project' && projectId) realViewsCountsMap[projectId] = (realViewsCountsMap[projectId] || 0) + 1;
+                if (kind === 'click_mvp' && projectId) realMvpClicksMap[projectId] = (realMvpClicksMap[projectId] || 0) + 1;
+            }
+
+            try {
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'analytics_events'), evt);
+            } catch (e) {
+                console.warn('Analytics event write skipped:', e?.code || e?.message);
             }
         }
 
@@ -1341,8 +1515,8 @@
             const dd = document.getElementById('header-projects-dropdown');
             if (!dd) return;
             dd.innerHTML = PROJECTS_DATA.map(p => `
-                <a href="#/project/${p.slug}" onclick="navigateTo('/project/${p.slug}'); return false;" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl hover:bg-[#F7FAFA] text-xs font-medium text-[#1E2928] transition">
-                    <span class="truncate">${p.shortTitle}</span>
+                <a href="#/project/${escapeHtml(p.slug)}" onclick="navigateTo('/project/${escapeHtml(p.slug)}'); return false;" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl hover:bg-[#F7FAFA] text-xs font-medium text-[#1E2928] transition">
+                    <span class="truncate">${escapeHtml(p.shortTitle)}</span>
                     <span class="text-[10px] px-1.5 py-0.5 rounded-md shrink-0 ${p.status === 'mvp' ? 'bg-tint text-primary font-bold' : 'bg-[#F2F6F6] text-[#5A6E6C]'}">${p.status === 'mvp' ? 'MVP' : 'Концепт'}</span>
                 </a>
             `).join('');
@@ -1364,23 +1538,25 @@
                 const isVoted = votedProjectsSet.has(p.id);
                 const publicSignals = getPublicSignalCount(p.id);
                 const linkedArticlesCount = DZEN_POSTS.filter(post => post.relatedProject === p.id).length;
+                const safeId = escapeHtml(p.id);
+                const safeSlug = escapeHtml(p.slug);
                 const badgeHtml = isMvp
                     ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-tint text-primary border border-tint whitespace-nowrap shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-[#2E6F6B] shrink-0"></span>Живой MVP внутри</span>`
                     : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#F2F6F6] text-[#5A6E6C] border border-[#DCE5E4] whitespace-nowrap shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-[#5C938E] shrink-0"></span>Концепт • Лист ожидания</span>`;
 
                 return `
-                    <div onclick="navigateTo('/project/${p.slug}')" class="card-calm cursor-pointer bg-white rounded-2xl border border-[#E6EFEF] p-6 flex flex-col justify-between group">
+                    <div onclick="navigateTo('/project/${safeSlug}')" class="card-calm cursor-pointer bg-white rounded-2xl border border-[#E6EFEF] p-6 flex flex-col justify-between group">
                         <div>
-                            <div class="flex items-center justify-between gap-2 mb-4">${badgeHtml}<span class="text-[11px] font-medium text-[#5A6E6C] text-right truncate" title="${p.categoryLabel}">${p.categoryLabel}</span></div>
-                            <h3 class="text-lg font-bold text-[#1E2928] group-hover:text-[#2E6F6B] transition mb-2 leading-snug">${p.title}</h3>
-                            <p class="text-sm text-[#5A6E6C] leading-relaxed mb-4">${p.tagline}</p>
+                            <div class="flex items-center justify-between gap-2 mb-4">${badgeHtml}<span class="text-[11px] font-medium text-[#5A6E6C] text-right truncate" title="${escapeHtml(p.categoryLabel)}">${escapeHtml(p.categoryLabel)}</span></div>
+                            <h3 class="text-lg font-bold text-[#1E2928] group-hover:text-[#2E6F6B] transition mb-2 leading-snug">${escapeHtml(p.title)}</h3>
+                            <p class="text-sm text-[#5A6E6C] leading-relaxed mb-4">${escapeHtml(p.tagline)}</p>
                             ${linkedArticlesCount > 0 ? `<div class="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#2E6F6B] bg-[#F7FAFA] px-2.5 py-1 rounded-lg border border-[#E6EFEF] mb-5"><i data-lucide="file-text" class="w-3.5 h-3.5"></i><span>Статей и видео по теме: ${linkedArticlesCount}</span></div>` : '<div class="mb-5"></div>'}
                         </div>
                         <div class="pt-4 border-t border-[#F0F5F5] flex items-center gap-2">
-                            <button onclick="handleAnonymousSignal('${p.id}', 'Карточка на главной', event)" class="py-2.5 px-3 rounded-xl border text-xs font-bold transition flex items-center gap-1.5 shrink-0 ${isVoted ? 'bg-primary text-white border-[#2E6F6B]' : 'bg-[#F7FAFA] hover:bg-tint text-[#1E2928] border-[#CBE0DE]'}">
-                                <span>🔥 +1</span><span class="opacity-85">(${publicSignals})</span>
+                            <button type="button" data-signal-btn="${safeId}" data-signal-variant="card" aria-pressed="${isVoted ? 'true' : 'false'}" onclick="handleAnonymousSignal('${safeId}', 'Карточка на главной', event)" class="py-2.5 px-3 rounded-xl border text-xs font-bold transition flex items-center gap-1.5 shrink-0 ${isVoted ? 'bg-primary text-white border-[#2E6F6B]' : 'bg-[#F7FAFA] hover:bg-tint text-[#1E2928] border-[#CBE0DE]'}">
+                                <span>🔥 +1</span><span class="opacity-85">(<span data-signal-count="${safeId}">${publicSignals}</span>)</span>
                             </button>
-                            <button onclick="navigateTo('/project/${p.slug}'); event.stopPropagation();" class="flex-1 py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 ${isMvp ? 'bg-tint text-primary hover:bg-[#dfeeec]' : 'bg-[#1E2928] text-white hover:opacity-90'}">
+                            <button type="button" onclick="navigateTo('/project/${safeSlug}'); event.stopPropagation();" class="flex-1 py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 ${isMvp ? 'bg-tint text-primary hover:bg-[#dfeeec]' : 'bg-[#1E2928] text-white hover:opacity-90'}">
                                 <span>${isMvp ? 'На лендинг и к MVP' : 'Страница проекта'}</span><i data-lucide="arrow-right" class="w-4 h-4 shrink-0"></i>
                             </button>
                         </div>
@@ -1388,8 +1564,7 @@
                 `;
             }).join('');
 
-            const totalEl = document.getElementById('hero-total-signals');
-            if (totalEl) totalEl.textContent = PROJECTS_DATA.reduce((acc, p) => acc + getPublicSignalCount(p.id), 0);
+            updateSignalCountsInPlace();
             updateProjectCountersUI();
             if (window.lucide) window.lucide.createIcons();
         }
@@ -1414,15 +1589,19 @@
             const isVoted = votedProjectsSet.has(p.id);
             const publicSignals = getPublicSignalCount(p.id);
             const relatedPosts = DZEN_POSTS.filter(post => post.relatedProject === p.id);
+            const safeId = escapeHtml(p.id);
+            const safeSlug = escapeHtml(p.slug);
+            const safeMvpUrl = sanitizeUrl(p.mvpUrl);
+            const safeImgUrl = sanitizeUrl(p.imageUrl, { allowDataImage: true });
 
-            const mvpActionBlock = isMvp ? `
+            const mvpActionBlock = isMvp && safeMvpUrl ? `
                 <div class="p-6 sm:p-8 rounded-3xl bg-white border-2 border-[#2E6F6B] shadow-sm mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
                     <div>
                         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tint text-primary text-xs font-bold mb-2"><span class="w-2 h-2 rounded-full bg-[#2E6F6B]"></span><span>РАБОЧИЙ ПРОТОТИП (MVP) ДОСТУПЕН ДЛЯ ТЕСТА</span></div>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2928] mb-1">Протестируйте «${p.shortTitle}» прямо сейчас</h2>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2928] mb-1">Протестируйте «${escapeHtml(p.shortTitle)}» прямо сейчас</h2>
                         <p class="text-sm text-[#5A6E6C]">Откройте приложение в соседней вкладке, попробуйте его в деле, а затем поделитесь впечатлениями в форме ниже.</p>
                     </div>
-                    <a href="${p.mvpUrl}" onclick="trackMvpOutboundClick('${p.id}', '${p.slug}')" target="_blank" rel="noopener noreferrer" class="px-6 py-4 rounded-2xl bg-primary text-white font-bold text-sm sm:text-base whitespace-nowrap flex items-center justify-center gap-2 shadow-sm transition shrink-0">
+                    <a href="${escapeHtml(safeMvpUrl)}" onclick="trackMvpOutboundClick('${safeId}', '${safeSlug}')" target="_blank" rel="noopener noreferrer" class="px-6 py-4 rounded-2xl bg-primary text-white font-bold text-sm sm:text-base whitespace-nowrap flex items-center justify-center gap-2 shadow-sm transition shrink-0">
                         <span>Запустить живой MVP</span><i data-lucide="external-link" class="w-4 h-4"></i>
                     </a>
                 </div>
@@ -1452,10 +1631,10 @@
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                         ${Object.values(TALES_TOPICS).map(t => `
-                            <button onclick="navigateTo('/${t.slug}')" class="text-left p-4 rounded-2xl bg-white border border-gold-soft hover:border-[#008080] transition group">
+                            <button onclick="navigateTo('/${escapeHtml(t.slug)}')" class="text-left p-4 rounded-2xl bg-white border border-gold-soft hover:border-[#008080] transition group">
                                 <div class="text-lg mb-1">${t.emoji}</div>
-                                <div class="font-bold text-sm text-[#1E2928] group-hover:text-[#008080] transition mb-1">${t.badge}</div>
-                                <div class="text-xs text-[#5A6E6C] line-clamp-2">${t.lead}</div>
+                                <div class="font-bold text-sm text-[#1E2928] group-hover:text-[#008080] transition mb-1">${escapeHtml(t.badge)}</div>
+                                <div class="text-xs text-[#5A6E6C] line-clamp-2">${escapeHtml(t.lead)}</div>
                             </button>
                         `).join('')}
                     </div>
@@ -1472,15 +1651,15 @@
                             </button>
                         </div>
                         <div class="flex flex-wrap items-center gap-2 mb-4">
-                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-tint text-primary border border-tint">${p.categoryLabel}</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-tint text-primary border border-tint">${escapeHtml(p.categoryLabel)}</span>
                             <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white border border-[#DCE5E4] text-[#1E2928]">${isMvp ? '🟢 Живой MVP запущен' : '🟡 Концепт • Лист ожидания'}</span>
                         </div>
-                        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#1E2928] leading-[1.15] mb-5">${p.title}</h1>
-                        <p class="text-base sm:text-xl text-[#5A6E6C] leading-relaxed mb-8 max-w-3xl">${p.tagline}</p>
-                        ${p.imageUrl ? `<div class="rounded-3xl overflow-hidden border border-[#CBE0DE] mb-8 bg-white"><img src="${p.imageUrl}" alt="${p.title}" class="w-full max-h-96 object-cover"></div>` : ''}
+                        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#1E2928] leading-[1.15] mb-5">${escapeHtml(p.title)}</h1>
+                        <p class="text-base sm:text-xl text-[#5A6E6C] leading-relaxed mb-8 max-w-3xl">${escapeHtml(p.tagline)}</p>
+                        ${safeImgUrl ? `<div class="rounded-3xl overflow-hidden border border-[#CBE0DE] mb-8 bg-white"><img src="${escapeHtml(safeImgUrl)}" alt="${escapeHtml(p.title)}" class="w-full max-h-96 object-cover"></div>` : ''}
                         <div class="flex flex-wrap items-center gap-3">
-                            <button onclick="handleAnonymousSignal('${p.id}', 'Шапка лендинга ${p.slug}', event)" class="px-5 py-3 rounded-xl border font-bold text-sm transition flex items-center gap-2 ${isVoted ? 'bg-primary text-white border-[#2E6F6B]' : 'bg-white hover:bg-tint text-[#1E2928] border-[#CBE0DE]'}">
-                                <span>🔥 +1 Поддержать проект</span><span class="px-2 py-0.5 rounded-md bg-black/10 text-xs">${publicSignals}</span>
+                            <button type="button" data-signal-btn="${safeId}" data-signal-variant="landing" aria-pressed="${isVoted ? 'true' : 'false'}" onclick="handleAnonymousSignal('${safeId}', 'Шапка лендинга ${safeSlug}', event)" class="px-5 py-3 rounded-xl border font-bold text-sm transition flex items-center gap-2 ${isVoted ? 'bg-primary text-white border-[#2E6F6B]' : 'bg-white hover:bg-tint text-[#1E2928] border-[#CBE0DE]'}">
+                                <span>🔥 +1 Поддержать проект</span><span data-signal-count="${safeId}" class="px-2 py-0.5 rounded-md bg-black/10 text-xs">${publicSignals}</span>
                             </button>
                             <button type="button" onclick="scrollToSection('landing-feedback-form')" class="px-5 py-3 rounded-xl bg-tint text-primary font-semibold text-sm hover:bg-[#dfeeec] transition">${isMvp ? 'Оставить фидбек по MVP ↓' : 'Записаться в лист ожидания ↓'}</button>
                         </div>
@@ -1494,15 +1673,15 @@
 
                         <div class="bg-[#F7FAFA] rounded-3xl border border-[#E6EFEF] p-6 sm:p-8 mb-10">
                             <div class="text-xs font-bold uppercase tracking-wider text-primary mb-2">Личный контекст и задача</div>
-                            <h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2928] mb-3">${p.problemTitle}</h2>
-                            <p class="text-sm sm:text-base text-[#1E2928]/90 leading-relaxed">${p.problemText}</p>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2928] mb-3">${escapeHtml(p.problemTitle)}</h2>
+                            <p class="text-sm sm:text-base text-[#1E2928]/90 leading-relaxed">${escapeHtml(p.problemText)}</p>
                         </div>
 
                         <div class="mb-12">
                             <div class="text-xs font-bold uppercase tracking-wider text-primary mb-2">Как устроен инструмент</div>
-                            <h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2928] mb-6">3 главных принципа внутри «${p.shortTitle}»</h2>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2928] mb-6">3 главных принципа внутри «${escapeHtml(p.shortTitle)}»</h2>
                             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                                ${p.features.map((f, idx) => `<div class="bg-white rounded-2xl border border-[#E6EFEF] p-5"><div class="w-8 h-8 rounded-lg bg-tint text-primary font-bold text-xs flex items-center justify-center mb-3">0${idx + 1}</div><h3 class="font-bold text-base text-[#1E2928] mb-2">${f.title}</h3><p class="text-xs sm:text-sm text-[#5A6E6C] leading-relaxed">${f.desc}</p></div>`).join('')}
+                                ${(p.features || []).map((f, idx) => `<div class="bg-white rounded-2xl border border-[#E6EFEF] p-5"><div class="w-8 h-8 rounded-lg bg-tint text-primary font-bold text-xs flex items-center justify-center mb-3">0${idx + 1}</div><h3 class="font-bold text-base text-[#1E2928] mb-2">${escapeHtml(f.title)}</h3><p class="text-xs sm:text-sm text-[#5A6E6C] leading-relaxed">${escapeHtml(f.desc)}</p></div>`).join('')}
                             </div>
                         </div>
 
@@ -1511,7 +1690,7 @@
                                 <div class="text-xs font-bold uppercase tracking-wider text-primary mb-1">Прямая связь с автором</div>
                                 <h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2928] mb-2">${isMvp ? 'Поделитесь фидбеком после теста MVP' : 'Запишитесь в лист ожидания'}</h2>
                                 <p class="text-sm text-[#5A6E6C] mb-6">Я читаю каждый отзыв лично и докручиваю продукт под реальные задачи.</p>
-                                <form onsubmit="submitProjectLandingForm(event, '${p.id}', '${p.slug}')" class="space-y-4">
+                                <form onsubmit="submitProjectLandingForm(event, '${safeId}', '${safeSlug}')" class="space-y-4">
                                     <div>
                                         <label class="block text-xs font-semibold text-[#1E2928] mb-1.5">Ваш Email или ник в Telegram</label>
                                         <input id="landing-input-contact" type="text" required oninput="document.getElementById('landing-contact-error')?.classList.add('hidden')" placeholder="name@yandex.ru или @username" class="w-full px-4 py-3 rounded-xl border border-[#CBE0DE] text-sm focus:outline-none focus:border-[#2E6F6B]">
@@ -1522,7 +1701,7 @@
                                         <textarea id="landing-input-comment" rows="3" placeholder="Напишите пару строк..." class="w-full px-4 py-3 rounded-xl border border-[#CBE0DE] text-sm focus:outline-none focus:border-[#2E6F6B]"></textarea>
                                     </div>
                                     <div class="flex flex-wrap items-center gap-4">
-                                        <button type="submit" class="px-6 py-3.5 rounded-xl bg-primary text-white font-semibold text-sm transition">${isMvp ? 'Отправить фидбек' : 'Записаться в лист ожидания'}</button>
+                                        <button id="landing-submit-btn" type="submit" class="px-6 py-3.5 rounded-xl bg-primary text-white font-semibold text-sm transition">${isMvp ? 'Отправить фидбек' : 'Записаться в лист ожидания'}</button>
                                         <span id="landing-form-status" class="text-xs font-semibold text-primary hidden">✓ Спасибо! Ваша заявка сохранена.</span>
                                     </div>
                                     <p class="text-[11px] text-[#64748B]">Нажимая кнопку, вы соглашаетесь с <a href="#/privacy" onclick="navigateTo('/privacy'); return false;" class="underline hover:text-primary">Политикой конфиденциальности</a> и <a href="#/offer" onclick="navigateTo('/offer'); return false;" class="underline hover:text-primary">Соглашением</a>.</p>
@@ -1533,18 +1712,19 @@
                         ${relatedPosts.length > 0 ? `
                             <div class="border-t border-[#E6EFEF] pt-10">
                                 <div class="flex items-center justify-between mb-6">
-                                    <h3 class="text-xl font-extrabold text-[#1E2928]">Статьи и видео по теме «${p.shortTitle}» (${relatedPosts.length})</h3>
+                                    <h3 class="text-xl font-extrabold text-[#1E2928]">Статьи и видео по теме «${escapeHtml(p.shortTitle)}» (${relatedPosts.length})</h3>
                                     <button onclick="navigateTo('/blog')" class="text-xs font-semibold text-primary hover:underline">Все материалы →</button>
                                 </div>
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     ${relatedPosts.map(post => {
                                         const isVideo = post.type === 'Видео' || post.type === 'Ролик';
-                                        const clickAction = isVideo ? `openVideoModal('${post.id}')` : `navigateTo('/blog/${post.id}')`;
+                                        const safePostId = escapeHtml(post.id);
+                                        const clickAction = isVideo ? `openVideoModal('${safePostId}')` : `navigateTo('/blog/${safePostId}')`;
                                         return `
                                             <div onclick="${clickAction}" class="cursor-pointer p-4 rounded-2xl bg-[#F7FAFA] hover:bg-tint/60 border border-[#E6EFEF] transition flex flex-col justify-between">
                                                 <div>
-                                                    <div class="flex items-center justify-between text-[11px] text-[#5A6E6C] mb-1.5"><span class="font-semibold text-primary">${isVideo ? '🎬 ' + post.type : '📄 Полная статья'}</span><span>${post.date}</span></div>
-                                                    <div class="font-bold text-sm text-[#1E2928] leading-snug mb-2">${post.title}</div>
+                                                    <div class="flex items-center justify-between text-[11px] text-[#5A6E6C] mb-1.5"><span class="font-semibold text-primary">${isVideo ? '🎬 ' + escapeHtml(post.type) : '📄 Полная статья'}</span><span>${escapeHtml(post.date)}</span></div>
+                                                    <div class="font-bold text-sm text-[#1E2928] leading-snug mb-2">${escapeHtml(post.title)}</div>
                                                 </div>
                                                 <div class="text-xs font-semibold text-primary flex items-center gap-1 mt-2"><span>${isVideo ? 'Смотреть видео' : 'Открыть статью'}</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></div>
                                             </div>
@@ -1766,19 +1946,20 @@
 
         // 9. СТАТЬИ БЛОГА (С ПОДДЕРЖКОЙ КАРТИНОК И РЕДАКТОРОМ ТОЛЬКО ДЛЯ АДМИНА)
         function renderMarkdownBlocks(rawText) {
-            return rawText.split(/\n\s*\n/).map(block => {
+            return String(rawText || '').split(/\n\s*\n/).map(block => {
                 const trimmed = block.trim();
                 if (!trimmed) return '';
                 if (trimmed.startsWith('## ')) {
-                    return `<h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2928] mt-8 mb-3">${trimmed.replace(/^##\s+/, '')}</h2>`;
+                    return `<h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2928] mt-8 mb-3">${escapeHtml(trimmed.replace(/^##\s+/, ''))}</h2>`;
                 }
                 const imgMatch = trimmed.match(/^!\[(.*?)\]\((.*?)\)$/);
                 if (imgMatch) {
                     const alt = imgMatch[1] || 'Иллюстрация к статье';
-                    const src = imgMatch[2].trim();
-                    return `<figure class="my-6"><img src="${src}" alt="${alt}" class="w-full rounded-2xl border border-[#CBE0DE] shadow-xs object-cover max-h-[520px]">${alt && alt !== 'Иллюстрация' ? `<figcaption class="text-xs text-[#5A6E6C] text-center mt-2">${alt}</figcaption>` : ''}</figure>`;
+                    const safeSrc = sanitizeUrl(imgMatch[2].trim(), { allowDataImage: true });
+                    if (!safeSrc) return '';
+                    return `<figure class="my-6"><img src="${escapeHtml(safeSrc)}" alt="${escapeHtml(alt)}" class="w-full rounded-2xl border border-[#CBE0DE] shadow-xs object-cover max-h-[520px]">${alt && alt !== 'Иллюстрация' ? `<figcaption class="text-xs text-[#5A6E6C] text-center mt-2">${escapeHtml(alt)}</figcaption>` : ''}</figure>`;
                 }
-                return `<p class="text-base sm:text-lg text-[#1E2928]/90 leading-relaxed mb-5 whitespace-pre-line">${trimmed}</p>`;
+                return `<p class="text-base sm:text-lg text-[#1E2928]/90 leading-relaxed mb-5 whitespace-pre-line">${escapeHtml(trimmed)}</p>`;
             }).join('');
         }
 
@@ -1788,17 +1969,18 @@
             }
             if (post.sections && post.sections.length > 0) {
                 return post.sections.map(sec => {
-                    const h2 = sec.h2 ? `<h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2928] mt-8 mb-3">${sec.h2}</h2>` : '';
+                    const h2 = sec.h2 ? `<h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2928] mt-8 mb-3">${escapeHtml(sec.h2)}</h2>` : '';
                     return h2 + renderMarkdownBlocks(sec.p || '');
                 }).join('');
             }
+            const safePostUrl = sanitizeUrl(post.url) || 'https://dzen.ru/id/6ac757758d6fbc56baeeb16d';
             return `
                 <div class="p-6 sm:p-8 rounded-3xl bg-[#F7FAFA] border border-[#CBE0DE] my-6 space-y-4">
                     <div class="text-xs font-bold uppercase tracking-wider text-primary">Краткое содержание публикации</div>
-                    <p class="text-base sm:text-lg text-[#1E2928] leading-relaxed">${post.summary}</p>
+                    <p class="text-base sm:text-lg text-[#1E2928] leading-relaxed">${escapeHtml(post.summary)}</p>
                     <p class="text-sm text-[#5A6E6C] leading-relaxed">Полная версия этого материала с подробным разбором, примерами и обсуждением в комментариях опубликована в моём канале <strong>«Мама-продакт | LoveCodePlay»</strong> на Яндекс.Дзен.</p>
                     <div class="pt-1">
-                        <a href="${post.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#1E2928] text-white font-semibold text-sm hover:opacity-90 transition">
+                        <a href="${escapeHtml(safePostUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#1E2928] text-white font-semibold text-sm hover:opacity-90 transition">
                             <span>Читать полную статью на Яндекс.Дзен</span><i data-lucide="external-link" class="w-4 h-4"></i>
                         </a>
                     </div>
@@ -1810,21 +1992,25 @@
             const isMvp = proj.status === 'mvp';
             const isVoted = votedProjectsSet.has(proj.id);
             const publicSignals = getPublicSignalCount(proj.id);
+            const safeId = escapeHtml(proj.id);
+            const safeSlug = escapeHtml(proj.slug);
+            const safeSource = escapeHtml(sourceLabel);
+            const safeMvpUrl = sanitizeUrl(proj.mvpUrl);
 
-            if (isMvp) {
+            if (isMvp && safeMvpUrl) {
                 return `
                     <div class="p-6 sm:p-8 rounded-3xl bg-tint/80 border-2 border-[#2E6F6B] my-8">
                         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-primary text-xs font-bold mb-3"><span class="w-2 h-2 rounded-full bg-[#2E6F6B]"></span><span>ГОТОВОЕ ПРИЛОЖЕНИЕ ПО ТЕМЕ</span></div>
-                        <h3 class="text-xl sm:text-2xl font-extrabold text-[#1E2928] mb-2">${proj.title}</h3>
-                        <p class="text-sm sm:text-base text-[#5A6E6C] mb-6 leading-relaxed">${proj.tagline}</p>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-[#1E2928] mb-2">${escapeHtml(proj.title)}</h3>
+                        <p class="text-sm sm:text-base text-[#5A6E6C] mb-6 leading-relaxed">${escapeHtml(proj.tagline)}</p>
                         <div class="flex flex-wrap items-center gap-3">
-                            <a href="${proj.mvpUrl}" onclick="trackMvpOutboundClick('${proj.id}', '${proj.slug}')" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-primary text-white font-bold text-sm sm:text-base transition flex items-center gap-2 shadow-sm">
-                                <span>Запустить «${proj.shortTitle}»</span><i data-lucide="external-link" class="w-4 h-4"></i>
+                            <a href="${escapeHtml(safeMvpUrl)}" onclick="trackMvpOutboundClick('${safeId}', '${safeSlug}')" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-primary text-white font-bold text-sm sm:text-base transition flex items-center gap-2 shadow-sm">
+                                <span>Запустить «${escapeHtml(proj.shortTitle)}»</span><i data-lucide="external-link" class="w-4 h-4"></i>
                             </a>
-                            <button onclick="handleAnonymousSignal('${proj.id}', '${sourceLabel}', event)" class="px-4 py-3.5 rounded-xl border font-bold text-xs sm:text-sm transition ${isVoted ? 'bg-[#1E2928] text-white border-[#1E2928]' : 'bg-white text-[#1E2928] border-[#CBE0DE] hover:bg-white/80'}">
-                                🔥 +1 Полезно (${publicSignals})
+                            <button type="button" data-signal-btn="${safeId}" data-signal-variant="cta-mvp" aria-pressed="${isVoted ? 'true' : 'false'}" onclick="handleAnonymousSignal('${safeId}', '${safeSource}', event)" class="px-4 py-3.5 rounded-xl border font-bold text-xs sm:text-sm transition ${isVoted ? 'bg-[#1E2928] text-white border-[#1E2928]' : 'bg-white text-[#1E2928] border-[#CBE0DE] hover:bg-white/80'}">
+                                🔥 +1 Полезно (<span data-signal-count="${safeId}">${publicSignals}</span>)
                             </button>
-                            <button onclick="closeGlobalModal(); navigateTo('/project/${proj.slug}');" class="text-xs font-semibold text-primary hover:underline px-2 py-2">Подробнее о проекте →</button>
+                            <button type="button" onclick="closeGlobalModal(); navigateTo('/project/${safeSlug}');" class="text-xs font-semibold text-primary hover:underline px-2 py-2">Подробнее о проекте →</button>
                         </div>
                     </div>
                 `;
@@ -1833,15 +2019,15 @@
                 <div class="p-6 sm:p-8 rounded-3xl bg-[#F7FAFA] border-2 border-[#CBE0DE] my-8">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-tint text-primary text-xs font-bold">🟡 В разработке • Лист ожидания</span>
-                        <button onclick="handleAnonymousSignal('${proj.id}', '${sourceLabel}', event)" class="px-3 py-1 rounded-lg border text-xs font-bold transition ${isVoted ? 'bg-primary text-white border-[#2E6F6B]' : 'bg-white text-[#1E2928] border-[#CBE0DE]'}">
-                            🔥 +1 Жду продукт (${publicSignals})
+                        <button type="button" data-signal-btn="${safeId}" data-signal-variant="cta-concept" aria-pressed="${isVoted ? 'true' : 'false'}" onclick="handleAnonymousSignal('${safeId}', '${safeSource}', event)" class="px-3 py-1 rounded-lg border text-xs font-bold transition ${isVoted ? 'bg-primary text-white border-[#2E6F6B]' : 'bg-white text-[#1E2928] border-[#CBE0DE]'}">
+                            🔥 +1 Жду продукт (<span data-signal-count="${safeId}">${publicSignals}</span>)
                         </button>
                     </div>
-                    <h3 class="text-xl sm:text-2xl font-extrabold text-[#1E2928] mb-2">${proj.title}</h3>
-                    <p class="text-sm text-[#5A6E6C] mb-5 leading-relaxed">${proj.tagline}</p>
-                    <form onsubmit="submitInlineWaitlistForm(event, '${proj.id}', '${sourceLabel}')" class="flex flex-col sm:flex-row gap-2.5">
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-[#1E2928] mb-2">${escapeHtml(proj.title)}</h3>
+                    <p class="text-sm text-[#5A6E6C] mb-5 leading-relaxed">${escapeHtml(proj.tagline)}</p>
+                    <form onsubmit="submitInlineWaitlistForm(event, '${safeId}', '${safeSource}')" class="flex flex-col sm:flex-row gap-2.5">
                         <input type="text" required oninput="this.closest('form').parentElement.querySelector('.wait-error-msg')?.classList.add('hidden')" placeholder="Ваш Email или @telegram" class="wait-contact-input flex-1 px-4 py-3 rounded-xl border border-[#CBE0DE] bg-white text-sm focus:outline-none focus:border-[#2E6F6B]">
-                        <button type="submit" class="px-6 py-3 rounded-xl bg-primary text-white font-semibold text-sm whitespace-nowrap transition">Записаться</button>
+                        <button type="submit" class="wait-submit-btn px-6 py-3 rounded-xl bg-primary text-white font-semibold text-sm whitespace-nowrap transition">Записаться</button>
                     </form>
                     <div class="wait-error-msg hidden text-xs font-medium text-red-600 mt-2"></div>
                     <div class="wait-status-msg hidden text-xs font-semibold text-primary mt-2.5">✓ Вы в листе ожидания!</div>
@@ -1849,25 +2035,32 @@
             `;
         }
 
-        function renderDedicatedArticlePage(postId) {
+        function renderDedicatedArticlePage(postId, options = {}) {
             const post = DZEN_POSTS.find(item => item.id === postId) || DZEN_POSTS[4];
             const proj = PROJECTS_DATA.find(p => p.id === post.relatedProject) || PROJECTS_DATA[0];
             const container = document.getElementById('article-page-container');
             if (!container) return;
 
             currentArticlePostId = post.id;
+            const safePostId = escapeHtml(post.id);
+            const safePostUrl = sanitizeUrl(post.url) || 'https://dzen.ru/id/6ac757758d6fbc56baeeb16d';
+            const safePostImg = sanitizeUrl(post.imageUrl, { allowDataImage: true });
             const bodyHtml = buildStructuredArticleSections(post);
             const cheatSheetText = post.cheatSheet || `Главная мысль: Бережная среда и понятные микро-шаги работают лучше крика и давления. Попробуйте инструмент «${proj.shortTitle}» ниже.`;
+            const editorOpenClass = options.keepEditorOpen ? '' : 'hidden';
+            const savedBannerHtml = options.savedMessage
+                ? `<span id="article-editor-status" class="text-xs font-semibold text-primary">${escapeHtml(options.savedMessage)}</span>`
+                : `<span id="article-editor-status" class="text-xs font-semibold text-primary hidden">✓ Сохранено в облако!</span>`;
 
             const ownerOnlyEditorHtml = isOwnerSessionClaimed ? `
                 <div class="mt-6 pt-5 border-t border-dashed border-[#CBE0DE]">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <span class="text-[11px] font-bold uppercase tracking-wider text-primary bg-tint px-2.5 py-1 rounded-lg">🔒 Режим владельца (гости это не видят)</span>
-                        <button onclick="toggleArticleEditorBox()" class="text-xs font-semibold text-primary hover:underline">✏️ Редактировать / вставить полный текст и картинки</button>
+                        <button type="button" onclick="toggleArticleEditorBox()" class="text-xs font-semibold text-primary hover:underline">✏️ Редактировать / вставить полный текст и картинки</button>
                     </div>
-                    <div id="article-editor-box" class="hidden mt-4 p-5 rounded-2xl bg-[#F7FAFA] border border-[#CBE0DE] space-y-3">
+                    <div id="article-editor-box" class="${editorOpenClass} mt-4 p-5 rounded-2xl bg-[#F7FAFA] border border-[#CBE0DE] space-y-3">
                         <div class="text-xs text-[#4A433C] leading-relaxed">
-                            <strong>Как форматировать:</strong> разделяйте абзацы пустой строкой • подзаголовок начинайте с <code>## Заголовок</code> • картинки вставляются кнопкой ниже.
+                            <strong>Как форматировать:</strong> разделяйте абзацы пустой строкой • подзаголовок начинайте с <code>## Заголовок</code> • картинки вставляются кнопкой ниже (лимит статьи с фото ~900 КБ). Очистите поле и сохраните, чтобы вернуть исходный анонс.
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                             <label class="px-3.5 py-2 rounded-xl bg-white border border-[#CBE0DE] text-xs font-semibold text-[#1E2928] hover:bg-tint cursor-pointer transition">
@@ -1878,10 +2071,11 @@
                                 + Подзаголовок (##)
                             </button>
                         </div>
-                        <textarea id="article-custom-textarea" rows="8" class="w-full p-3.5 rounded-xl border border-[#CBE0DE] bg-white text-xs sm:text-sm leading-relaxed" placeholder="Вставьте сюда полный текст статьи из Дзена...">${customArticleBodies[post.id] || ''}</textarea>
-                        <div class="flex items-center gap-3">
-                            <button onclick="saveCustomArticleText('${post.id}')" class="px-5 py-2.5 rounded-xl bg-primary text-white text-xs font-semibold transition">Сохранить изменения</button>
-                            <span id="article-editor-status" class="text-xs font-semibold text-primary hidden">✓ Сохранено в облако!</span>
+                        <textarea id="article-custom-textarea" rows="8" oninput="document.getElementById('article-editor-error')?.classList.add('hidden')" class="w-full p-3.5 rounded-xl border border-[#CBE0DE] bg-white text-xs sm:text-sm leading-relaxed" placeholder="Вставьте сюда полный текст статьи из Дзена...">${escapeHtml(customArticleBodies[post.id] || '')}</textarea>
+                        <div id="article-editor-error" class="hidden text-xs font-medium text-red-600"></div>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <button id="article-save-btn" type="button" onclick="saveCustomArticleText('${safePostId}')" class="px-5 py-2.5 rounded-xl bg-primary text-white text-xs font-semibold transition">Сохранить изменения</button>
+                            ${savedBannerHtml}
                         </div>
                     </div>
                 </div>
@@ -1891,34 +2085,34 @@
                 <div class="flex flex-wrap items-center gap-3 mb-6 pb-4 border-b border-[#E6EFEF]">
                     <button onclick="navigateTo('/blog')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-primary hover:underline"><i data-lucide="arrow-left" class="w-4 h-4"></i><span>Ко всем статьям</span></button>
                     <span class="text-[#CBE0DE]">•</span>
-                    <button onclick="navigateTo('/project/${proj.slug}')" class="text-xs sm:text-sm text-[#5A6E6C] hover:text-primary transition">К проекту «${proj.shortTitle}»</button>
+                    <button onclick="navigateTo('/project/${escapeHtml(proj.slug)}')" class="text-xs sm:text-sm text-[#5A6E6C] hover:text-primary transition">К проекту «${escapeHtml(proj.shortTitle)}»</button>
                 </div>
 
                 <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-[#5A6E6C] mb-4">
                     <div class="flex flex-wrap items-center gap-2.5">
                         <span class="px-3 py-1 rounded-full bg-tint text-primary font-semibold">Статья блога</span>
-                        <span>Опубликовано ${post.date}</span>
+                        <span>Опубликовано ${escapeHtml(post.date)}</span>
                     </div>
-                    <a href="${post.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F7FAFA] border border-[#CBE0DE] text-primary font-semibold hover:bg-tint transition">
+                    <a href="${escapeHtml(safePostUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F7FAFA] border border-[#CBE0DE] text-primary font-semibold hover:bg-tint transition">
                         <span>Оригинал на Дзен</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                     </a>
                 </div>
 
-                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#1E2928] leading-[1.2] mb-6">${post.title}</h1>
+                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#1E2928] leading-[1.2] mb-6">${escapeHtml(post.title)}</h1>
 
-                ${post.imageUrl ? `<div class="rounded-3xl overflow-hidden border border-[#CBE0DE] mb-8 bg-[#F7FAFA]"><img src="${post.imageUrl}" alt="${post.title}" class="w-full max-h-96 object-cover"></div>` : ''}
+                ${safePostImg ? `<div class="rounded-3xl overflow-hidden border border-[#CBE0DE] mb-8 bg-[#F7FAFA]"><img src="${escapeHtml(safePostImg)}" alt="${escapeHtml(post.title)}" class="w-full max-h-96 object-cover"></div>` : ''}
 
                 <article class="prose max-w-none">${bodyHtml}</article>
 
                 <div class="p-5 sm:p-6 rounded-2xl bg-[#F7FAFA] border-l-4 border-[#2E6F6B] my-8">
                     <div class="text-xs font-bold uppercase tracking-wider text-primary mb-1">Короткая шпаргалка для родителей</div>
-                    <p class="text-sm sm:text-base font-medium text-[#1E2928] leading-relaxed">${cheatSheetText}</p>
+                    <p class="text-sm sm:text-base font-medium text-[#1E2928] leading-relaxed">${escapeHtml(cheatSheetText)}</p>
                 </div>
 
                 ${renderSmartProductCtaBox(proj, `Страница статьи /blog/${post.id}`)}
 
                 <div class="pt-6 border-t border-[#E6EFEF] flex flex-wrap items-center justify-between gap-4 text-xs text-[#5A6E6C]">
-                    <a href="${post.url}" target="_blank" rel="noopener noreferrer" class="font-semibold text-primary hover:underline flex items-center gap-1.5">
+                    <a href="${escapeHtml(safePostUrl)}" target="_blank" rel="noopener noreferrer" class="font-semibold text-primary hover:underline flex items-center gap-1.5">
                         <span>Открыть оригинал и комментарии на Яндекс.Дзене</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                     </a>
                 </div>
@@ -1944,6 +2138,9 @@
         window.insertImageIntoArticleEditor = function(input) {
             const file = input.files && input.files[0];
             if (!file) return;
+            const errEl = document.getElementById('article-editor-error');
+            if (errEl) errEl.classList.add('hidden');
+
             const reader = new FileReader();
             reader.onload = (ev) => {
                 const img = new Image();
@@ -1951,16 +2148,30 @@
                     const canvas = document.createElement('canvas');
                     const maxW = 760;
                     const scale = Math.min(1, maxW / img.width);
-                    canvas.width = img.width * scale;
-                    canvas.height = img.height * scale;
+                    canvas.width = Math.max(1, Math.round(img.width * scale));
+                    canvas.height = Math.max(1, Math.round(img.height * scale));
                     canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
                     const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
                     const ta = document.getElementById('article-custom-textarea');
                     if (ta) {
                         const snippet = `\n\n![Иллюстрация](${dataUrl})\n\n`;
+                        const projectedBytes = getByteSize(ta.value + snippet);
+                        if (projectedBytes > MAX_FIRESTORE_DOC_BYTES) {
+                            if (errEl) {
+                                errEl.textContent = `Изображение не добавлено: размер статьи с фото (${Math.round(projectedBytes / 1024)} КБ) превысит лимит облака (~900 КБ). Уменьшите количество фото или вставьте ссылку на картинку.`;
+                                errEl.classList.remove('hidden');
+                            }
+                            return;
+                        }
                         const pos = ta.selectionStart || ta.value.length;
                         ta.value = ta.value.slice(0, pos) + snippet + ta.value.slice(pos);
                         ta.focus();
+                    }
+                };
+                img.onerror = () => {
+                    if (errEl) {
+                        errEl.textContent = 'Не удалось прочитать выбранное изображение. Попробуйте JPG или PNG.';
+                        errEl.classList.remove('hidden');
                     }
                 };
                 img.src = ev.target.result;
@@ -1970,37 +2181,80 @@
         };
 
         window.saveCustomArticleText = async function(postId) {
-            const val = document.getElementById('article-custom-textarea')?.value.trim();
-            if (!val) return;
-            customArticleBodies[postId] = val;
-            if (db && currentUser) {
-                try {
-                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'article_bodies', postId), {
-                        body: val, updatedAt: new Date().toISOString()
-                    });
-                } catch (e) {}
+            const ta = document.getElementById('article-custom-textarea');
+            const errEl = document.getElementById('article-editor-error');
+            const saveBtn = document.getElementById('article-save-btn');
+            if (!ta) return;
+
+            if (!isOwnerSessionClaimed) {
+                if (errEl) {
+                    errEl.textContent = 'Недостаточно прав: войдите через Google в /admin.';
+                    errEl.classList.remove('hidden');
+                }
+                return;
             }
-            renderDedicatedArticlePage(postId);
+
+            const val = ta.value.trim();
+            const payloadBytes = getByteSize(val);
+            if (payloadBytes > MAX_FIRESTORE_DOC_BYTES) {
+                if (errEl) {
+                    errEl.textContent = `Текст с картинками слишком большой (${Math.round(payloadBytes / 1024)} КБ, лимит ~900 КБ). Удалите лишние встроенные фото или замените их ссылками.`;
+                    errEl.classList.remove('hidden');
+                }
+                return;
+            }
+
+            if (errEl) errEl.classList.add('hidden');
+
+            await withFormSubmitLock(`save-article-${postId}`, saveBtn, 'Сохраняем…', async () => {
+                const ready = await waitForFirebaseReady(5000);
+                if (!ready || !isOwnerSessionClaimed) {
+                    if (errEl) {
+                        errEl.textContent = 'Нет связи с облаком. Проверьте интернет и попробуйте ещё раз.';
+                        errEl.classList.remove('hidden');
+                    }
+                    return;
+                }
+                try {
+                    if (!val) {
+                        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'article_bodies', postId));
+                        delete customArticleBodies[postId];
+                        renderDedicatedArticlePage(postId, { keepEditorOpen: true, savedMessage: '✓ Текст сброшен к исходному!' });
+                    } else {
+                        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'article_bodies', postId), {
+                            body: val, updatedAt: new Date().toISOString()
+                        });
+                        customArticleBodies[postId] = val;
+                        renderDedicatedArticlePage(postId, { keepEditorOpen: true, savedMessage: '✓ Сохранено в облако!' });
+                    }
+                } catch (e) {
+                    if (errEl) {
+                        errEl.textContent = 'Не удалось сохранить в облако. Проверьте интернет и права доступа Firestore.';
+                        errEl.classList.remove('hidden');
+                    }
+                }
+            });
         };
 
         function renderBlogCardHtml(post) {
             const proj = PROJECTS_DATA.find(p => p.id === post.relatedProject) || PROJECTS_DATA[0];
             const isVideo = post.type === 'Видео' || post.type === 'Ролик';
             const badgeStyle = isVideo ? 'bg-[#1E2928] text-white' : 'bg-tint text-primary border border-tint';
-            const clickAttr = isVideo ? `openVideoModal('${post.id}')` : `navigateTo('/blog/${post.id}')`;
+            const safePostId = escapeHtml(post.id);
+            const clickAttr = isVideo ? `openVideoModal('${safePostId}')` : `navigateTo('/blog/${safePostId}')`;
 
             return `
                 <article onclick="${clickAttr}" class="card-calm cursor-pointer bg-white rounded-2xl border border-[#E6EFEF] p-6 flex flex-col justify-between group">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${badgeStyle}">${isVideo ? '🎬 ' + post.type : '📄 ' + post.type}</span>
-                            <span class="text-xs text-[#5A6E6C]">${post.date}</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${badgeStyle}">${isVideo ? '🎬 ' + escapeHtml(post.type) : '📄 ' + escapeHtml(post.type)}</span>
+                            <span class="text-xs text-[#5A6E6C]">${escapeHtml(post.date)}</span>
                         </div>
-                        <h3 class="font-bold text-base text-[#1E2928] group-hover:text-[#2E6F6B] transition leading-snug mb-2.5">${post.title}</h3>
-                        <p class="text-xs sm:text-sm text-[#5A6E6C] leading-relaxed mb-4 line-clamp-3">${post.summary}</p>
+                        <h3 class="font-bold text-base text-[#1E2928] group-hover:text-[#2E6F6B] transition leading-snug mb-2.5">${escapeHtml(post.title)}</h3>
+                        <p class="text-xs sm:text-sm text-[#5A6E6C] leading-relaxed mb-4 line-clamp-3">${escapeHtml(post.summary)}</p>
                     </div>
                     <div class="pt-4 border-t border-[#F0F5F5] flex items-center justify-between gap-2 text-xs">
-                        <span class="font-medium text-[#5A6E6C] truncate">К продукту: <strong class="text-[#1E2928]">${proj.shortTitle}</strong></span>
+                        <span class="font-medium text-[#5A6E6C] truncate">К продукту: <strong class="text-[#1E2928]">${escapeHtml(proj.shortTitle)}</strong></span>
                         <span class="font-semibold text-primary shrink-0 flex items-center gap-1"><span>${isVideo ? 'Смотреть' : 'Читать'}</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
                     </div>
                 </article>
@@ -2048,18 +2302,19 @@
             const proj = PROJECTS_DATA.find(p => p.id === post.relatedProject) || PROJECTS_DATA[0];
             const overlay = document.getElementById('modal-overlay');
             const box = document.getElementById('modal-box');
+            const safeUrl = sanitizeUrl(post.url) || 'https://dzen.ru/id/6ac757758d6fbc56baeeb16d';
 
             currentVideoModalPostId = postId;
             recordAnalyticsEvent('view_article', proj.id, `Видео (${post.id})`);
 
             box.innerHTML = `
                 <button onclick="closeGlobalModal()" class="absolute top-4 right-4 w-8 h-8 rounded-xl text-[#5A6E6C] hover:text-[#1E2928] hover:bg-[#F7FAFA] flex items-center justify-center"><i data-lucide="x" class="w-5 h-5"></i></button>
-                <div class="flex items-center gap-2 text-xs text-[#5A6E6C] mb-2"><span class="px-2.5 py-0.5 rounded-full bg-[#1E2928] text-white font-semibold">🎬 ${post.type}</span><span>• ${post.date}</span></div>
-                <h3 class="text-lg sm:text-xl font-extrabold text-[#1E2928] leading-snug mb-3">${post.title}</h3>
-                <p class="text-xs sm:text-sm text-[#5A6E6C] leading-relaxed mb-4">${post.summary}</p>
-                <a href="${post.url}" target="_blank" rel="noopener noreferrer" class="block rounded-2xl bg-[#1E2928] text-white p-6 mb-4 hover:opacity-95 transition text-center group">
+                <div class="flex items-center gap-2 text-xs text-[#5A6E6C] mb-2"><span class="px-2.5 py-0.5 rounded-full bg-[#1E2928] text-white font-semibold">🎬 ${escapeHtml(post.type)}</span><span>• ${escapeHtml(post.date)}</span></div>
+                <h3 class="text-lg sm:text-xl font-extrabold text-[#1E2928] leading-snug mb-3">${escapeHtml(post.title)}</h3>
+                <p class="text-xs sm:text-sm text-[#5A6E6C] leading-relaxed mb-4">${escapeHtml(post.summary)}</p>
+                <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="block rounded-2xl bg-[#1E2928] text-white p-6 mb-4 hover:opacity-95 transition text-center group">
                     <div class="w-12 h-12 rounded-full bg-white/15 flex items-center justify-center mx-auto mb-2.5"><i data-lucide="play" class="w-6 h-6 text-white"></i></div>
-                    <div class="font-bold text-sm">Смотреть ${post.type.toLowerCase()} в плеере Яндекс.Дзен ↗</div>
+                    <div class="font-bold text-sm">Смотреть ${escapeHtml(post.type.toLowerCase())} в плеере Яндекс.Дзен ↗</div>
                 </a>
                 ${renderSmartProductCtaBox(proj, `Видео-попап ${post.id}`)}
             `;
@@ -2082,8 +2337,11 @@
                         <input id="quick-contact-input" type="text" required oninput="document.getElementById('quick-contact-error')?.classList.add('hidden')" placeholder="Ваш Email или @telegram" class="w-full px-4 py-3 rounded-xl border border-[#CBE0DE] text-sm focus:outline-none focus:border-[#2E6F6B]">
                         <p id="quick-contact-error" class="hidden text-xs font-medium text-red-600 mt-1.5"></p>
                     </div>
-                    <textarea id="quick-idea-text" rows="3" required placeholder="Опишите идею или задачу..." class="w-full px-4 py-3 rounded-xl border border-[#CBE0DE] text-sm focus:outline-none focus:border-[#2E6F6B]"></textarea>
-                    <button type="submit" class="w-full py-3 rounded-xl bg-primary text-white font-semibold text-sm transition">Отправить идею</button>
+                    <div>
+                        <textarea id="quick-idea-text" rows="3" required oninput="document.getElementById('quick-idea-error')?.classList.add('hidden')" placeholder="Опишите идею или задачу..." class="w-full px-4 py-3 rounded-xl border border-[#CBE0DE] text-sm focus:outline-none focus:border-[#2E6F6B]"></textarea>
+                        <p id="quick-idea-error" class="hidden text-xs font-medium text-red-600 mt-1.5"></p>
+                    </div>
+                    <button id="quick-idea-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-primary text-white font-semibold text-sm transition">Отправить идею</button>
                     <div id="quick-idea-status" class="hidden text-xs font-semibold text-primary text-center">✓ Спасибо! Идея отправлена в лабораторию.</div>
                 </form>
             `;
@@ -2096,21 +2354,49 @@
             e.preventDefault();
             const contactEl = document.getElementById('quick-contact-input');
             const errEl = document.getElementById('quick-contact-error');
-            const contact = contactEl.value.trim();
-            const text = document.getElementById('quick-idea-text').value.trim();
+            const textEl = document.getElementById('quick-idea-text');
+            const textErrEl = document.getElementById('quick-idea-error');
+            const statusEl = document.getElementById('quick-idea-status');
+            const submitBtn = document.getElementById('quick-idea-submit-btn');
+
+            const contact = (contactEl?.value || '').trim();
+            const text = (textEl?.value || '').trim();
+            if (statusEl) statusEl.classList.add('hidden');
+
             if (!isValidContact(contact)) {
-                errEl.textContent = CONTACT_ERROR_TEXT;
-                errEl.classList.remove('hidden');
-                contactEl.focus();
+                if (errEl) { errEl.textContent = CONTACT_ERROR_TEXT; errEl.classList.remove('hidden'); }
+                contactEl?.focus();
                 return;
             }
-            await pushRealLeadEvent({
-                type: 'signup', status: 'new', email: contact, projectId: 'magic-of-calm',
-                projectTitle: 'Новая идея', sourceCta: 'Кнопка «Предложить идею»', comment: text, createdAt: new Date().toISOString()
+            if (!text) {
+                if (textErrEl) { textErrEl.textContent = 'Пожалуйста, опишите идею или задачу (не только пробелы).'; textErrEl.classList.remove('hidden'); }
+                textEl?.focus();
+                return;
+            }
+
+            await withFormSubmitLock('quick-idea-form', submitBtn, 'Отправляем…', async () => {
+                const res = await pushRealLeadEvent({
+                    type: 'signup', status: 'new', email: contact, projectId: 'magic-of-calm',
+                    projectTitle: 'Новая идея', sourceCta: 'Кнопка «Предложить идею»', comment: text, createdAt: new Date().toISOString()
+                });
+                if (!res.ok) {
+                    if (statusEl) {
+                        statusEl.textContent = res.error || 'Не удалось отправить идею. Проверьте интернет и попробуйте снова.';
+                        statusEl.className = 'text-xs font-semibold text-red-600 text-center';
+                        statusEl.classList.remove('hidden');
+                    }
+                    return;
+                }
+                if (statusEl) {
+                    statusEl.textContent = res.ignoredOwner
+                        ? '✓ Форма работает (включён режим игнорирования своих кликов в /admin).'
+                        : '✓ Спасибо! Идея отправлена в лабораторию.';
+                    statusEl.className = 'text-xs font-semibold text-primary text-center';
+                    statusEl.classList.remove('hidden');
+                }
+                if (contactEl) contactEl.value = '';
+                if (textEl) textEl.value = '';
             });
-            document.getElementById('quick-idea-status')?.classList.remove('hidden');
-            contactEl.value = '';
-            document.getElementById('quick-idea-text').value = '';
         };
 
         window.closeGlobalModal = function() {
@@ -2122,41 +2408,128 @@
 
         // 10. СИГНАЛЫ («🔥 +1»), ЗАЯВКИ И ФОРМЫ
         async function pushRealLeadEvent(payload, forceRecord = false) {
-            if (shouldIgnoreCurrentAction(forceRecord)) return;
-            leadsCollectionData.unshift(payload);
-            if (payload.type === 'upvote' && payload.projectId) {
-                realSignalCountsMap[payload.projectId] = (realSignalCountsMap[payload.projectId] || 0) + 1;
+            if (shouldIgnoreCurrentAction(forceRecord)) {
+                return { ok: true, ignoredOwner: true, savedToCloud: false, webhookOk: false };
             }
-            if (db && currentUser) {
-                try {
-                    const docRef = await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'leads'), payload);
-                    payload._docId = docRef.id;
-                } catch (e) {}
+
+            const ready = await waitForFirebaseReady(5000);
+            if (!ready) {
+                return {
+                    ok: false,
+                    savedToCloud: false,
+                    webhookOk: false,
+                    error: 'Не удалось подключиться к серверу. Проверьте интернет и попробуйте ещё раз.'
+                };
             }
+
+            try {
+                const docRef = await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'leads'), payload);
+                payload._docId = docRef.id;
+            } catch (e) {
+                console.warn('Firestore lead write failed:', e?.code || e?.message);
+                return {
+                    ok: false,
+                    savedToCloud: false,
+                    webhookOk: false,
+                    error: 'Не удалось сохранить заявку из-за ошибки сети. Проверьте интернет и попробуйте снова.'
+                };
+            }
+
+            if (isOwnerSessionClaimed && !leadsCollectionData.some(item => item._docId && item._docId === payload._docId)) {
+                leadsCollectionData.unshift(payload);
+                if (payload.type === 'upvote' && payload.projectId) {
+                    realSignalCountsMap[payload.projectId] = (realSignalCountsMap[payload.projectId] || 0) + 1;
+                }
+            }
+
+            let webhookOk = true;
             if (webhookUrl && payload.type === 'signup') {
-                try {
-                    fetch(webhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-                } catch (e) {}
+                const safeWebhook = sanitizeUrl(webhookUrl);
+                if (safeWebhook) {
+                    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                    const timerId = controller ? setTimeout(() => controller.abort(), 6000) : null;
+                    try {
+                        const resp = await fetch(safeWebhook, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload),
+                            signal: controller ? controller.signal : undefined
+                        });
+                        if (!resp.ok && resp.type !== 'opaque') {
+                            webhookOk = false;
+                            console.warn('Make.com webhook returned status:', resp.status);
+                        }
+                    } catch (e) {
+                        webhookOk = false;
+                        console.warn('Make.com webhook request failed:', e?.message || e);
+                    } finally {
+                        if (timerId) clearTimeout(timerId);
+                    }
+                }
             }
+
+            return { ok: true, ignoredOwner: false, savedToCloud: true, webhookOk };
         }
 
         window.handleAnonymousSignal = async function(projectId, sourceCta, e) {
             if (e) e.stopPropagation();
-            if (votedProjectsSet.has(projectId)) return;
+            if (!projectId || votedProjectsSet.has(projectId)) return;
+
+            const lockKey = `vote-${projectId}`;
+            if (inFlightActions.has(lockKey)) return;
+            inFlightActions.add(lockKey);
+
+            // Оптимистично отмечаем голос локально и обновляем только счётчики (без перерисовки форм)
             votedProjectsSet.add(projectId);
-            localStorage.setItem('lcp_voted_projects', JSON.stringify(Array.from(votedProjectsSet)));
+            safeStorageSet('lcp_voted_projects', JSON.stringify(Array.from(votedProjectsSet)));
+            if (!shouldIgnoreCurrentAction()) pendingOptimisticVotes.add(projectId);
+            updateSignalCountsInPlace();
 
-            const proj = PROJECTS_DATA.find(p => p.id === projectId);
-            await pushRealLeadEvent({
-                type: 'upvote', status: 'new', email: '', projectId,
-                projectTitle: proj ? proj.shortTitle : projectId,
-                sourceCta: sourceCta || 'Кнопка +1', comment: '', createdAt: new Date().toISOString()
-            });
+            try {
+                if (shouldIgnoreCurrentAction()) return;
 
-            renderHomeCatalog();
-            if (currentProjectSlug) renderProjectLanding(currentProjectSlug);
-            if (currentArticlePostId) renderDedicatedArticlePage(currentArticlePostId);
-            if (currentVideoModalPostId) openVideoModal(currentVideoModalPostId);
+                const ready = await waitForFirebaseReady(5000);
+                if (!ready) {
+                    pendingOptimisticVotes.delete(projectId);
+                    votedProjectsSet.delete(projectId);
+                    safeStorageSet('lcp_voted_projects', JSON.stringify(Array.from(votedProjectsSet)));
+                    updateSignalCountsInPlace();
+                    return;
+                }
+
+                // 1. Атомарно увеличиваем публичный счётчик голосов (открыт для всех гостей без доступа к leads)
+                try {
+                    const prevCount = Number(publicVoteCountsMap[projectId]) || 0;
+                    await setDoc(
+                        doc(db, 'artifacts', appId, 'public', 'data', 'public_counters', 'votes'),
+                        { [projectId]: increment(1), updatedAt: new Date().toISOString() },
+                        { merge: true }
+                    );
+                    pendingOptimisticVotes.delete(projectId);
+                    if ((Number(publicVoteCountsMap[projectId]) || 0) <= prevCount) {
+                        publicVoteCountsMap[projectId] = prevCount + 1;
+                    }
+                    updateSignalCountsInPlace();
+                } catch (err) {
+                    console.warn('Public counter increment failed:', err?.code || err?.message);
+                    pendingOptimisticVotes.delete(projectId);
+                    votedProjectsSet.delete(projectId);
+                    safeStorageSet('lcp_voted_projects', JSON.stringify(Array.from(votedProjectsSet)));
+                    updateSignalCountsInPlace();
+                    return;
+                }
+
+                // 2. Дублируем событие голоса в коллекцию leads для воронки в /admin (только запись)
+                const proj = PROJECTS_DATA.find(p => p.id === projectId);
+                await pushRealLeadEvent({
+                    type: 'upvote', status: 'new', email: '', projectId,
+                    projectTitle: proj ? proj.shortTitle : projectId,
+                    sourceCta: sourceCta || 'Кнопка +1', comment: '', createdAt: new Date().toISOString()
+                });
+            } finally {
+                pendingOptimisticVotes.delete(projectId);
+                inFlightActions.delete(lockKey);
+            }
         };
 
         window.submitProjectLandingForm = async function(e, projectId, slug) {
@@ -2164,22 +2537,43 @@
             const contactEl = document.getElementById('landing-input-contact');
             const errEl = document.getElementById('landing-contact-error');
             const commentEl = document.getElementById('landing-input-comment');
-            const contact = contactEl.value.trim();
+            const statusEl = document.getElementById('landing-form-status');
+            const submitBtn = document.getElementById('landing-submit-btn');
+
+            const contact = (contactEl?.value || '').trim();
+            if (statusEl) statusEl.classList.add('hidden');
+
             if (!isValidContact(contact)) {
-                errEl.textContent = CONTACT_ERROR_TEXT;
-                errEl.classList.remove('hidden');
-                contactEl.focus();
+                if (errEl) { errEl.textContent = CONTACT_ERROR_TEXT; errEl.classList.remove('hidden'); }
+                contactEl?.focus();
                 return;
             }
-            const proj = PROJECTS_DATA.find(p => p.id === projectId);
-            await pushRealLeadEvent({
-                type: 'signup', status: 'new', email: contact, projectId,
-                projectTitle: proj ? proj.shortTitle : slug,
-                sourceCta: `Лендинг /project/${slug}`, comment: commentEl.value.trim(), createdAt: new Date().toISOString()
+
+            await withFormSubmitLock(`landing-form-${projectId}`, submitBtn, 'Отправляем…', async () => {
+                const proj = PROJECTS_DATA.find(p => p.id === projectId);
+                const res = await pushRealLeadEvent({
+                    type: 'signup', status: 'new', email: contact, projectId,
+                    projectTitle: proj ? proj.shortTitle : slug,
+                    sourceCta: `Лендинг /project/${slug}`, comment: (commentEl?.value || '').trim(), createdAt: new Date().toISOString()
+                });
+                if (!res.ok) {
+                    if (statusEl) {
+                        statusEl.textContent = res.error || 'Не удалось сохранить заявку. Проверьте интернет и попробуйте снова.';
+                        statusEl.className = 'text-xs font-semibold text-red-600';
+                        statusEl.classList.remove('hidden');
+                    }
+                    return;
+                }
+                if (statusEl) {
+                    statusEl.textContent = res.ignoredOwner
+                        ? '✓ Форма работает (включён режим игнорирования своих кликов в /admin).'
+                        : '✓ Спасибо! Ваша заявка сохранена.';
+                    statusEl.className = 'text-xs font-semibold text-primary';
+                    statusEl.classList.remove('hidden');
+                }
+                if (contactEl) contactEl.value = '';
+                if (commentEl) commentEl.value = '';
             });
-            document.getElementById('landing-form-status')?.classList.remove('hidden');
-            contactEl.value = '';
-            commentEl.value = '';
         };
 
         window.submitInlineWaitlistForm = async function(e, projectId, sourceLabel) {
@@ -2187,83 +2581,253 @@
             const form = e.target;
             const wrap = form.parentElement;
             const input = form.querySelector('.wait-contact-input');
+            const submitBtn = form.querySelector('.wait-submit-btn') || form.querySelector('button[type="submit"]');
             const errEl = wrap.querySelector('.wait-error-msg');
             const statusEl = wrap.querySelector('.wait-status-msg');
             const contact = (input?.value || '').trim();
+
+            if (errEl) errEl.classList.add('hidden');
+            if (statusEl) statusEl.classList.add('hidden');
+
             if (!isValidContact(contact)) {
                 if (errEl) { errEl.textContent = CONTACT_ERROR_TEXT; errEl.classList.remove('hidden'); }
                 input?.focus();
                 return;
             }
-            const proj = PROJECTS_DATA.find(p => p.id === projectId);
-            await pushRealLeadEvent({
-                type: 'signup', status: 'new', email: contact, projectId,
-                projectTitle: proj ? proj.shortTitle : projectId,
-                sourceCta: sourceLabel, comment: 'Запись из статьи/видео', createdAt: new Date().toISOString()
+
+            await withFormSubmitLock(`inline-waitlist-${projectId}`, submitBtn, 'Отправляем…', async () => {
+                const proj = PROJECTS_DATA.find(p => p.id === projectId);
+                const res = await pushRealLeadEvent({
+                    type: 'signup', status: 'new', email: contact, projectId,
+                    projectTitle: proj ? proj.shortTitle : projectId,
+                    sourceCta: sourceLabel, comment: 'Запись из статьи/видео', createdAt: new Date().toISOString()
+                });
+                if (!res.ok) {
+                    if (errEl) {
+                        errEl.textContent = res.error || 'Не удалось сохранить заявку. Проверьте интернет и попробуйте снова.';
+                        errEl.classList.remove('hidden');
+                    }
+                    return;
+                }
+                if (statusEl) {
+                    statusEl.textContent = res.ignoredOwner
+                        ? '✓ Форма работает (включён режим игнорирования своих кликов в /admin).'
+                        : '✓ Вы в листе ожидания!';
+                    statusEl.classList.remove('hidden');
+                }
+                if (input) input.value = '';
             });
-            if (statusEl) statusEl.classList.remove('hidden');
-            if (input) input.value = '';
         };
 
-        // 11. АДМИНКА (`/admin`): АВТОРИЗАЦИЯ, ВОРОНКА, GTM, ПИСЬМА, CMS, SITEMAP
+        // 11. АДМИНКА (`/admin`): СТРОГАЯ АВТОРИЗАЦИЯ GOOGLE, ВОРОНКА, GTM, ПИСЬМА, CMS, SITEMAP
+        function stopOwnerAdminSubscriptions() {
+            ownerUnsubscribers.forEach(unsub => { try { unsub(); } catch (e) {} });
+            ownerUnsubscribers = [];
+            ownerSubscriptionsUid = null;
+            leadsCollectionData = [];
+            analyticsEventsData = [];
+            PROJECTS_DATA.forEach(p => {
+                realSignalCountsMap[p.id] = 0;
+                realViewsCountsMap[p.id] = 0;
+                realMvpClicksMap[p.id] = 0;
+            });
+        }
+
+        function startOwnerAdminSubscriptions() {
+            if (!db || !isOwnerSessionClaimed || !currentUser) return;
+            if (ownerSubscriptionsUid === currentUser.uid && ownerUnsubscribers.length > 0) return;
+            stopOwnerAdminSubscriptions();
+            ownerSubscriptionsUid = currentUser.uid;
+
+            const unsubLeads = onSnapshot(
+                collection(db, 'artifacts', appId, 'public', 'data', 'leads'),
+                (snap) => {
+                    const items = [];
+                    PROJECTS_DATA.forEach(p => { realSignalCountsMap[p.id] = 0; });
+                    snap.forEach(d => {
+                        const data = { ...d.data(), _docId: d.id };
+                        items.push(data);
+                        if (data.type === 'upvote' && data.projectId) {
+                            realSignalCountsMap[data.projectId] = (realSignalCountsMap[data.projectId] || 0) + 1;
+                        }
+                    });
+                    items.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+                    leadsCollectionData = items;
+                    updateSignalCountsInPlace();
+                    if (!document.getElementById('view-admin')?.classList.contains('hidden')) renderAdminDashboard();
+                },
+                (err) => {
+                    console.warn('Admin leads subscription error:', err?.code || err?.message);
+                }
+            );
+
+            const unsubAnalytics = onSnapshot(
+                collection(db, 'artifacts', appId, 'public', 'data', 'analytics_events'),
+                (snap) => {
+                    const evts = [];
+                    PROJECTS_DATA.forEach(p => {
+                        realViewsCountsMap[p.id] = 0;
+                        realMvpClicksMap[p.id] = 0;
+                    });
+                    snap.forEach(d => {
+                        const data = { ...d.data(), _docId: d.id };
+                        evts.push(data);
+                        if (data.kind === 'view_project' && data.projectId) {
+                            realViewsCountsMap[data.projectId] = (realViewsCountsMap[data.projectId] || 0) + 1;
+                        }
+                        if (data.kind === 'click_mvp' && data.projectId) {
+                            realMvpClicksMap[data.projectId] = (realMvpClicksMap[data.projectId] || 0) + 1;
+                        }
+                    });
+                    evts.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+                    analyticsEventsData = evts;
+                    if (!document.getElementById('view-admin')?.classList.contains('hidden')) renderAdminDashboard();
+                },
+                (err) => {
+                    console.warn('Admin analytics subscription error:', err?.code || err?.message);
+                }
+            );
+
+            ownerUnsubscribers.push(unsubLeads, unsubAnalytics);
+
+            getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'gtm_state', 'main'))
+                .then((gtmSnap) => {
+                    if (gtmSnap.exists()) {
+                        gtmState = { ...buildDefaultGtmState(), ...gtmSnap.data() };
+                        if (!document.getElementById('view-admin')?.classList.contains('hidden')) renderGtmMatrix();
+                    }
+                })
+                .catch(() => {
+                    const savedGtm = safeJsonParse(safeStorageGet('lcp_gtm_state', ''), null);
+                    if (savedGtm) gtmState = { ...buildDefaultGtmState(), ...savedGtm };
+                });
+        }
+
         function refreshAdminGateUI() {
             const gate = document.getElementById('admin-auth-gate');
             const body = document.getElementById('admin-protected-body');
+            const simBtn = document.getElementById('admin-header-simulate-btn');
             if (!gate || !body) return;
             if (isOwnerSessionClaimed) {
                 gate.classList.add('hidden');
                 body.classList.remove('hidden');
+                if (simBtn) simBtn.classList.remove('hidden');
                 const toggle = document.getElementById('hq-ignore-own-toggle');
                 if (toggle) toggle.checked = ignoreOwnerTraffic;
                 window.toggleIgnoreOwnVisits(ignoreOwnerTraffic);
             } else {
                 gate.classList.remove('hidden');
                 body.classList.add('hidden');
+                if (simBtn) simBtn.classList.add('hidden');
             }
         }
 
         window.signInOwnerWithGoogle = async function() {
             const msg = document.getElementById('admin-auth-msg');
-            if (!auth) {
-                window.claimOwnerInPreview();
-                return;
+            const btn = document.getElementById('admin-google-signin-btn');
+            if (msg) {
+                msg.textContent = '';
+                msg.className = 'text-xs text-[#64748B] mt-3';
             }
-            try {
-                const provider = new GoogleAuthProvider();
-                const res = await signInWithPopup(auth, provider);
-                currentUser = res.user;
-                isOwnerSessionClaimed = true;
-                localStorage.setItem('lcp_owner_claimed', 'true');
-                if (msg) msg.textContent = `Вход выполнен: ${res.user.email || 'Owner'}`;
-                renderAdminDashboard();
-            } catch (err) {
-                if (msg) msg.textContent = 'Не удалось открыть окно Google (возможно, домен в превью) — используй кнопку «Открыть сессию владельца в превью».';
-            }
+
+            await withFormSubmitLock('admin-google-signin', btn, 'Открываем Google…', async () => {
+                await waitForFirebaseReady(5000);
+                if (!auth) {
+                    if (msg) {
+                        msg.textContent = 'Не удалось инициализировать Firebase Auth. Проверьте интернет и обновите страницу.';
+                        msg.className = 'text-xs text-red-600 font-medium mt-3';
+                    }
+                    return;
+                }
+                try {
+                    const provider = new GoogleAuthProvider();
+                    provider.setCustomParameters({ prompt: 'select_account' });
+                    const res = await signInWithPopup(auth, provider);
+                    if (!isAuthorizedOwnerUser(res.user)) {
+                        await signOut(auth);
+                        try {
+                            const cred = await signInAnonymously(auth);
+                            currentUser = cred.user;
+                        } catch (e) {}
+                        if (msg) {
+                            msg.textContent = 'Доступ в /admin запрещён: этот Google-аккаунт не входит в список владельцев сайта.';
+                            msg.className = 'text-xs text-red-600 font-medium mt-3';
+                        }
+                        return;
+                    }
+                    currentUser = res.user;
+                    isOwnerSessionClaimed = true;
+                    startOwnerAdminSubscriptions();
+                    if (msg) {
+                        msg.textContent = `Вход выполнен: ${res.user.email}`;
+                        msg.className = 'text-xs text-primary font-medium mt-3';
+                    }
+                    renderAdminDashboard();
+                    if (currentArticlePostId) renderDedicatedArticlePage(currentArticlePostId);
+                } catch (err) {
+                    if (msg) {
+                        const code = err?.code || '';
+                        if (code === 'auth/popup-closed-by-user') {
+                            msg.textContent = 'Окно входа Google было закрыто до завершения авторизации.';
+                        } else if (code === 'auth/unauthorized-domain') {
+                            msg.textContent = 'Текущий домен не добавлен в Authorized Domains в Firebase Console → Authentication → Settings.';
+                        } else {
+                            msg.textContent = 'Не удалось выполнить вход через Google. Проверьте, что всплывающие окна разрешены, и попробуйте снова.';
+                        }
+                        msg.className = 'text-xs text-red-600 font-medium mt-3';
+                    }
+                }
+            });
         };
 
-        window.claimOwnerInPreview = function() {
-            isOwnerSessionClaimed = true;
-            localStorage.setItem('lcp_owner_claimed', 'true');
-            renderAdminDashboard();
-        };
-
-        window.lockAdminSession = function() {
+        window.lockAdminSession = async function() {
+            stopOwnerAdminSubscriptions();
             isOwnerSessionClaimed = false;
-            localStorage.removeItem('lcp_owner_claimed');
+            const msg = document.getElementById('admin-auth-msg');
+            if (msg) {
+                msg.textContent = '';
+                msg.className = 'text-xs text-[#64748B] mt-3';
+            }
             refreshAdminGateUI();
+            if (currentArticlePostId) renderDedicatedArticlePage(currentArticlePostId);
+            if (auth) {
+                try {
+                    await signOut(auth);
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                } catch (e) {
+                    console.warn('Sign out / anonymous fallback error:', e?.code || e?.message);
+                }
+            }
         };
 
         function populateAdminProjectSelects() {
-            const opts = PROJECTS_DATA.map(p => `<option value="${p.id}">${p.shortTitle} (${p.status === 'mvp' ? 'MVP' : 'Концепт'})</option>`).join('');
+            const opts = PROJECTS_DATA.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.shortTitle)} (${p.status === 'mvp' ? 'MVP' : 'Концепт'})</option>`).join('');
             ['hq-gtm-project-select', 'hq-email-project-select', 'vp-project'].forEach(id => {
                 const sel = document.getElementById(id);
                 if (sel) sel.innerHTML = opts;
             });
+            if (!PROJECTS_DATA.some(p => p.id === selectedGtmProjectId)) selectedGtmProjectId = PROJECTS_DATA[0].id;
+            if (!PROJECTS_DATA.some(p => p.id === selectedEmailProjectId)) selectedEmailProjectId = PROJECTS_DATA[0].id;
             const gtmSel = document.getElementById('hq-gtm-project-select');
             if (gtmSel) gtmSel.value = selectedGtmProjectId;
             const emSel = document.getElementById('hq-email-project-select');
             if (emSel) emSel.value = selectedEmailProjectId;
         }
+
+        function showAdminActionStatus(message, isError = false) {
+            const el = document.getElementById('hq-admin-action-status');
+            if (!el) return;
+            el.textContent = message;
+            el.className = `text-xs font-medium ${isError ? 'text-red-600' : 'text-primary'}`;
+            el.classList.remove('hidden');
+        }
+
+        window.toggleClearTestConfirm = function(show) {
+            const box = document.getElementById('hq-clear-confirm-box');
+            if (!box) return;
+            box.classList.toggle('hidden', !show);
+        };
 
         function renderAdminDashboard() {
             refreshAdminGateUI();
@@ -2290,10 +2854,10 @@
             const baseV = Math.max(1, viewsCount);
             const targetActions = upvotes.length + mvpClicksCount;
             document.getElementById('hq-funnel-steps').innerHTML = `
-                <div class="flex justify-between"><span>Шаг 1. Все просмотры страниц гостями</span><strong>${viewsCount} (100%)</strong></div>
-                <div class="flex justify-between"><span>Шаг 2. Переходы на лендинги продуктов</span><strong>${projectViewsCount} (${((projectViewsCount / baseV) * 100).toFixed(1)}%)</strong></div>
-                <div class="flex justify-between"><span>Шаг 3. Целевые действия: 🔥 +1 (${upvotes.length}) + клики в MVP (${mvpClicksCount})</span><strong>${targetActions} (${((targetActions / baseV) * 100).toFixed(1)}%)</strong></div>
-                <div class="flex justify-between"><span>Шаг 4. Оставленные контакты</span><strong>${signups.length} (${((signups.length / baseV) * 100).toFixed(1)}%)</strong></div>
+                <div class="flex justify-between gap-3"><span>Шаг 1. Все просмотры страниц гостями</span><strong class="shrink-0">${viewsCount} (100%)</strong></div>
+                <div class="flex justify-between gap-3"><span>Шаг 2. Переходы на лендинги продуктов</span><strong class="shrink-0">${projectViewsCount} (${((projectViewsCount / baseV) * 100).toFixed(1)}%)</strong></div>
+                <div class="flex justify-between gap-3"><span>Шаг 3. Целевые действия: 🔥 +1 (${upvotes.length}) + клики в MVP (${mvpClicksCount})</span><strong class="shrink-0">${targetActions} (${((targetActions / baseV) * 100).toFixed(1)}%)</strong></div>
+                <div class="flex justify-between gap-3"><span>Шаг 4. Оставленные контакты</span><strong class="shrink-0">${signups.length} (${((signups.length / baseV) * 100).toFixed(1)}%)</strong></div>
             `;
 
             const dayCounts = {};
@@ -2303,7 +2867,7 @@
             });
             const dayEntries = Object.entries(dayCounts).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 7);
             document.getElementById('hq-per-day-row').innerHTML = dayEntries.length
-                ? dayEntries.map(([d, c]) => `<span>${d}: <strong>${c}</strong></span>`).join('')
+                ? dayEntries.map(([d, c]) => `<span>${escapeHtml(d)}: <strong>${c}</strong></span>`).join('')
                 : '<span class="text-xs text-[#64748B]">Пока нет зафиксированных событий по дням.</span>';
 
             document.getElementById('hq-projects-ranking').innerHTML = PROJECTS_DATA.map(p => {
@@ -2311,27 +2875,27 @@
                 const pu = upvotes.filter(l => l.projectId === p.id).length;
                 const pl = signups.filter(l => l.projectId === p.id).length;
                 const cr = pv > 0 ? (((pu + pl) / pv) * 100).toFixed(1) : '0.0';
-                return `<div class="flex flex-wrap items-center justify-between gap-2 py-1 border-b border-[#F0F5F5] last:border-0"><span class="font-semibold text-[#1E2928]">${p.shortTitle}</span><span class="text-xs text-[#5A6E6C]">Просм: <strong>${pv}</strong> • 🔥: <strong>${pu}</strong> • Контакты: <strong>${pl}</strong> • CR: <strong>${cr}%</strong></span></div>`;
+                return `<div class="flex flex-wrap items-center justify-between gap-2 py-1 border-b border-[#F0F5F5] last:border-0"><span class="font-semibold text-[#1E2928]">${escapeHtml(p.shortTitle)}</span><span class="text-xs text-[#5A6E6C]">Просм: <strong>${pv}</strong> • 🔥: <strong>${pu}</strong> • Контакты: <strong>${pl}</strong> • CR: <strong>${cr}%</strong></span></div>`;
             }).join('');
 
             const journeys = analyticsEventsData.slice(0, 6);
             document.getElementById('hq-journeys-list').innerHTML = journeys.length
-                ? journeys.map(j => `<div class="p-2.5 rounded-xl bg-[#F7FAFA] border border-[#E6EFEF]"><strong>${formatMoscowTime(j.createdAt)}</strong> • ${j.source} • ${j.journey || j.stepLabel}</div>`).join('')
+                ? journeys.map(j => `<div class="p-2.5 rounded-xl bg-[#F7FAFA] border border-[#E6EFEF]"><strong>${escapeHtml(formatMoscowTime(j.createdAt))}</strong> • ${escapeHtml(j.source)} • ${escapeHtml(j.journey || j.stepLabel)}</div>`).join('')
                 : '<div class="text-xs text-[#64748B]">Пока нет записей переходов реальных гостей.</div>';
 
             document.getElementById('hq-leads-stream').innerHTML = signups.length
                 ? signups.map((l, idx) => `
                     <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div class="space-y-1">
+                        <div class="space-y-1 min-w-0">
                             <div class="flex flex-wrap items-center gap-2">
-                                <strong class="text-[#1E2928]">${l.email}</strong>
-                                <span class="px-2 py-0.5 rounded-md bg-tint text-primary text-[11px] font-semibold">${l.projectTitle || l.projectId}</span>
-                                <span class="text-[11px] text-[#64748B]">${formatMoscowTime(l.createdAt)}</span>
+                                <strong class="text-[#1E2928] break-all">${escapeHtml(l.email)}</strong>
+                                <span class="px-2 py-0.5 rounded-md bg-tint text-primary text-[11px] font-semibold">${escapeHtml(l.projectTitle || l.projectId)}</span>
+                                <span class="text-[11px] text-[#64748B]">${escapeHtml(formatMoscowTime(l.createdAt))}</span>
                             </div>
-                            <div class="text-xs text-[#5A6E6C]">${l.sourceCta || ''}${l.comment ? ' • «' + l.comment + '»' : ''}</div>
+                            <div class="text-xs text-[#5A6E6C] break-words">${escapeHtml(l.sourceCta || '')}${l.comment ? ' • «' + escapeHtml(l.comment) + '»' : ''}</div>
                         </div>
-                        <select onchange="updateLeadStatus(${idx}, this.value)" class="px-2.5 py-1.5 rounded-lg border border-[#CBE0DE] text-xs bg-[#F7FAFA] shrink-0">
-                            ${LEAD_STATUS_OPTIONS.map(o => `<option value="${o.value}" ${(l.status || 'new') === o.value ? 'selected' : ''}>${o.label}</option>`).join('')}
+                        <select onchange="updateLeadStatus(${idx}, this.value, this)" class="px-2.5 py-1.5 rounded-lg border border-[#CBE0DE] text-xs bg-[#F7FAFA] shrink-0">
+                            ${LEAD_STATUS_OPTIONS.map(o => `<option value="${escapeHtml(o.value)}" ${(l.status || 'new') === o.value ? 'selected' : ''}>${escapeHtml(o.label)}</option>`).join('')}
                         </select>
                     </div>
                 `).join('')
@@ -2343,24 +2907,37 @@
             renderCmsPublishedList();
         }
 
-        window.updateLeadStatus = async function(signupIdx, newStatus) {
+        window.updateLeadStatus = async function(signupIdx, newStatus, selectEl) {
+            if (!isOwnerSessionClaimed) return;
             const signups = leadsCollectionData.filter(l => l.type === 'signup');
             const target = signups[signupIdx];
             if (!target) return;
+            const prevStatus = target.status || 'new';
             target.status = newStatus;
             if (db && currentUser && target._docId) {
                 try {
                     await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'leads', target._docId), { status: newStatus });
-                } catch (e) {}
+                } catch (e) {
+                    target.status = prevStatus;
+                    if (selectEl) selectEl.value = prevStatus;
+                    showAdminActionStatus('Не удалось обновить статус заявки в облаке. Проверьте соединение.', true);
+                }
             }
         };
 
         window.saveWebhookUrl = function(val) {
-            webhookUrl = (val || '').trim();
-            localStorage.setItem('lcp_webhook_url', webhookUrl);
+            const raw = (val || '').trim();
+            if (raw && !sanitizeUrl(raw)) {
+                showAdminActionStatus('Webhook URL должен начинаться с https:// или http://.', true);
+                return;
+            }
+            webhookUrl = raw;
+            safeStorageSet('lcp_webhook_url', webhookUrl);
+            showAdminActionStatus(webhookUrl ? '✓ Webhook URL сохранён.' : 'Webhook URL очищен.');
         };
 
         window.exportLeadsToCsv = function() {
+            if (!isOwnerSessionClaimed) return;
             const rows = [['Date_MSK', 'Type', 'Status', 'Contact', 'Project', 'Source', 'Comment']];
             leadsCollectionData.forEach(l => {
                 rows.push([
@@ -2376,28 +2953,70 @@
             a.click();
         };
 
-        window.clearRealLeadsForTest = function() {
-            leadsCollectionData = [];
-            analyticsEventsData = [];
-            PROJECTS_DATA.forEach(p => { realSignalCountsMap[p.id] = 0; realViewsCountsMap[p.id] = 0; });
-            renderAdminDashboard();
+        async function deleteCollectionDocsInBatches(colRef) {
+            const snap = await getDocs(colRef);
+            const docs = snap.docs;
+            for (let i = 0; i < docs.length; i += 450) {
+                const batch = writeBatch(db);
+                docs.slice(i, i + 450).forEach(d => batch.delete(d.ref));
+                await batch.commit();
+            }
+        }
+
+        window.clearRealLeadsForTest = async function() {
+            if (!isOwnerSessionClaimed) return;
+            const confirmBtn = document.getElementById('hq-clear-confirm-btn');
+
+            await withFormSubmitLock('admin-clear-test', confirmBtn, 'Очищаем…', async () => {
+                const ready = await waitForFirebaseReady(5000);
+                if (!ready || !isOwnerSessionClaimed) {
+                    showAdminActionStatus('Нет соединения с облаком — очистка отменена.', true);
+                    return;
+                }
+                try {
+                    await deleteCollectionDocsInBatches(collection(db, 'artifacts', appId, 'public', 'data', 'leads'));
+                    await deleteCollectionDocsInBatches(collection(db, 'artifacts', appId, 'public', 'data', 'analytics_events'));
+                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'public_counters', 'votes'), { updatedAt: new Date().toISOString() });
+
+                    leadsCollectionData = [];
+                    analyticsEventsData = [];
+                    PROJECTS_DATA.forEach(p => {
+                        publicVoteCountsMap[p.id] = 0;
+                        realSignalCountsMap[p.id] = 0;
+                        realViewsCountsMap[p.id] = 0;
+                        realMvpClicksMap[p.id] = 0;
+                    });
+                    window.toggleClearTestConfirm(false);
+                    updateSignalCountsInPlace();
+                    renderAdminDashboard();
+                    showAdminActionStatus('✓ Тестовые заявки, события аналитики и счётчики голосов очищены в облаке.');
+                } catch (e) {
+                    showAdminActionStatus('Не удалось очистить данные в облаке. Проверьте права Firestore для владельца.', true);
+                }
+            });
         };
 
         window.triggerSimulatedLead = async function() {
+            if (!isOwnerSessionClaimed) return;
             const proj = PROJECTS_DATA[0];
             await recordAnalyticsEvent('view_project', proj.id, 'Симуляция лендинга', true);
-            await pushRealLeadEvent({
+            const res = await pushRealLeadEvent({
                 type: 'signup', status: 'new', email: 'demo-mama@yandex.ru', projectId: proj.id,
                 projectTitle: proj.shortTitle, sourceCta: 'Симуляция визита', comment: 'Очень жду PDF-книгу!', createdAt: new Date().toISOString()
             }, true);
+            if (!res.ok) {
+                showAdminActionStatus(res.error || 'Не удалось создать тестовый визит.', true);
+            }
             renderAdminDashboard();
         };
 
         // GTM МАТРИЦА
         function persistGtmState() {
-            localStorage.setItem('lcp_gtm_state', JSON.stringify(gtmState));
-            if (db && currentUser) {
-                setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'gtm_state', 'main'), gtmState).catch(() => {});
+            safeStorageSet('lcp_gtm_state', JSON.stringify(gtmState));
+            if (db && currentUser && isOwnerSessionClaimed) {
+                setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'gtm_state', 'main'), gtmState).catch((err) => {
+                    console.warn('GTM state save failed:', err?.code || err?.message);
+                });
             }
         }
 
@@ -2410,7 +3029,7 @@
             globalBox.innerHTML = gtmState.globalTasks.map((t, idx) => `
                 <label class="flex items-start gap-2.5 text-sm cursor-pointer">
                     <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleGlobalGtmTask(${idx}, this.checked)" class="mt-1 rounded border-[#CBE0DE] text-[#2E6F6B]">
-                    <span class="${t.done ? 'line-through text-[#64748B]' : 'text-[#1E2928]'}">${t.label}</span>
+                    <span class="${t.done ? 'line-through text-[#64748B]' : 'text-[#1E2928]'}">${escapeHtml(t.label)}</span>
                 </label>
             `).join('');
 
@@ -2420,10 +3039,10 @@
             const st = gtmState.byProject[selectedGtmProjectId];
             const renderGroup = (title, key, arr) => `
                 <div>
-                    <div class="hq-caption mb-2">${title} (${arr.filter(Boolean).length}/${arr.length})</div>
+                    <div class="hq-caption mb-2">${escapeHtml(title)} (${arr.filter(Boolean).length}/${arr.length})</div>
                     <div class="flex flex-wrap gap-2">
                         ${arr.map((done, i) => `
-                            <button type="button" onclick="toggleProductGtmTask('${key}', ${i})" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${done ? 'bg-primary text-white border-[#2E6F6B]' : 'bg-[#F7FAFA] text-[#1E2928] border-[#CBE0DE] hover:bg-tint'}">
+                            <button type="button" onclick="toggleProductGtmTask('${escapeHtml(key)}', ${i})" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${done ? 'bg-primary text-white border-[#2E6F6B]' : 'bg-[#F7FAFA] text-[#1E2928] border-[#CBE0DE] hover:bg-tint'}">
                                 ${done ? '✓' : '○'} #${i + 1}
                             </button>
                         `).join('')}
@@ -2445,12 +3064,14 @@
         };
 
         window.toggleGlobalGtmTask = function(idx, checked) {
+            if (!isOwnerSessionClaimed) return;
             gtmState.globalTasks[idx].done = checked;
             persistGtmState();
             renderGtmMatrix();
         };
 
         window.toggleProductGtmTask = function(groupKey, idx) {
+            if (!isOwnerSessionClaimed) return;
             gtmState.byProject[selectedGtmProjectId][groupKey][idx] = !gtmState.byProject[selectedGtmProjectId][groupKey][idx];
             persistGtmState();
             renderGtmMatrix();
@@ -2485,7 +3106,7 @@
                 const orig = btn.textContent;
                 btn.textContent = '✓ Скопировано!';
                 setTimeout(() => { btn.textContent = orig; }, 1600);
-            });
+            }).catch(() => {});
         };
 
         // КАЛЬКУЛЯТОР ВЕРДИКТА
@@ -2519,6 +3140,8 @@
         window.handleCmsImageUpload = function(input, targetInputId, previewId) {
             const file = input.files && input.files[0];
             if (!file) return;
+            const statusId = targetInputId.startsWith('vl-') ? 'vl-status-msg' : 'vp-status-msg';
+            const statusEl = document.getElementById(statusId);
             const reader = new FileReader();
             reader.onload = (ev) => {
                 const img = new Image();
@@ -2526,10 +3149,17 @@
                     const canvas = document.createElement('canvas');
                     const maxW = 800;
                     const scale = Math.min(1, maxW / img.width);
-                    canvas.width = img.width * scale;
-                    canvas.height = img.height * scale;
+                    canvas.width = Math.max(1, Math.round(img.width * scale));
+                    canvas.height = Math.max(1, Math.round(img.height * scale));
                     canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-                    const dataUrl = canvas.toDataURL('image/jpeg', 0.75);
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+                    if (getByteSize(dataUrl) > MAX_FIRESTORE_DOC_BYTES * 0.75) {
+                        if (statusEl) {
+                            statusEl.textContent = 'Картинка слишком тяжёлая для облака — выберите файл меньше или вставьте ссылку.';
+                            statusEl.className = 'text-xs font-semibold text-red-600';
+                        }
+                        return;
+                    }
                     const urlInput = document.getElementById(targetInputId);
                     if (urlInput) urlInput.value = dataUrl;
                     window.updateImagePreviewFromUrl(dataUrl, previewId);
@@ -2537,65 +3167,169 @@
                 img.src = ev.target.result;
             };
             reader.readAsDataURL(file);
+            input.value = '';
         };
 
         window.updateImagePreviewFromUrl = function(url, previewId) {
             const box = document.getElementById(previewId);
             if (!box) return;
-            if (!url) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+            const safeSrc = sanitizeUrl(url, { allowDataImage: true });
+            if (!safeSrc) {
+                box.classList.add('hidden');
+                box.innerHTML = '';
+                return;
+            }
             box.classList.remove('hidden');
-            box.innerHTML = `<img src="${url}" class="h-32 rounded-xl border border-[#CBE0DE] object-cover">`;
+            box.innerHTML = '';
+            const img = document.createElement('img');
+            img.src = safeSrc;
+            img.alt = 'Превью обложки';
+            img.className = 'h-32 rounded-xl border border-[#CBE0DE] object-cover';
+            box.appendChild(img);
         };
+
+        function setCmsStatus(elId, text, isError = false) {
+            const el = document.getElementById(elId);
+            if (!el) return;
+            el.textContent = text;
+            el.className = `text-xs font-semibold ${isError ? 'text-red-600' : 'text-primary'}`;
+        }
 
         window.publishVisualPost = async function(e) {
             e.preventDefault();
+            if (!isOwnerSessionClaimed) {
+                setCmsStatus('vp-status-msg', 'Войдите через Google в /admin, чтобы публиковать материалы.', true);
+                return;
+            }
+            const form = e.target;
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const title = document.getElementById('vp-title').value.trim();
+            const summary = document.getElementById('vp-summary').value.trim();
+            const rawImageUrl = document.getElementById('vp-image-url').value.trim();
+            const rawDzenUrl = document.getElementById('vp-dzen-url').value.trim();
+
+            if (!title || !summary) {
+                setCmsStatus('vp-status-msg', 'Заполните заголовок и краткое вступление (не только пробелы).', true);
+                return;
+            }
+            const safeImageUrl = rawImageUrl ? sanitizeUrl(rawImageUrl, { allowDataImage: true }) : '';
+            if (rawImageUrl && !safeImageUrl) {
+                setCmsStatus('vp-status-msg', 'Укажите корректную ссылку на картинку (https://...) или загрузите файл.', true);
+                return;
+            }
+            const safeDzenUrl = rawDzenUrl ? sanitizeUrl(rawDzenUrl) : 'https://dzen.ru/id/6ac757758d6fbc56baeeb16d';
+            if (rawDzenUrl && !safeDzenUrl) {
+                setCmsStatus('vp-status-msg', 'Укажите корректную ссылку на Дзен (https://...).', true);
+                return;
+            }
+
             const item = {
                 kind: 'post',
                 id: 'cms-post-' + Date.now(),
                 date: new Intl.DateTimeFormat('ru-RU').format(new Date()),
                 type: document.getElementById('vp-type').value,
                 relatedProject: document.getElementById('vp-project').value,
-                title: document.getElementById('vp-title').value.trim(),
-                summary: document.getElementById('vp-summary').value.trim(),
-                imageUrl: document.getElementById('vp-image-url').value.trim(),
+                title,
+                summary,
+                imageUrl: safeImageUrl,
                 body: document.getElementById('vp-body').value.trim(),
                 cheatSheet: document.getElementById('vp-cheatsheet').value.trim(),
-                url: document.getElementById('vp-dzen-url').value.trim() || 'https://dzen.ru/id/6ac757758d6fbc56baeeb16d',
+                url: safeDzenUrl,
                 createdAt: new Date().toISOString()
             };
-            DZEN_POSTS.unshift(item);
-            if (item.body) customArticleBodies[item.id] = item.body;
-            dynamicCmsItems.unshift(item);
-            if (db && currentUser) {
-                try { await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'cms_items', item.id), item); } catch (err) {}
+
+            const totalBytes = getByteSize(JSON.stringify(item));
+            if (totalBytes > MAX_FIRESTORE_DOC_BYTES) {
+                setCmsStatus('vp-status-msg', `Публикация слишком большая (${Math.round(totalBytes / 1024)} КБ, лимит ~900 КБ). Уменьшите размер фото или используйте внешнюю ссылку.`, true);
+                return;
             }
-            document.getElementById('vp-status-msg').textContent = '✓ Опубликовано в блог!';
-            e.target.reset();
-            renderCmsPublishedList();
+
+            await withFormSubmitLock('cms-publish-post', submitBtn, 'Публикуем…', async () => {
+                const ready = await waitForFirebaseReady(5000);
+                if (!ready) {
+                    setCmsStatus('vp-status-msg', 'Нет связи с облаком. Проверьте интернет и попробуйте снова.', true);
+                    return;
+                }
+                try {
+                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'cms_items', item.id), item);
+                } catch (err) {
+                    setCmsStatus('vp-status-msg', 'Не удалось сохранить публикацию в облаке. Проверьте права доступа и сеть.', true);
+                    return;
+                }
+
+                if (!DZEN_POSTS.some(p => p.id === item.id)) DZEN_POSTS.unshift(item);
+                if (item.body) customArticleBodies[item.id] = item.body;
+                if (!dynamicCmsItems.some(i => i.id === item.id)) dynamicCmsItems.unshift(item);
+
+                setCmsStatus('vp-status-msg', '✓ Опубликовано в блог!');
+                form.reset();
+                window.updateImagePreviewFromUrl('', 'vp-image-preview');
+                renderHomeBlogPreview();
+                renderFullBlog();
+                renderCmsPublishedList();
+            });
         };
 
         window.publishVisualLanding = async function(e) {
             e.preventDefault();
-            const slug = document.getElementById('vl-slug').value.trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
-            if (!slug) return;
+            if (!isOwnerSessionClaimed) {
+                setCmsStatus('vl-status-msg', 'Войдите через Google в /admin, чтобы создавать страницы.', true);
+                return;
+            }
+            const form = e.target;
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const rawSlug = document.getElementById('vl-slug').value.trim().toLowerCase();
+            if (!rawSlug || !/^[a-z0-9-]+$/.test(rawSlug)) {
+                setCmsStatus('vl-status-msg', 'Адрес страницы (slug) должен содержать только латинские буквы, цифры и дефис (например: coloring-darkness).', true);
+                document.getElementById('vl-slug')?.focus();
+                return;
+            }
+            if (RESERVED_SLUGS.has(rawSlug) || PROJECTS_DATA.some(p => p.slug === rawSlug || p.id === rawSlug)) {
+                setCmsStatus('vl-status-msg', `Адрес /project/${rawSlug} уже занят. Выберите другой slug.`, true);
+                document.getElementById('vl-slug')?.focus();
+                return;
+            }
+
+            const title = document.getElementById('vl-title').value.trim();
+            const tagline = document.getElementById('vl-tagline').value.trim();
+            const problemText = document.getElementById('vl-problem').value.trim();
+            if (!title || !tagline || !problemText) {
+                setCmsStatus('vl-status-msg', 'Заполните название, оффер и описание проблемы (не только пробелы).', true);
+                return;
+            }
+
+            const rawMvpUrl = document.getElementById('vl-mvp-url').value.trim();
+            const safeMvpUrl = rawMvpUrl ? sanitizeUrl(rawMvpUrl) : '';
+            if (rawMvpUrl && !safeMvpUrl) {
+                setCmsStatus('vl-status-msg', 'Укажите корректную ссылку на MVP (https://...).', true);
+                return;
+            }
+            const rawImageUrl = document.getElementById('vl-image-url').value.trim();
+            const safeImageUrl = rawImageUrl ? sanitizeUrl(rawImageUrl, { allowDataImage: true }) : '';
+            if (rawImageUrl && !safeImageUrl) {
+                setCmsStatus('vl-status-msg', 'Укажите корректную ссылку на картинку (https://...) или загрузите файл.', true);
+                return;
+            }
+
             const parseFeat = (v, fb) => {
                 const parts = (v || '').split('—');
                 return { title: (parts[0] || fb).trim(), desc: (parts[1] || '').trim() };
             };
             const cat = document.getElementById('vl-category').value;
             const catMap = { kids: 'Детям и EdTech', psy: 'Психология и Здоровье', pm: 'Продактам и Творчество' };
+            const slug = rawSlug;
             const item = {
                 kind: 'landing',
                 id: slug, slug,
-                title: document.getElementById('vl-title').value.trim(),
-                shortTitle: document.getElementById('vl-title').value.trim(),
+                title,
+                shortTitle: title,
                 status: document.getElementById('vl-status').value,
                 category: cat, categoryLabel: catMap[cat] || 'Лаборатория',
-                mvpUrl: document.getElementById('vl-mvp-url').value.trim(),
-                imageUrl: document.getElementById('vl-image-url').value.trim(),
-                tagline: document.getElementById('vl-tagline').value.trim(),
+                mvpUrl: safeMvpUrl,
+                imageUrl: safeImageUrl,
+                tagline,
                 problemTitle: 'Зачем нужен этот инструмент',
-                problemText: document.getElementById('vl-problem').value.trim(),
+                problemText,
                 baseSignals: 12,
                 features: [
                     parseFeat(document.getElementById('vl-feat-1').value, 'Принцип 1'),
@@ -2604,17 +3338,42 @@
                 ],
                 createdAt: new Date().toISOString()
             };
-            PROJECTS_DATA.push(item);
-            realSignalCountsMap[item.id] = 0;
-            dynamicCmsItems.unshift(item);
-            if (db && currentUser) {
-                try { await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'cms_items', item.id), item); } catch (err) {}
+
+            const totalBytes = getByteSize(JSON.stringify(item));
+            if (totalBytes > MAX_FIRESTORE_DOC_BYTES) {
+                setCmsStatus('vl-status-msg', `Страница с картинкой слишком большая (${Math.round(totalBytes / 1024)} КБ, лимит ~900 КБ). Уменьшите фото или используйте ссылку.`, true);
+                return;
             }
-            document.getElementById('vl-status-msg').textContent = `✓ Страница /project/${slug} создана!`;
-            e.target.reset();
-            renderHeaderDropdown();
-            updateProjectCountersUI();
-            renderCmsPublishedList();
+
+            await withFormSubmitLock('cms-publish-landing', submitBtn, 'Создаём…', async () => {
+                const ready = await waitForFirebaseReady(5000);
+                if (!ready) {
+                    setCmsStatus('vl-status-msg', 'Нет связи с облаком. Проверьте интернет и попробуйте снова.', true);
+                    return;
+                }
+                try {
+                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'cms_items', item.id), item);
+                } catch (err) {
+                    setCmsStatus('vl-status-msg', 'Не удалось сохранить лендинг в облаке. Проверьте права доступа и сеть.', true);
+                    return;
+                }
+
+                if (!PROJECTS_DATA.some(p => p.slug === item.slug)) PROJECTS_DATA.push(item);
+                publicVoteCountsMap[item.id] = 0;
+                realSignalCountsMap[item.id] = 0;
+                realViewsCountsMap[item.id] = 0;
+                realMvpClicksMap[item.id] = 0;
+                if (!dynamicCmsItems.some(i => i.id === item.id)) dynamicCmsItems.unshift(item);
+
+                setCmsStatus('vl-status-msg', `✓ Страница /project/${slug} создана!`);
+                form.reset();
+                window.updateImagePreviewFromUrl('', 'vl-image-preview');
+                renderHeaderDropdown();
+                renderHomeCatalog();
+                updateProjectCountersUI();
+                populateAdminProjectSelects();
+                renderCmsPublishedList();
+            });
         };
 
         function renderCmsPublishedList() {
@@ -2626,18 +3385,53 @@
             }
             box.innerHTML = dynamicCmsItems.map(item => `
                 <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#F7FAFA] border border-[#E6EFEF]">
-                    <span><strong>${item.kind === 'landing' ? '🚀 Лендинг' : '📄 Пост'}:</strong> ${item.title}</span>
-                    <button onclick="deleteCmsItem('${item.id}')" class="text-red-600 hover:underline text-[11px] font-semibold">Удалить</button>
+                    <span><strong>${item.kind === 'landing' ? '🚀 Лендинг' : '📄 Пост'}:</strong> ${escapeHtml(item.title)}</span>
+                    <button type="button" onclick="deleteCmsItem('${escapeHtml(item.id)}', this)" class="text-red-600 hover:underline text-[11px] font-semibold shrink-0">Удалить</button>
                 </div>
             `).join('');
         }
 
-        window.deleteCmsItem = async function(id) {
+        function removeDynamicCmsItemFromMemory(id) {
             dynamicCmsItems = dynamicCmsItems.filter(i => i.id !== id);
-            if (db && currentUser) {
-                try { await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'cms_items', id)); } catch (e) {}
+            const postIdx = DZEN_POSTS.findIndex(p => p.id === id && !BASE_POST_IDS.has(p.id));
+            if (postIdx !== -1) {
+                DZEN_POSTS.splice(postIdx, 1);
+                delete customArticleBodies[id];
             }
-            renderCmsPublishedList();
+            const projIdx = PROJECTS_DATA.findIndex(p => p.id === id && !BASE_PROJECT_IDS.has(p.id));
+            if (projIdx !== -1) {
+                PROJECTS_DATA.splice(projIdx, 1);
+                delete publicVoteCountsMap[id];
+                delete realSignalCountsMap[id];
+                delete realViewsCountsMap[id];
+                delete realMvpClicksMap[id];
+            }
+        }
+
+        window.deleteCmsItem = async function(id, btnEl) {
+            if (!isOwnerSessionClaimed) return;
+            await withFormSubmitLock(`cms-del-${id}`, btnEl, 'Удаляем…', async () => {
+                const ready = await waitForFirebaseReady(5000);
+                if (!ready) {
+                    showAdminActionStatus('Нет связи с облаком — не удалось удалить запись.', true);
+                    return;
+                }
+                try {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'cms_items', id));
+                } catch (e) {
+                    showAdminActionStatus('Не удалось удалить запись в облаке. Проверьте права доступа.', true);
+                    return;
+                }
+
+                removeDynamicCmsItemFromMemory(id);
+                renderHeaderDropdown();
+                renderHomeCatalog();
+                renderHomeBlogPreview();
+                renderFullBlog();
+                updateProjectCountersUI();
+                populateAdminProjectSelects();
+                renderCmsPublishedList();
+            });
         };
 
         window.downloadFreshSitemapXml = function() {
@@ -2665,6 +3459,110 @@
         };
 
         // 12. ЗАГРУЗКА ПРИЛОЖЕНИЯ И ПОДКЛЮЧЕНИЕ FIREBASE
+        let publicSubscriptionsStarted = false;
+
+        function ensurePublicSubscriptions() {
+            if (publicSubscriptionsStarted || !db) return;
+            publicSubscriptionsStarted = true;
+
+            // Публичный счётчик голосов «🔥 +1» (отделён от закрытой коллекции leads)
+            onSnapshot(
+                doc(db, 'artifacts', appId, 'public', 'data', 'public_counters', 'votes'),
+                (snap) => {
+                    PROJECTS_DATA.forEach(p => { publicVoteCountsMap[p.id] = 0; });
+                    if (snap.exists()) {
+                        const data = snap.data() || {};
+                        Object.entries(data).forEach(([key, val]) => {
+                            if (key !== 'updatedAt' && typeof val === 'number') {
+                                publicVoteCountsMap[key] = val;
+                            }
+                        });
+                    }
+                    updateSignalCountsInPlace();
+                },
+                (err) => {
+                    console.warn('Public votes counter subscription skipped:', err?.code || err?.message);
+                }
+            );
+
+            onSnapshot(
+                collection(db, 'artifacts', appId, 'public', 'data', 'article_bodies'),
+                (snap) => {
+                    const nextBodies = {};
+                    snap.forEach(d => {
+                        if (d.data()?.body) nextBodies[d.id] = d.data().body;
+                    });
+                    // Сохраняем тексты из CMS-постов, если они не переопределены отдельно
+                    dynamicCmsItems.forEach(item => {
+                        if (item.kind === 'post' && item.body && !nextBodies[item.id]) {
+                            nextBodies[item.id] = item.body;
+                        }
+                    });
+                    customArticleBodies = nextBodies;
+                    const editorOpen = !document.getElementById('article-editor-box')?.classList.contains('hidden');
+                    if (currentArticlePostId && !editorOpen) {
+                        renderDedicatedArticlePage(currentArticlePostId);
+                    }
+                },
+                (err) => {
+                    console.warn('Article bodies subscription skipped:', err?.code || err?.message);
+                }
+            );
+
+            onSnapshot(
+                collection(db, 'artifacts', appId, 'public', 'data', 'cms_items'),
+                (snap) => {
+                    const cloudItems = [];
+                    const cloudIds = new Set();
+                    snap.forEach(d => {
+                        const item = { ...d.data(), id: d.data()?.id || d.id };
+                        cloudItems.push(item);
+                        cloudIds.add(item.id);
+                    });
+
+                    // Удаляем из памяти динамические элементы, которых больше нет в облаке
+                    for (let i = DZEN_POSTS.length - 1; i >= 0; i--) {
+                        if (!BASE_POST_IDS.has(DZEN_POSTS[i].id) && !cloudIds.has(DZEN_POSTS[i].id)) {
+                            delete customArticleBodies[DZEN_POSTS[i].id];
+                            DZEN_POSTS.splice(i, 1);
+                        }
+                    }
+                    for (let i = PROJECTS_DATA.length - 1; i >= 0; i--) {
+                        if (!BASE_PROJECT_IDS.has(PROJECTS_DATA[i].id) && !cloudIds.has(PROJECTS_DATA[i].id)) {
+                            PROJECTS_DATA.splice(i, 1);
+                        }
+                    }
+
+                    dynamicCmsItems = cloudItems.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+                    cloudItems.forEach(item => {
+                        if (item.kind === 'post' && !DZEN_POSTS.some(p => p.id === item.id)) {
+                            DZEN_POSTS.unshift(item);
+                            if (item.body && !customArticleBodies[item.id]) customArticleBodies[item.id] = item.body;
+                        }
+                        if (item.kind === 'landing' && !PROJECTS_DATA.some(p => p.slug === item.slug)) {
+                            PROJECTS_DATA.push(item);
+                            if (typeof publicVoteCountsMap[item.id] !== 'number') publicVoteCountsMap[item.id] = 0;
+                            if (typeof realSignalCountsMap[item.id] !== 'number') realSignalCountsMap[item.id] = 0;
+                            if (typeof realViewsCountsMap[item.id] !== 'number') realViewsCountsMap[item.id] = 0;
+                            if (typeof realMvpClicksMap[item.id] !== 'number') realMvpClicksMap[item.id] = 0;
+                        }
+                    });
+
+                    renderHeaderDropdown();
+                    renderHomeCatalog();
+                    renderHomeBlogPreview();
+                    if (!document.getElementById('view-blog')?.classList.contains('hidden')) renderFullBlog();
+                    if (!document.getElementById('view-admin')?.classList.contains('hidden')) {
+                        populateAdminProjectSelects();
+                        renderCmsPublishedList();
+                    }
+                },
+                (err) => {
+                    console.warn('CMS items subscription skipped:', err?.code || err?.message);
+                }
+            );
+        }
+
         function bootInitialRoute() {
             renderHeaderDropdown();
             updateProjectCountersUI();
@@ -2686,76 +3584,73 @@
 
         async function initFirebase() {
             try {
-                const cfg = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : CUSTOM_FIREBASE_CONFIG;
+                const cfg = typeof __firebase_config !== 'undefined'
+                    ? safeJsonParse(__firebase_config, CUSTOM_FIREBASE_CONFIG)
+                    : CUSTOM_FIREBASE_CONFIG;
                 const app = initializeApp(cfg);
                 auth = getAuth(app);
                 db = getFirestore(app);
 
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
-                    currentUser = cred.user;
-                } else {
-                    const cred = await signInAnonymously(auth);
-                    currentUser = cred.user;
-                }
-
-                onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'leads'), (snap) => {
-                    const items = [];
-                    PROJECTS_DATA.forEach(p => { realSignalCountsMap[p.id] = 0; });
-                    snap.forEach(d => {
-                        const data = { ...d.data(), _docId: d.id };
-                        items.push(data);
-                        if (data.type === 'upvote' && data.projectId) {
-                            realSignalCountsMap[data.projectId] = (realSignalCountsMap[data.projectId] || 0) + 1;
+                let anonFallbackAttempted = false;
+                onAuthStateChanged(auth, async (user) => {
+                    if (user) {
+                        currentUser = user;
+                        if (isAuthorizedOwnerUser(user)) {
+                            isOwnerSessionClaimed = true;
+                            startOwnerAdminSubscriptions();
+                        } else if (!user.isAnonymous) {
+                            // Неавторизованный Google-аккаунт — немедленно завершаем сессию и возвращаем гостевую
+                            isOwnerSessionClaimed = false;
+                            stopOwnerAdminSubscriptions();
+                            const msg = document.getElementById('admin-auth-msg');
+                            if (msg) {
+                                msg.textContent = 'Доступ в /admin запрещён: этот Google-аккаунт не входит в список владельцев сайта.';
+                                msg.className = 'text-xs text-red-600 font-medium mt-3';
+                            }
+                            try {
+                                await signOut(auth);
+                                await signInAnonymously(auth);
+                            } catch (e) {}
+                            return;
+                        } else {
+                            isOwnerSessionClaimed = false;
+                            stopOwnerAdminSubscriptions();
                         }
-                    });
-                    items.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
-                    leadsCollectionData = items;
-                    renderHomeCatalog();
-                    if (currentProjectSlug) renderProjectLanding(currentProjectSlug);
-                    if (!document.getElementById('view-admin')?.classList.contains('hidden')) renderAdminDashboard();
-                });
 
-                onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'analytics_events'), (snap) => {
-                    const evts = [];
-                    snap.forEach(d => evts.push(d.data()));
-                    evts.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
-                    analyticsEventsData = evts;
-                    if (!document.getElementById('view-admin')?.classList.contains('hidden')) renderAdminDashboard();
-                });
+                        ensurePublicSubscriptions();
+                        markFirebaseReady(true);
+                        if (!document.getElementById('view-admin')?.classList.contains('hidden')) renderAdminDashboard();
+                        const editorOpen = !document.getElementById('article-editor-box')?.classList.contains('hidden');
+                        if (currentArticlePostId && !editorOpen) renderDedicatedArticlePage(currentArticlePostId);
+                        return;
+                    }
 
-                onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'article_bodies'), (snap) => {
-                    snap.forEach(d => {
-                        if (d.data()?.body) customArticleBodies[d.id] = d.data().body;
-                    });
-                    if (currentArticlePostId) renderDedicatedArticlePage(currentArticlePostId);
-                });
+                    // Пользователь не вошёл — открываем гостевую анонимную сессию (только публичные операции)
+                    currentUser = null;
+                    isOwnerSessionClaimed = false;
+                    stopOwnerAdminSubscriptions();
+                    refreshAdminGateUI();
 
-                onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'cms_items'), (snap) => {
-                    dynamicCmsItems = [];
-                    snap.forEach(d => {
-                        const item = d.data();
-                        dynamicCmsItems.push(item);
-                        if (item.kind === 'post' && !DZEN_POSTS.some(p => p.id === item.id)) {
-                            DZEN_POSTS.unshift(item);
-                            if (item.body) customArticleBodies[item.id] = item.body;
+                    if (!anonFallbackAttempted) {
+                        anonFallbackAttempted = true;
+                        try {
+                            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                                await signInWithCustomToken(auth, __initial_auth_token);
+                            } else {
+                                await signInAnonymously(auth);
+                            }
+                        } catch (authErr) {
+                            console.warn('Guest anonymous sign-in failed:', authErr?.code || authErr?.message);
+                            ensurePublicSubscriptions();
+                            markFirebaseReady(false);
                         }
-                        if (item.kind === 'landing' && !PROJECTS_DATA.some(p => p.slug === item.slug)) {
-                            PROJECTS_DATA.push(item);
-                            realSignalCountsMap[item.id] = 0;
-                        }
-                    });
-                    renderHeaderDropdown();
-                    renderHomeCatalog();
-                    renderHomeBlogPreview();
-                    if (!document.getElementById('view-admin')?.classList.contains('hidden')) renderCmsPublishedList();
+                    }
                 });
-
-                const gtmSnap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'gtm_state', 'main'));
-                if (gtmSnap.exists()) gtmState = { ...buildDefaultGtmState(), ...gtmSnap.data() };
             } catch (e) {
-                const savedGtm = localStorage.getItem('lcp_gtm_state');
-                if (savedGtm) { try { gtmState = JSON.parse(savedGtm); } catch (err) {} }
+                console.warn('Firebase init error:', e?.message || e);
+                const savedGtm = safeJsonParse(safeStorageGet('lcp_gtm_state', ''), null);
+                if (savedGtm) gtmState = { ...buildDefaultGtmState(), ...savedGtm };
+                markFirebaseReady(false);
             }
         }
 
