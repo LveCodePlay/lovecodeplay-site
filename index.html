@@ -78,6 +78,28 @@
             color: #1E2928;
             white-space: pre-line;
         }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .modal-open-lock {
+            overflow: hidden;
+            overscroll-behavior: contain;
+        }
+        .header-idea-short {
+            display: none;
+        }
+        @media (max-width: 374px) {
+            .header-idea-full {
+                display: none;
+            }
+            .header-idea-short {
+                display: inline;
+            }
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col bg-white selection:bg-[#CBE0DE] selection:text-[#1E2928]">
@@ -85,43 +107,51 @@
 
     <!-- ШАПКА САЙТА -->
     <header id="public-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E6EFEF]">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
-            <a href="#/" onclick="navigateTo('/'); return false;" class="flex items-center gap-2 sm:gap-2.5 shrink-0 whitespace-nowrap group">
-                <div class="w-9 h-9 rounded-xl bg-primary text-white flex items-center justify-center font-extrabold text-base shadow-xs shrink-0">L</div>
-                <span class="font-extrabold text-base sm:text-lg tracking-tight text-[#1E2928] whitespace-nowrap">LoveCodePlay</span>
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+            <a href="#/" onclick="navigateTo('/'); return false;" class="flex items-center gap-2 sm:gap-2.5 shrink-0 whitespace-nowrap group min-h-[44px]">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-primary text-white flex items-center justify-center font-extrabold text-sm sm:text-base shadow-xs shrink-0">L</div>
+                <span class="font-extrabold text-[15px] sm:text-lg tracking-tight text-[#1E2928] whitespace-nowrap">LoveCodePlay</span>
                 <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-tint text-primary border border-tint whitespace-nowrap shrink-0">AI Lab</span>
             </a>
 
             <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-[#5A6E6C]">
-                <a href="#/" onclick="navigateTo('/'); return false;" class="hover:text-[#2E6F6B] transition whitespace-nowrap">Витрина (<span class="js-total-projects">11</span>)</a>
-                <div class="relative group py-2" id="projects-dropdown-wrap">
-                    <button type="button" onclick="toggleHeaderDropdown(event)" class="flex items-center gap-1 hover:text-[#2E6F6B] transition whitespace-nowrap">
+                <a href="#/" onclick="navigateTo('/'); return false;" class="hover:text-[#2E6F6B] transition whitespace-nowrap py-2">Витрина (<span class="js-total-projects">11</span>)</a>
+                <div class="relative py-2" id="projects-dropdown-wrap">
+                    <button id="header-dropdown-btn" type="button" aria-expanded="false" aria-controls="header-projects-dropdown" onclick="toggleHeaderDropdown(event)" class="flex items-center gap-1 hover:text-[#2E6F6B] transition whitespace-nowrap py-1">
                         <span>Лендинги продуктов</span>
                         <i data-lucide="chevron-down" class="w-4 h-4"></i>
                     </button>
-                    <div id="header-projects-dropdown" class="absolute left-0 top-full w-72 bg-white rounded-2xl shadow-xl border border-[#CBE0DE] p-2 hidden group-hover:block z-50 max-h-96 overflow-y-auto"></div>
+                    <div id="header-projects-dropdown" class="absolute left-0 top-full mt-1 w-72 bg-white rounded-2xl shadow-xl border border-[#CBE0DE] p-2 hidden z-50 max-h-96 overflow-y-auto overscroll-contain"></div>
                 </div>
-                <a href="#/sample-tale" onclick="navigateTo('/sample-tale'); return false;" class="hover:text-[#2E6F6B] transition whitespace-nowrap">Библиотека сказок</a>
-                <a href="#/blog" onclick="navigateTo('/blog'); return false;" class="hover:text-[#2E6F6B] transition whitespace-nowrap">Блог из Дзена</a>
+                <a href="#/sample-tale" onclick="navigateTo('/sample-tale'); return false;" class="hover:text-[#2E6F6B] transition whitespace-nowrap py-2">Библиотека сказок</a>
+                <a href="#/blog" onclick="navigateTo('/blog'); return false;" class="hover:text-[#2E6F6B] transition whitespace-nowrap py-2">Блог из Дзена</a>
             </nav>
 
-            <div class="flex items-center gap-2 shrink-0">
-                <button onclick="openQuickFeedbackModal()" class="px-3 sm:px-3.5 py-2 rounded-xl bg-tint text-primary border border-tint text-xs sm:text-sm font-semibold hover:bg-[#dfeeec] transition whitespace-nowrap">
-                    Предложить идею
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button type="button" onclick="openQuickFeedbackModal()" class="px-2.5 sm:px-3.5 py-2 min-h-[42px] rounded-xl bg-tint text-primary border border-tint text-xs sm:text-sm font-semibold hover:bg-[#dfeeec] transition whitespace-nowrap">
+                    <span class="header-idea-full">Предложить идею</span>
+                    <span class="header-idea-short">+ Идея</span>
                 </button>
-                <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl border border-[#E6EFEF] text-[#1E2928] hover:bg-[#F7FAFA]" aria-label="Меню">
+                <button id="mobile-menu-toggle-btn" type="button" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobile-nav" class="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl border border-[#E6EFEF] text-[#1E2928] hover:bg-[#F7FAFA] transition" aria-label="Меню">
                     <i data-lucide="menu" class="w-5 h-5"></i>
                 </button>
             </div>
         </div>
 
-        <div id="mobile-nav" class="hidden lg:hidden border-t border-[#E6EFEF] bg-white px-4 py-4 space-y-2.5">
-            <a href="#/" onclick="navigateTo('/'); toggleMobileMenu(); return false;" class="block py-2 text-sm font-semibold text-[#1E2928]">Главная витрина (<span class="js-total-projects">11</span> проектов)</a>
-            <a href="#/project/magic-of-calm" onclick="navigateTo('/project/magic-of-calm'); toggleMobileMenu(); return false;" class="block py-2 text-sm font-semibold text-[#2E6F6B]">🐼 Бережные сказки</a>
-            <a href="#/sample-tale" onclick="navigateTo('/sample-tale'); toggleMobileMenu(); return false;" class="block py-2 text-sm font-semibold text-[#1E2928]">📚 Библиотека примеров сказок</a>
-            <a href="#/gift" onclick="navigateTo('/gift'); toggleMobileMenu(); return false;" class="block py-2 text-sm font-semibold text-[#1E2928]">🎁 Именная сказка-книга в подарок</a>
-            <a href="#/tariffs" onclick="navigateTo('/tariffs'); toggleMobileMenu(); return false;" class="block py-2 text-sm font-semibold text-[#1E2928]">💎 Тарифы «Бережных сказок»</a>
-            <a href="#/blog" onclick="navigateTo('/blog'); toggleMobileMenu(); return false;" class="block py-2 text-sm font-semibold text-[#1E2928]">Блог и видео из Дзена</a>
+        <div id="mobile-nav" class="hidden lg:hidden border-t border-[#E6EFEF] bg-white px-4 py-3 space-y-1 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain shadow-lg">
+            <a href="#/" onclick="navigateTo('/'); return false;" class="flex items-center min-h-[44px] px-2 rounded-xl hover:bg-[#F7FAFA] text-sm font-semibold text-[#1E2928]">Главная витрина (<span class="js-total-projects">11</span> проектов)</a>
+            <div>
+                <button id="mobile-projects-toggle-btn" type="button" aria-expanded="false" aria-controls="mobile-projects-list" onclick="toggleMobileProjectsList()" class="w-full flex items-center justify-between min-h-[44px] px-2 rounded-xl hover:bg-[#F7FAFA] text-sm font-semibold text-[#1E2928]">
+                    <span>🚀 Все лендинги проектов (<span class="js-total-projects">11</span>)</span>
+                    <i id="mobile-projects-chevron" data-lucide="chevron-down" class="w-4 h-4 text-[#5A6E6C] transition-transform"></i>
+                </button>
+                <div id="mobile-projects-list" class="hidden pl-3 pr-1 py-1 space-y-0.5 border-l-2 border-[#CBE0DE] ml-3 my-1"></div>
+            </div>
+            <a href="#/project/magic-of-calm" onclick="navigateTo('/project/magic-of-calm'); return false;" class="flex items-center min-h-[44px] px-2 rounded-xl hover:bg-[#F7FAFA] text-sm font-semibold text-[#2E6F6B]">🐼 Бережные сказки</a>
+            <a href="#/sample-tale" onclick="navigateTo('/sample-tale'); return false;" class="flex items-center min-h-[44px] px-2 rounded-xl hover:bg-[#F7FAFA] text-sm font-semibold text-[#1E2928]">📚 Библиотека примеров сказок</a>
+            <a href="#/gift" onclick="navigateTo('/gift'); return false;" class="flex items-center min-h-[44px] px-2 rounded-xl hover:bg-[#F7FAFA] text-sm font-semibold text-[#1E2928]">🎁 Именная сказка-книга в подарок</a>
+            <a href="#/tariffs" onclick="navigateTo('/tariffs'); return false;" class="flex items-center min-h-[44px] px-2 rounded-xl hover:bg-[#F7FAFA] text-sm font-semibold text-[#1E2928]">💎 Тарифы «Бережных сказок»</a>
+            <a href="#/blog" onclick="navigateTo('/blog'); return false;" class="flex items-center min-h-[44px] px-2 rounded-xl hover:bg-[#F7FAFA] text-sm font-semibold text-[#1E2928]">Блог и видео из Дзена</a>
         </div>
     </header>
 
@@ -165,23 +195,23 @@
                     </div>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-2 mb-8">
-                    <button onclick="setHomeFilter('all')" id="filter-all" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-primary text-white whitespace-nowrap transition">
+                <div class="flex flex-nowrap md:flex-wrap items-center gap-2 mb-8 overflow-x-auto md:overflow-visible no-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-1 md:pb-0">
+                    <button type="button" onclick="setHomeFilter('all')" id="filter-all" class="filter-btn shrink-0 min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-primary text-white whitespace-nowrap transition">
                         Все (<span class="js-total-projects">11</span>)
                     </button>
-                    <button onclick="setHomeFilter('mvp')" id="filter-mvp" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-[#CBE0DE] text-[#1E2928] hover:bg-tint whitespace-nowrap transition">
+                    <button type="button" onclick="setHomeFilter('mvp')" id="filter-mvp" class="filter-btn shrink-0 min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-[#CBE0DE] text-[#1E2928] hover:bg-tint whitespace-nowrap transition">
                         🟢 Живые MVP (<span class="js-mvp-projects">4</span>)
                     </button>
-                    <button onclick="setHomeFilter('concept')" id="filter-concept" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-[#CBE0DE] text-[#1E2928] hover:bg-tint whitespace-nowrap transition">
+                    <button type="button" onclick="setHomeFilter('concept')" id="filter-concept" class="filter-btn shrink-0 min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-[#CBE0DE] text-[#1E2928] hover:bg-tint whitespace-nowrap transition">
                         🟡 Концепты (<span class="js-concept-projects">7</span>)
                     </button>
-                    <button onclick="setHomeFilter('kids')" id="filter-kids" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-[#CBE0DE] text-[#1E2928] hover:bg-tint whitespace-nowrap transition">
+                    <button type="button" onclick="setHomeFilter('kids')" id="filter-kids" class="filter-btn shrink-0 min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-[#CBE0DE] text-[#1E2928] hover:bg-tint whitespace-nowrap transition">
                         Детям и EdTech
                     </button>
-                    <button onclick="setHomeFilter('psy')" id="filter-psy" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-[#CBE0DE] text-[#1E2928] hover:bg-tint whitespace-nowrap transition">
+                    <button type="button" onclick="setHomeFilter('psy')" id="filter-psy" class="filter-btn shrink-0 min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-[#CBE0DE] text-[#1E2928] hover:bg-tint whitespace-nowrap transition">
                         Психология и здоровье
                     </button>
-                    <button onclick="setHomeFilter('pm')" id="filter-pm" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-[#CBE0DE] text-[#1E2928] hover:bg-tint whitespace-nowrap transition">
+                    <button type="button" onclick="setHomeFilter('pm')" id="filter-pm" class="filter-btn shrink-0 min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-[#CBE0DE] text-[#1E2928] hover:bg-tint whitespace-nowrap transition">
                         Продактам и творчество
                     </button>
                 </div>
@@ -247,27 +277,27 @@
                     </div>
                 </div>
 
-                <div class="mt-8 pt-6 border-t border-[#E6EFEF] flex flex-wrap items-center gap-2">
-                    <button onclick="setBlogFilter('all')" id="bfilter-all" class="bfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-primary text-white transition">
+                <div class="mt-8 pt-6 border-t border-[#E6EFEF] flex flex-nowrap md:flex-wrap items-center gap-2 overflow-x-auto md:overflow-visible no-scrollbar -mx-6 px-6 sm:-mx-10 sm:px-10 md:mx-0 md:px-0 pb-1 md:pb-0">
+                    <button type="button" onclick="setBlogFilter('all')" id="bfilter-all" class="bfilter-btn shrink-0 min-h-[40px] whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold bg-primary text-white transition">
                         Все материалы (<span id="blog-total-count">0</span>)
                     </button>
-                    <button onclick="setBlogFilter('Статья')" id="bfilter-Статья" class="bfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#F7FAFA] border border-[#CBE0DE] text-[#1E2928] hover:bg-tint transition">
+                    <button type="button" onclick="setBlogFilter('Статья')" id="bfilter-Статья" class="bfilter-btn shrink-0 min-h-[40px] whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#F7FAFA] border border-[#CBE0DE] text-[#1E2928] hover:bg-tint transition">
                         📄 Полные статьи
                     </button>
-                    <button onclick="setBlogFilter('Видео')" id="bfilter-Видео" class="bfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#F7FAFA] border border-[#CBE0DE] text-[#1E2928] hover:bg-tint transition">
+                    <button type="button" onclick="setBlogFilter('Видео')" id="bfilter-Видео" class="bfilter-btn shrink-0 min-h-[40px] whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#F7FAFA] border border-[#CBE0DE] text-[#1E2928] hover:bg-tint transition">
                         🎬 Видео и Ролики
                     </button>
-                    <span class="text-xs text-[#94A8A6] mx-1 hidden sm:inline">|</span>
-                    <button onclick="setBlogFilter('magic-of-calm')" id="bfilter-magic-of-calm" class="bfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#F7FAFA] border border-[#CBE0DE] text-[#1E2928] hover:bg-tint transition">
+                    <span class="text-xs text-[#94A8A6] mx-1 hidden md:inline">|</span>
+                    <button type="button" onclick="setBlogFilter('magic-of-calm')" id="bfilter-magic-of-calm" class="bfilter-btn shrink-0 min-h-[40px] whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#F7FAFA] border border-[#CBE0DE] text-[#1E2928] hover:bg-tint transition">
                         🐼 Бережные сказки
                     </button>
-                    <button onclick="setBlogFilter('bao-journey')" id="bfilter-bao-journey" class="bfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#F7FAFA] border border-[#CBE0DE] text-[#1E2928] hover:bg-tint transition">
+                    <button type="button" onclick="setBlogFilter('bao-journey')" id="bfilter-bao-journey" class="bfilter-btn shrink-0 min-h-[40px] whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#F7FAFA] border border-[#CBE0DE] text-[#1E2928] hover:bg-tint transition">
                         🐾 Путешествие с Бао / EdTech
                     </button>
-                    <button onclick="setBlogFilter('agent-shield')" id="bfilter-agent-shield" class="bfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#F7FAFA] border border-[#CBE0DE] text-[#1E2928] hover:bg-tint transition">
+                    <button type="button" onclick="setBlogFilter('agent-shield')" id="bfilter-agent-shield" class="bfilter-btn shrink-0 min-h-[40px] whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#F7FAFA] border border-[#CBE0DE] text-[#1E2928] hover:bg-tint transition">
                         🛡️ Агент ЩИТ
                     </button>
-                    <button onclick="setBlogFilter('calm-compass')" id="bfilter-calm-compass" class="bfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#F7FAFA] border border-[#CBE0DE] text-[#1E2928] hover:bg-tint transition">
+                    <button type="button" onclick="setBlogFilter('calm-compass')" id="bfilter-calm-compass" class="bfilter-btn shrink-0 min-h-[40px] whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#F7FAFA] border border-[#CBE0DE] text-[#1E2928] hover:bg-tint transition">
                         🧭 Компас Спокойствия
                     </button>
                 </div>
@@ -293,16 +323,16 @@
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#DCE5E4] pb-4">
                 <div>
                     <div class="hq-caption">LOVECODEPLAY • INTERNAL VALIDATION HQ</div>
-                    <h1 class="text-xl font-bold text-[#1E2928] mt-0.5">/admin — Воронки, реальные сигналы, сценарии писем и визуальный редактор</h1>
+                    <h1 class="text-lg sm:text-xl font-bold text-[#1E2928] mt-0.5 leading-snug">/admin — Воронки, реальные сигналы, сценарии писем и визуальный редактор</h1>
                 </div>
                 <div class="flex flex-wrap items-center gap-2.5">
-                    <button id="admin-header-sitemap-btn" onclick="downloadFreshSitemapXml()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-tint text-primary border border-[#CBE0DE] hover:bg-[#dfeeec] transition">
+                    <button id="admin-header-sitemap-btn" type="button" onclick="downloadFreshSitemapXml()" class="hidden text-xs font-semibold px-3 py-2 min-h-[40px] rounded-lg bg-tint text-primary border border-[#CBE0DE] hover:bg-[#dfeeec] transition">
                         🗺️ Скачать sitemap.xml
                     </button>
-                    <button id="admin-header-simulate-btn" onclick="triggerSimulatedLead()" class="hidden text-xs font-medium text-[#5A6E6C] hover:text-[#1E2928] underline">
+                    <button id="admin-header-simulate-btn" type="button" onclick="triggerSimulatedLead()" class="hidden text-xs font-medium text-[#5A6E6C] hover:text-[#1E2928] underline py-2">
                         + Симулировать визит
                     </button>
-                    <button onclick="navigateTo('/')" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-[#CBE0DE] bg-white text-[#1E2928] hover:bg-[#EBF3F2] transition">
+                    <button type="button" onclick="navigateTo('/')" class="text-xs font-semibold px-3 py-2 min-h-[40px] rounded-lg border border-[#CBE0DE] bg-white text-[#1E2928] hover:bg-[#EBF3F2] transition">
                         ← На публичный сайт
                     </button>
                 </div>
@@ -346,12 +376,12 @@
                             Все показатели ниже считаются с нуля только по реальным гостям (твои собственные переходы при включённом тумблере выше автоматически отфильтровываются).
                         </div>
 
-                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-4 pb-5 border-b border-[#E8EFEF]">
-                            <div><div class="hq-caption">ПРОСМОТРЫ</div><div class="text-2xl font-bold text-[#1E2928] mt-1" id="hq-stat-views">0</div></div>
-                            <div><div class="hq-caption">ВСЕГО СИГНАЛОВ</div><div class="text-2xl font-bold text-[#1E2928] mt-1" id="hq-stat-total-signals">0</div></div>
-                            <div><div class="hq-caption">КОНТАКТЫ</div><div class="text-2xl font-bold text-[#1E2928] mt-1" id="hq-stat-leads">0</div></div>
-                            <div><div class="hq-caption">КЛИКИ «🔥 +1»</div><div class="text-2xl font-bold text-[#1E2928] mt-1" id="hq-stat-upvotes">0</div></div>
-                            <div><div class="hq-caption">ЗА СЕГОДНЯ</div><div class="text-2xl font-bold text-[#1E2928] mt-1" id="hq-stat-today">0</div></div>
+                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4 pb-5 border-b border-[#E8EFEF]">
+                            <div class="p-3 sm:p-0 rounded-xl bg-[#F7FAFA] sm:bg-transparent"><div class="hq-caption">ПРОСМОТРЫ</div><div class="text-2xl font-bold text-[#1E2928] mt-1" id="hq-stat-views">0</div></div>
+                            <div class="p-3 sm:p-0 rounded-xl bg-[#F7FAFA] sm:bg-transparent"><div class="hq-caption">ВСЕГО СИГНАЛОВ</div><div class="text-2xl font-bold text-[#1E2928] mt-1" id="hq-stat-total-signals">0</div></div>
+                            <div class="p-3 sm:p-0 rounded-xl bg-[#F7FAFA] sm:bg-transparent"><div class="hq-caption">КОНТАКТЫ</div><div class="text-2xl font-bold text-[#1E2928] mt-1" id="hq-stat-leads">0</div></div>
+                            <div class="p-3 sm:p-0 rounded-xl bg-[#F7FAFA] sm:bg-transparent"><div class="hq-caption">КЛИКИ «🔥 +1»</div><div class="text-2xl font-bold text-[#1E2928] mt-1" id="hq-stat-upvotes">0</div></div>
+                            <div class="col-span-2 sm:col-span-1 p-3 sm:p-0 rounded-xl bg-[#F7FAFA] sm:bg-transparent flex sm:block items-center justify-between"><div class="hq-caption">ЗА СЕГОДНЯ</div><div class="text-2xl font-bold text-[#1E2928] sm:mt-1" id="hq-stat-today">0</div></div>
                         </div>
 
                         <div class="pb-5 border-b border-[#E8EFEF]">
@@ -607,9 +637,9 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
             <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                 <div class="space-y-2">
-                    <div class="flex items-center gap-2.5 whitespace-nowrap select-none">
-                        <div onclick="handleSecretAdminLogoClick()" class="w-7 h-7 rounded-lg bg-primary text-white flex items-center justify-center font-bold text-xs cursor-default">L</div>
-                        <span class="font-extrabold text-sm text-[#1E2928]">LoveCodePlay.ru</span>
+                    <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 select-none">
+                        <div onclick="handleSecretAdminLogoClick()" class="w-7 h-7 rounded-lg bg-primary text-white flex items-center justify-center font-bold text-xs cursor-default shrink-0">L</div>
+                        <span class="font-extrabold text-sm text-[#1E2928] whitespace-nowrap">LoveCodePlay.ru</span>
                         <span class="text-xs text-[#5A6E6C]">— Открытая инди AI-лаборатория</span>
                     </div>
                     <p class="text-xs text-[#5A6E6C] max-w-md leading-relaxed">
@@ -639,15 +669,15 @@
 
             <div class="pt-6 border-t border-[#E6EFEF] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#5A6E6C]">
                 <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-                    <a href="#/" onclick="navigateTo('/'); return false;" class="hover:text-[#1E2928] transition">Витрина (<span class="js-total-projects">11</span>)</a>
-                    <a href="#/project/magic-of-calm" onclick="navigateTo('/project/magic-of-calm'); return false;" class="hover:text-primary transition">Бережные сказки</a>
-                    <a href="#/sample-tale" onclick="navigateTo('/sample-tale'); return false;" class="hover:text-primary transition">Библиотека сказок</a>
-                    <a href="#/gift" onclick="navigateTo('/gift'); return false;" class="hover:text-primary transition">Сказка в подарок</a>
-                    <a href="#/tariffs" onclick="navigateTo('/tariffs'); return false;" class="hover:text-primary transition">Тарифы</a>
-                    <a href="#/blog" onclick="navigateTo('/blog'); return false;" class="hover:text-[#1E2928] transition">Блог из Дзена</a>
+                    <a href="#/" onclick="navigateTo('/'); return false;" class="py-1 hover:text-[#1E2928] transition">Витрина (<span class="js-total-projects">11</span>)</a>
+                    <a href="#/project/magic-of-calm" onclick="navigateTo('/project/magic-of-calm'); return false;" class="py-1 hover:text-primary transition">Бережные сказки</a>
+                    <a href="#/sample-tale" onclick="navigateTo('/sample-tale'); return false;" class="py-1 hover:text-primary transition">Библиотека сказок</a>
+                    <a href="#/gift" onclick="navigateTo('/gift'); return false;" class="py-1 hover:text-primary transition">Сказка в подарок</a>
+                    <a href="#/tariffs" onclick="navigateTo('/tariffs'); return false;" class="py-1 hover:text-primary transition">Тарифы</a>
+                    <a href="#/blog" onclick="navigateTo('/blog'); return false;" class="py-1 hover:text-[#1E2928] transition">Блог из Дзена</a>
                     <span class="text-[#CBE0DE] hidden sm:inline">|</span>
-                    <a href="#/offer" onclick="navigateTo('/offer'); return false;" class="hover:text-primary transition underline decoration-[#CBE0DE] underline-offset-4">Пользовательское соглашение и Оферта</a>
-                    <a href="#/privacy" onclick="navigateTo('/privacy'); return false;" class="hover:text-primary transition underline decoration-[#CBE0DE] underline-offset-4">Политика конфиденциальности (152-ФЗ)</a>
+                    <a href="#/offer" onclick="navigateTo('/offer'); return false;" class="py-1 hover:text-primary transition underline decoration-[#CBE0DE] underline-offset-4">Пользовательское соглашение и Оферта</a>
+                    <a href="#/privacy" onclick="navigateTo('/privacy'); return false;" class="py-1 hover:text-primary transition underline decoration-[#CBE0DE] underline-offset-4">Политика конфиденциальности (152-ФЗ)</a>
                 </div>
                 <div class="text-[11px] text-[#94A8A6]">© 2026 LoveCodePlay. Все права защищены. Информационный ресурс (18+).</div>
             </div>
@@ -655,8 +685,8 @@
     </footer>
 
     <!-- МОДАЛЬНОЕ ОКНО -->
-    <div id="modal-overlay" onclick="if(event.target === this) closeGlobalModal()" class="fixed inset-0 z-50 bg-[#1E2928]/45 backdrop-blur-xs hidden items-center justify-center p-4">
-        <div id="modal-box" class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-[#CBE0DE] relative max-h-[90vh] overflow-y-auto"></div>
+    <div id="modal-overlay" onclick="if(event.target === this) closeGlobalModal()" class="fixed inset-0 z-50 bg-[#1E2928]/45 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-4">
+        <div id="modal-box" role="dialog" aria-modal="true" class="bg-white rounded-3xl max-w-xl w-full p-5 sm:p-8 shadow-2xl border border-[#CBE0DE] relative max-h-[90dvh] overflow-y-auto overscroll-contain"></div>
     </div>
 
     <script type="module">
@@ -1274,13 +1304,13 @@
 
         function applySignalButtonStyle(btn, variant, isVoted) {
             if (variant === 'card') {
-                btn.className = `py-2.5 px-3 rounded-xl border text-xs font-bold transition flex items-center gap-1.5 shrink-0 ${isVoted ? 'bg-primary text-white border-[#2E6F6B]' : 'bg-[#F7FAFA] hover:bg-tint text-[#1E2928] border-[#CBE0DE]'}`;
+                btn.className = `py-2.5 px-3 min-h-[44px] rounded-xl border text-xs font-bold transition flex items-center justify-center gap-1.5 shrink-0 ${isVoted ? 'bg-primary text-white border-[#2E6F6B]' : 'bg-[#F7FAFA] hover:bg-tint text-[#1E2928] border-[#CBE0DE]'}`;
             } else if (variant === 'landing') {
-                btn.className = `px-5 py-3 rounded-xl border font-bold text-sm transition flex items-center gap-2 ${isVoted ? 'bg-primary text-white border-[#2E6F6B]' : 'bg-white hover:bg-tint text-[#1E2928] border-[#CBE0DE]'}`;
+                btn.className = `px-5 py-3 min-h-[44px] rounded-xl border font-bold text-sm transition flex items-center gap-2 ${isVoted ? 'bg-primary text-white border-[#2E6F6B]' : 'bg-white hover:bg-tint text-[#1E2928] border-[#CBE0DE]'}`;
             } else if (variant === 'cta-mvp') {
-                btn.className = `px-4 py-3.5 rounded-xl border font-bold text-xs sm:text-sm transition ${isVoted ? 'bg-[#1E2928] text-white border-[#1E2928]' : 'bg-white text-[#1E2928] border-[#CBE0DE] hover:bg-white/80'}`;
+                btn.className = `px-4 py-3.5 min-h-[44px] rounded-xl border font-bold text-xs sm:text-sm transition ${isVoted ? 'bg-[#1E2928] text-white border-[#1E2928]' : 'bg-white text-[#1E2928] border-[#CBE0DE] hover:bg-white/80'}`;
             } else if (variant === 'cta-concept') {
-                btn.className = `px-3 py-1 rounded-lg border text-xs font-bold transition ${isVoted ? 'bg-primary text-white border-[#2E6F6B]' : 'bg-white text-[#1E2928] border-[#CBE0DE]'}`;
+                btn.className = `px-3 py-1.5 min-h-[36px] rounded-lg border text-xs font-bold transition ${isVoted ? 'bg-primary text-white border-[#2E6F6B]' : 'bg-white text-[#1E2928] border-[#CBE0DE]'}`;
             }
             btn.setAttribute('aria-pressed', isVoted ? 'true' : 'false');
         }
@@ -1362,27 +1392,77 @@
             }
         };
 
+        function closeHeaderDropdown() {
+            const dd = document.getElementById('header-projects-dropdown');
+            const btn = document.getElementById('header-dropdown-btn');
+            if (dd) dd.classList.add('hidden');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+
+        function closeMobileMenu() {
+            const nav = document.getElementById('mobile-nav');
+            const btn = document.getElementById('mobile-menu-toggle-btn');
+            if (nav) nav.classList.add('hidden');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+
         window.addEventListener('keydown', (e) => {
             if (e.altKey && e.shiftKey && (e.key === 'A' || e.key === 'a' || e.key === 'Ф' || e.key === 'ф')) {
                 e.preventDefault();
                 window.navigateTo('/admin');
+                return;
+            }
+            if (e.key === 'Escape') {
+                const overlay = document.getElementById('modal-overlay');
+                if (overlay && !overlay.classList.contains('hidden')) {
+                    window.closeGlobalModal();
+                }
+                closeHeaderDropdown();
+                closeMobileMenu();
             }
         });
 
         window.toggleHeaderDropdown = function(e) {
             if (e) e.stopPropagation();
             const dd = document.getElementById('header-projects-dropdown');
-            if (dd) dd.classList.toggle('hidden');
+            const btn = document.getElementById('header-dropdown-btn');
+            if (!dd) return;
+            const willOpen = dd.classList.contains('hidden');
+            dd.classList.toggle('hidden', !willOpen);
+            if (btn) btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
         };
 
         window.toggleMobileMenu = function() {
-            document.getElementById('mobile-nav')?.classList.toggle('hidden');
+            const nav = document.getElementById('mobile-nav');
+            const btn = document.getElementById('mobile-menu-toggle-btn');
+            if (!nav) return;
+            const willOpen = nav.classList.contains('hidden');
+            nav.classList.toggle('hidden', !willOpen);
+            if (btn) btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        };
+
+        window.toggleMobileProjectsList = function() {
+            const list = document.getElementById('mobile-projects-list');
+            const btn = document.getElementById('mobile-projects-toggle-btn');
+            const chev = document.getElementById('mobile-projects-chevron');
+            if (!list) return;
+            const willOpen = list.classList.contains('hidden');
+            list.classList.toggle('hidden', !willOpen);
+            if (btn) btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            if (chev) chev.classList.toggle('rotate-180', willOpen);
         };
 
         document.addEventListener('click', (e) => {
             const wrap = document.getElementById('projects-dropdown-wrap');
             const dd = document.getElementById('header-projects-dropdown');
-            if (wrap && dd && !wrap.contains(e.target)) dd.classList.add('hidden');
+            if (wrap && dd && !dd.classList.contains('hidden') && !wrap.contains(e.target)) {
+                closeHeaderDropdown();
+            }
+            const header = document.getElementById('public-header');
+            const mobileNav = document.getElementById('mobile-nav');
+            if (header && mobileNav && !mobileNav.classList.contains('hidden') && !header.contains(e.target)) {
+                closeMobileMenu();
+            }
         });
 
         // 4. РОУТЕР И НАВИГАЦИЯ (С ПОДДЕРЖКОЙ КНОПКИ «НАЗАД» И СТАРЫХ URL)
@@ -1422,7 +1502,12 @@
             ['view-home', 'view-project', 'view-tales-hub', 'view-blog', 'view-article', 'view-legal', 'view-admin'].forEach(id => {
                 document.getElementById(id)?.classList.add('hidden');
             });
-            document.getElementById('header-projects-dropdown')?.classList.add('hidden');
+            closeHeaderDropdown();
+            closeMobileMenu();
+            const modalOverlay = document.getElementById('modal-overlay');
+            if (modalOverlay && !modalOverlay.classList.contains('hidden')) {
+                window.closeGlobalModal();
+            }
             currentProjectSlug = null;
             currentArticlePostId = null;
 
@@ -1513,13 +1598,15 @@
         // 5. РЕНДЕР ШАПКИ И ГЛАВНОЙ ВИТРИНЫ
         function renderHeaderDropdown() {
             const dd = document.getElementById('header-projects-dropdown');
-            if (!dd) return;
-            dd.innerHTML = PROJECTS_DATA.map(p => `
-                <a href="#/project/${escapeHtml(p.slug)}" onclick="navigateTo('/project/${escapeHtml(p.slug)}'); return false;" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl hover:bg-[#F7FAFA] text-xs font-medium text-[#1E2928] transition">
+            const mobileList = document.getElementById('mobile-projects-list');
+            const itemsHtml = PROJECTS_DATA.map(p => `
+                <a href="#/project/${escapeHtml(p.slug)}" onclick="navigateTo('/project/${escapeHtml(p.slug)}'); return false;" class="flex items-center justify-between gap-2 px-3 py-2.5 min-h-[42px] rounded-xl hover:bg-[#F7FAFA] text-xs sm:text-sm font-medium text-[#1E2928] transition">
                     <span class="truncate">${escapeHtml(p.shortTitle)}</span>
                     <span class="text-[10px] px-1.5 py-0.5 rounded-md shrink-0 ${p.status === 'mvp' ? 'bg-tint text-primary font-bold' : 'bg-[#F2F6F6] text-[#5A6E6C]'}">${p.status === 'mvp' ? 'MVP' : 'Концепт'}</span>
                 </a>
             `).join('');
+            if (dd) dd.innerHTML = itemsHtml;
+            if (mobileList) mobileList.innerHTML = itemsHtml;
         }
 
         function renderHomeCatalog() {
@@ -1545,18 +1632,18 @@
                     : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#F2F6F6] text-[#5A6E6C] border border-[#DCE5E4] whitespace-nowrap shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-[#5C938E] shrink-0"></span>Концепт • Лист ожидания</span>`;
 
                 return `
-                    <div onclick="navigateTo('/project/${safeSlug}')" class="card-calm cursor-pointer bg-white rounded-2xl border border-[#E6EFEF] p-6 flex flex-col justify-between group">
+                    <div onclick="navigateTo('/project/${safeSlug}')" class="card-calm cursor-pointer bg-white rounded-2xl border border-[#E6EFEF] p-5 sm:p-6 flex flex-col justify-between group">
                         <div>
-                            <div class="flex items-center justify-between gap-2 mb-4">${badgeHtml}<span class="text-[11px] font-medium text-[#5A6E6C] text-right truncate" title="${escapeHtml(p.categoryLabel)}">${escapeHtml(p.categoryLabel)}</span></div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">${badgeHtml}<span class="text-[11px] font-medium text-[#5A6E6C] text-right truncate" title="${escapeHtml(p.categoryLabel)}">${escapeHtml(p.categoryLabel)}</span></div>
                             <h3 class="text-lg font-bold text-[#1E2928] group-hover:text-[#2E6F6B] transition mb-2 leading-snug">${escapeHtml(p.title)}</h3>
                             <p class="text-sm text-[#5A6E6C] leading-relaxed mb-4">${escapeHtml(p.tagline)}</p>
                             ${linkedArticlesCount > 0 ? `<div class="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#2E6F6B] bg-[#F7FAFA] px-2.5 py-1 rounded-lg border border-[#E6EFEF] mb-5"><i data-lucide="file-text" class="w-3.5 h-3.5"></i><span>Статей и видео по теме: ${linkedArticlesCount}</span></div>` : '<div class="mb-5"></div>'}
                         </div>
-                        <div class="pt-4 border-t border-[#F0F5F5] flex items-center gap-2">
-                            <button type="button" data-signal-btn="${safeId}" data-signal-variant="card" aria-pressed="${isVoted ? 'true' : 'false'}" onclick="handleAnonymousSignal('${safeId}', 'Карточка на главной', event)" class="py-2.5 px-3 rounded-xl border text-xs font-bold transition flex items-center gap-1.5 shrink-0 ${isVoted ? 'bg-primary text-white border-[#2E6F6B]' : 'bg-[#F7FAFA] hover:bg-tint text-[#1E2928] border-[#CBE0DE]'}">
+                        <div class="pt-4 border-t border-[#F0F5F5] flex flex-wrap sm:flex-nowrap items-center gap-2">
+                            <button type="button" data-signal-btn="${safeId}" data-signal-variant="card" aria-pressed="${isVoted ? 'true' : 'false'}" onclick="handleAnonymousSignal('${safeId}', 'Карточка на главной', event)" class="py-2.5 px-3 min-h-[44px] rounded-xl border text-xs font-bold transition flex items-center justify-center gap-1.5 shrink-0 ${isVoted ? 'bg-primary text-white border-[#2E6F6B]' : 'bg-[#F7FAFA] hover:bg-tint text-[#1E2928] border-[#CBE0DE]'}">
                                 <span>🔥 +1</span><span class="opacity-85">(<span data-signal-count="${safeId}">${publicSignals}</span>)</span>
                             </button>
-                            <button type="button" onclick="navigateTo('/project/${safeSlug}'); event.stopPropagation();" class="flex-1 py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 ${isMvp ? 'bg-tint text-primary hover:bg-[#dfeeec]' : 'bg-[#1E2928] text-white hover:opacity-90'}">
+                            <button type="button" onclick="navigateTo('/project/${safeSlug}'); event.stopPropagation();" class="flex-1 min-w-[140px] py-2.5 px-3.5 min-h-[44px] rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 ${isMvp ? 'bg-tint text-primary hover:bg-[#dfeeec]' : 'bg-[#1E2928] text-white hover:opacity-90'}">
                                 <span>${isMvp ? 'На лендинг и к MVP' : 'Страница проекта'}</span><i data-lucide="arrow-right" class="w-4 h-4 shrink-0"></i>
                             </button>
                         </div>
@@ -1572,10 +1659,10 @@
         window.setHomeFilter = function(filter) {
             currentHomeFilter = filter;
             document.querySelectorAll('.filter-btn').forEach(btn => {
-                btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-[#CBE0DE] text-[#1E2928] hover:bg-tint whitespace-nowrap transition';
+                btn.className = 'filter-btn shrink-0 min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-[#CBE0DE] text-[#1E2928] hover:bg-tint whitespace-nowrap transition';
             });
             const active = document.getElementById('filter-' + filter);
-            if (active) active.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-primary text-white whitespace-nowrap transition';
+            if (active) active.className = 'filter-btn shrink-0 min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-primary text-white whitespace-nowrap transition';
             renderHomeCatalog();
         };
 
@@ -1612,7 +1699,7 @@
                         <h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2928] mb-1">Голосуйте «🔥 +1», чтобы ускорить выход</h2>
                         <p class="text-sm text-[#5A6E6C]">Я запускаю в первую очередь те инструменты, которые набирают больше всего живых откликов и заявок.</p>
                     </div>
-                    <button type="button" onclick="scrollToSection('landing-feedback-form')" class="px-6 py-3.5 rounded-2xl bg-[#1E2928] text-white font-semibold text-sm whitespace-nowrap hover:opacity-90 transition shrink-0">Записаться в ранний доступ ↓</button>
+                    <button type="button" onclick="scrollToSection('landing-feedback-form')" class="px-6 py-3.5 min-h-[44px] rounded-2xl bg-[#1E2928] text-white font-semibold text-sm sm:whitespace-nowrap text-center hover:opacity-90 transition shrink-0">Записаться в ранний доступ ↓</button>
                 </div>
             `;
 
@@ -1651,17 +1738,17 @@
                             </button>
                         </div>
                         <div class="flex flex-wrap items-center gap-2 mb-4">
-                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-tint text-primary border border-tint">${escapeHtml(p.categoryLabel)}</span>
-                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white border border-[#DCE5E4] text-[#1E2928]">${isMvp ? '🟢 Живой MVP запущен' : '🟡 Концепт • Лист ожидания'}</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-tint text-primary border border-tint whitespace-nowrap shrink-0">${escapeHtml(p.categoryLabel)}</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white border border-[#DCE5E4] text-[#1E2928] whitespace-nowrap shrink-0">${isMvp ? '🟢 Живой MVP запущен' : '🟡 Концепт • Лист ожидания'}</span>
                         </div>
                         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#1E2928] leading-[1.15] mb-5">${escapeHtml(p.title)}</h1>
                         <p class="text-base sm:text-xl text-[#5A6E6C] leading-relaxed mb-8 max-w-3xl">${escapeHtml(p.tagline)}</p>
                         ${safeImgUrl ? `<div class="rounded-3xl overflow-hidden border border-[#CBE0DE] mb-8 bg-white"><img src="${escapeHtml(safeImgUrl)}" alt="${escapeHtml(p.title)}" class="w-full max-h-96 object-cover"></div>` : ''}
                         <div class="flex flex-wrap items-center gap-3">
-                            <button type="button" data-signal-btn="${safeId}" data-signal-variant="landing" aria-pressed="${isVoted ? 'true' : 'false'}" onclick="handleAnonymousSignal('${safeId}', 'Шапка лендинга ${safeSlug}', event)" class="px-5 py-3 rounded-xl border font-bold text-sm transition flex items-center gap-2 ${isVoted ? 'bg-primary text-white border-[#2E6F6B]' : 'bg-white hover:bg-tint text-[#1E2928] border-[#CBE0DE]'}">
+                            <button type="button" data-signal-btn="${safeId}" data-signal-variant="landing" aria-pressed="${isVoted ? 'true' : 'false'}" onclick="handleAnonymousSignal('${safeId}', 'Шапка лендинга ${safeSlug}', event)" class="px-5 py-3 min-h-[44px] rounded-xl border font-bold text-sm transition flex items-center gap-2 ${isVoted ? 'bg-primary text-white border-[#2E6F6B]' : 'bg-white hover:bg-tint text-[#1E2928] border-[#CBE0DE]'}">
                                 <span>🔥 +1 Поддержать проект</span><span data-signal-count="${safeId}" class="px-2 py-0.5 rounded-md bg-black/10 text-xs">${publicSignals}</span>
                             </button>
-                            <button type="button" onclick="scrollToSection('landing-feedback-form')" class="px-5 py-3 rounded-xl bg-tint text-primary font-semibold text-sm hover:bg-[#dfeeec] transition">${isMvp ? 'Оставить фидбек по MVP ↓' : 'Записаться в лист ожидания ↓'}</button>
+                            <button type="button" onclick="scrollToSection('landing-feedback-form')" class="px-5 py-3 min-h-[44px] rounded-xl bg-tint text-primary font-semibold text-sm hover:bg-[#dfeeec] transition">${isMvp ? 'Оставить фидбек по MVP ↓' : 'Записаться в лист ожидания ↓'}</button>
                         </div>
                     </div>
                 </section>
@@ -1743,18 +1830,18 @@
         function renderTalesSubnav(activePath) {
             const btn = (path, label) => {
                 const isActive = activePath === path;
-                return `<button onclick="navigateTo('${path}')" class="px-3.5 py-2 rounded-full text-xs font-semibold transition whitespace-nowrap ${isActive ? 'bg-teal-deep text-white shadow-xs' : 'bg-white border border-gold-soft text-[#1E2928] hover:bg-tint'}">${label}</button>`;
+                return `<button type="button" onclick="navigateTo('${path}')" class="shrink-0 min-h-[40px] px-3.5 py-2 rounded-full text-xs font-semibold transition whitespace-nowrap ${isActive ? 'bg-teal-deep text-white shadow-xs' : 'bg-white border border-gold-soft text-[#1E2928] hover:bg-tint'}">${label}</button>`;
             };
             return `
                 <div class="bg-white/90 border-b border-gold-soft py-3">
-                    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex flex-wrap items-center gap-2">
+                    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-nowrap md:flex-wrap items-center justify-between gap-2 overflow-x-auto md:overflow-visible no-scrollbar">
+                        <div class="flex flex-nowrap md:flex-wrap items-center gap-2 shrink-0">
                             ${btn('/project/magic-of-calm', '🐼 О Бережных сказках')}
                             ${btn('/sample-tale', '📚 Библиотека примеров')}
                             ${btn('/gift', '🎁 Книга в подарок')}
                             ${btn('/tariffs', '💎 Тарифы')}
                         </div>
-                        <a href="https://magic-of-calm.ai.studio/" onclick="trackMvpOutboundClick('magic-of-calm', 'tales-subnav')" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-teal-deep text-white text-xs font-bold transition whitespace-nowrap">Создать сказку ↗</a>
+                        <a href="https://magic-of-calm.ai.studio/" onclick="trackMvpOutboundClick('magic-of-calm', 'tales-subnav')" target="_blank" rel="noopener noreferrer" class="shrink-0 min-h-[40px] inline-flex items-center px-4 py-2 rounded-full bg-teal-deep text-white text-xs font-bold transition whitespace-nowrap">Создать сказку ↗</a>
                     </div>
                 </div>
             `;
@@ -1841,9 +1928,9 @@
                         ${Object.values(TALES_TOPICS).map(t => `
                             <div class="bg-white rounded-3xl border border-gold-soft p-6 sm:p-7 flex flex-col justify-between space-y-5">
                                 <div class="space-y-3">
-                                    <div class="flex items-center justify-between gap-2">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
                                         <span class="px-3 py-1 rounded-full bg-tint text-teal-deep text-xs font-bold">${t.emoji} ${t.badge}</span>
-                                        <button onclick="navigateTo('/${t.slug}')" class="text-xs font-semibold text-teal-deep hover:underline">Открыть тему →</button>
+                                        <button type="button" onclick="navigateTo('/${t.slug}')" class="py-1 text-xs font-semibold text-teal-deep hover:underline">Открыть тему →</button>
                                     </div>
                                     <h2 class="text-lg sm:text-xl font-extrabold text-[#1E2928]">${t.taleTitle}</h2>
                                     <p class="text-xs sm:text-sm text-[#1E2928]/85 leading-relaxed whitespace-pre-line line-clamp-6">${t.taleText}</p>
@@ -1852,8 +1939,8 @@
                                     </div>
                                 </div>
                                 <div class="flex flex-wrap items-center gap-2 pt-2">
-                                    <button onclick="navigateTo('/${t.slug}')" class="px-4 py-2.5 rounded-xl bg-tint text-teal-deep font-bold text-xs hover:bg-[#dfeeec] transition">Читать целиком</button>
-                                    ${t.pdfUrl ? `<a href="${t.pdfUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl border border-gold-soft text-[#1E2928] font-semibold text-xs hover:bg-parchment transition">📄 Скачать PDF</a>` : ''}
+                                    <button type="button" onclick="navigateTo('/${t.slug}')" class="px-4 py-2.5 min-h-[42px] rounded-xl bg-tint text-teal-deep font-bold text-xs hover:bg-[#dfeeec] transition">Читать целиком</button>
+                                    ${t.pdfUrl ? `<a href="${t.pdfUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 min-h-[42px] inline-flex items-center rounded-xl border border-gold-soft text-[#1E2928] font-semibold text-xs hover:bg-parchment transition">📄 Скачать PDF</a>` : ''}
                                 </div>
                             </div>
                         `).join('')}
@@ -2289,10 +2376,10 @@
         window.setBlogFilter = function(filter) {
             currentBlogFilter = filter;
             document.querySelectorAll('.bfilter-btn').forEach(btn => {
-                btn.className = 'bfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#F7FAFA] border border-[#CBE0DE] text-[#1E2928] hover:bg-tint transition';
+                btn.className = 'bfilter-btn shrink-0 min-h-[40px] whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#F7FAFA] border border-[#CBE0DE] text-[#1E2928] hover:bg-tint transition';
             });
             const active = document.getElementById('bfilter-' + filter);
-            if (active) active.className = 'bfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-primary text-white transition';
+            if (active) active.className = 'bfilter-btn shrink-0 min-h-[40px] whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold bg-primary text-white transition';
             renderFullBlog();
         };
 
@@ -2308,9 +2395,9 @@
             recordAnalyticsEvent('view_article', proj.id, `Видео (${post.id})`);
 
             box.innerHTML = `
-                <button onclick="closeGlobalModal()" class="absolute top-4 right-4 w-8 h-8 rounded-xl text-[#5A6E6C] hover:text-[#1E2928] hover:bg-[#F7FAFA] flex items-center justify-center"><i data-lucide="x" class="w-5 h-5"></i></button>
-                <div class="flex items-center gap-2 text-xs text-[#5A6E6C] mb-2"><span class="px-2.5 py-0.5 rounded-full bg-[#1E2928] text-white font-semibold">🎬 ${escapeHtml(post.type)}</span><span>• ${escapeHtml(post.date)}</span></div>
-                <h3 class="text-lg sm:text-xl font-extrabold text-[#1E2928] leading-snug mb-3">${escapeHtml(post.title)}</h3>
+                <button type="button" onclick="closeGlobalModal()" aria-label="Закрыть" class="absolute top-3 right-3 w-11 h-11 rounded-xl text-[#5A6E6C] hover:text-[#1E2928] hover:bg-[#F7FAFA] flex items-center justify-center transition"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <div class="flex flex-wrap items-center gap-2 text-xs text-[#5A6E6C] mb-2 pr-12"><span class="px-2.5 py-0.5 rounded-full bg-[#1E2928] text-white font-semibold">🎬 ${escapeHtml(post.type)}</span><span>• ${escapeHtml(post.date)}</span></div>
+                <h3 class="text-lg sm:text-xl font-extrabold text-[#1E2928] leading-snug mb-3 pr-10">${escapeHtml(post.title)}</h3>
                 <p class="text-xs sm:text-sm text-[#5A6E6C] leading-relaxed mb-4">${escapeHtml(post.summary)}</p>
                 <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="block rounded-2xl bg-[#1E2928] text-white p-6 mb-4 hover:opacity-95 transition text-center group">
                     <div class="w-12 h-12 rounded-full bg-white/15 flex items-center justify-center mx-auto mb-2.5"><i data-lucide="play" class="w-6 h-6 text-white"></i></div>
@@ -2320,6 +2407,7 @@
             `;
             overlay.classList.remove('hidden');
             overlay.classList.add('flex');
+            document.body.classList.add('modal-open-lock');
             if (window.lucide) window.lucide.createIcons();
         };
 
@@ -2328,9 +2416,9 @@
             const box = document.getElementById('modal-box');
             currentVideoModalPostId = null;
             box.innerHTML = `
-                <button onclick="closeGlobalModal()" class="absolute top-4 right-4 w-8 h-8 rounded-xl text-[#5A6E6C] hover:text-[#1E2928] hover:bg-[#F7FAFA] flex items-center justify-center"><i data-lucide="x" class="w-5 h-5"></i></button>
-                <div class="text-xs font-bold uppercase tracking-wider text-primary mb-1">Прямая связь с лабораторией</div>
-                <h3 class="text-xl font-extrabold text-[#1E2928] mb-2">Предложить идею нового AI-инструмента</h3>
+                <button type="button" onclick="closeGlobalModal()" aria-label="Закрыть" class="absolute top-3 right-3 w-11 h-11 rounded-xl text-[#5A6E6C] hover:text-[#1E2928] hover:bg-[#F7FAFA] flex items-center justify-center transition"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <div class="text-xs font-bold uppercase tracking-wider text-primary mb-1 pr-12">Прямая связь с лабораторией</div>
+                <h3 class="text-xl font-extrabold text-[#1E2928] mb-2 pr-10">Предложить идею нового AI-инструмента</h3>
                 <p class="text-xs sm:text-sm text-[#5A6E6C] mb-5">Расскажите, какой задачи не хватает вам или вашей семье — я читаю каждое сообщение лично.</p>
                 <form onsubmit="submitQuickIdeaForm(event)" class="space-y-3.5">
                     <div>
@@ -2341,12 +2429,13 @@
                         <textarea id="quick-idea-text" rows="3" required oninput="document.getElementById('quick-idea-error')?.classList.add('hidden')" placeholder="Опишите идею или задачу..." class="w-full px-4 py-3 rounded-xl border border-[#CBE0DE] text-sm focus:outline-none focus:border-[#2E6F6B]"></textarea>
                         <p id="quick-idea-error" class="hidden text-xs font-medium text-red-600 mt-1.5"></p>
                     </div>
-                    <button id="quick-idea-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-primary text-white font-semibold text-sm transition">Отправить идею</button>
+                    <button id="quick-idea-submit-btn" type="submit" class="w-full py-3 min-h-[44px] rounded-xl bg-primary text-white font-semibold text-sm transition">Отправить идею</button>
                     <div id="quick-idea-status" class="hidden text-xs font-semibold text-primary text-center">✓ Спасибо! Идея отправлена в лабораторию.</div>
                 </form>
             `;
             overlay.classList.remove('hidden');
             overlay.classList.add('flex');
+            document.body.classList.add('modal-open-lock');
             if (window.lucide) window.lucide.createIcons();
         };
 
@@ -2401,8 +2490,11 @@
 
         window.closeGlobalModal = function() {
             const overlay = document.getElementById('modal-overlay');
-            overlay.classList.add('hidden');
-            overlay.classList.remove('flex');
+            if (overlay) {
+                overlay.classList.add('hidden');
+                overlay.classList.remove('flex');
+            }
+            document.body.classList.remove('modal-open-lock');
             currentVideoModalPostId = null;
         };
 
@@ -2707,11 +2799,13 @@
             const gate = document.getElementById('admin-auth-gate');
             const body = document.getElementById('admin-protected-body');
             const simBtn = document.getElementById('admin-header-simulate-btn');
+            const sitemapBtn = document.getElementById('admin-header-sitemap-btn');
             if (!gate || !body) return;
             if (isOwnerSessionClaimed) {
                 gate.classList.add('hidden');
                 body.classList.remove('hidden');
                 if (simBtn) simBtn.classList.remove('hidden');
+                if (sitemapBtn) sitemapBtn.classList.remove('hidden');
                 const toggle = document.getElementById('hq-ignore-own-toggle');
                 if (toggle) toggle.checked = ignoreOwnerTraffic;
                 window.toggleIgnoreOwnVisits(ignoreOwnerTraffic);
@@ -2719,6 +2813,7 @@
                 gate.classList.remove('hidden');
                 body.classList.add('hidden');
                 if (simBtn) simBtn.classList.add('hidden');
+                if (sitemapBtn) sitemapBtn.classList.add('hidden');
             }
         }
 
@@ -2854,10 +2949,10 @@
             const baseV = Math.max(1, viewsCount);
             const targetActions = upvotes.length + mvpClicksCount;
             document.getElementById('hq-funnel-steps').innerHTML = `
-                <div class="flex justify-between gap-3"><span>Шаг 1. Все просмотры страниц гостями</span><strong class="shrink-0">${viewsCount} (100%)</strong></div>
-                <div class="flex justify-between gap-3"><span>Шаг 2. Переходы на лендинги продуктов</span><strong class="shrink-0">${projectViewsCount} (${((projectViewsCount / baseV) * 100).toFixed(1)}%)</strong></div>
-                <div class="flex justify-between gap-3"><span>Шаг 3. Целевые действия: 🔥 +1 (${upvotes.length}) + клики в MVP (${mvpClicksCount})</span><strong class="shrink-0">${targetActions} (${((targetActions / baseV) * 100).toFixed(1)}%)</strong></div>
-                <div class="flex justify-between gap-3"><span>Шаг 4. Оставленные контакты</span><strong class="shrink-0">${signups.length} (${((signups.length / baseV) * 100).toFixed(1)}%)</strong></div>
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-3 py-1.5 border-b border-[#F0F5F5]"><span>Шаг 1. Все просмотры страниц гостями</span><strong class="shrink-0 text-primary sm:text-[#1E2928]">${viewsCount} (100%)</strong></div>
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-3 py-1.5 border-b border-[#F0F5F5]"><span>Шаг 2. Переходы на лендинги продуктов</span><strong class="shrink-0 text-primary sm:text-[#1E2928]">${projectViewsCount} (${((projectViewsCount / baseV) * 100).toFixed(1)}%)</strong></div>
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-3 py-1.5 border-b border-[#F0F5F5]"><span>Шаг 3. Целевые действия: 🔥 +1 (${upvotes.length}) + клики в MVP (${mvpClicksCount})</span><strong class="shrink-0 text-primary sm:text-[#1E2928]">${targetActions} (${((targetActions / baseV) * 100).toFixed(1)}%)</strong></div>
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-3 py-1.5"><span>Шаг 4. Оставленные контакты</span><strong class="shrink-0 text-primary sm:text-[#1E2928]">${signups.length} (${((signups.length / baseV) * 100).toFixed(1)}%)</strong></div>
             `;
 
             const dayCounts = {};
@@ -2894,7 +2989,7 @@
                             </div>
                             <div class="text-xs text-[#5A6E6C] break-words">${escapeHtml(l.sourceCta || '')}${l.comment ? ' • «' + escapeHtml(l.comment) + '»' : ''}</div>
                         </div>
-                        <select onchange="updateLeadStatus(${idx}, this.value, this)" class="px-2.5 py-1.5 rounded-lg border border-[#CBE0DE] text-xs bg-[#F7FAFA] shrink-0">
+                        <select onchange="updateLeadStatus(${idx}, this.value, this)" class="w-full sm:w-auto px-2.5 py-2 min-h-[40px] rounded-lg border border-[#CBE0DE] text-xs bg-[#F7FAFA] shrink-0">
                             ${LEAD_STATUS_OPTIONS.map(o => `<option value="${escapeHtml(o.value)}" ${(l.status || 'new') === o.value ? 'selected' : ''}>${escapeHtml(o.label)}</option>`).join('')}
                         </select>
                     </div>
@@ -3435,6 +3530,7 @@
         };
 
         window.downloadFreshSitemapXml = function() {
+            if (!isOwnerSessionClaimed) return;
             const today = getMoscowDateKey();
             const urls = [
                 { loc: 'https://lovecodeplay.ru/', freq: 'weekly', prio: '1.0' },
@@ -3570,7 +3666,10 @@
             const params = new URLSearchParams(window.location.search);
             const redirectedPath = params.get('p');
             if (redirectedPath) {
-                try { window.history.replaceState(null, '', '/'); } catch (e) {}
+                params.delete('p');
+                const cleanQuery = params.toString();
+                const cleanBase = (window.location.pathname || '/') + (cleanQuery ? '?' + cleanQuery : '');
+                try { window.history.replaceState(null, '', cleanBase); } catch (e) {}
                 window.navigateTo(redirectedPath, { replaceHash: true });
                 return;
             }
