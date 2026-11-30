@@ -85,17 +85,17 @@
 
     <!-- ШАПКА САЙТА -->
     <header id="public-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E6EFEF]">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-            <a href="#/" onclick="navigateTo('/'); return false;" class="flex items-center gap-2.5 shrink-0 whitespace-nowrap group">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+            <a href="#/" onclick="navigateTo('/'); return false;" class="flex items-center gap-2 sm:gap-2.5 shrink-0 whitespace-nowrap group">
                 <div class="w-9 h-9 rounded-xl bg-primary text-white flex items-center justify-center font-extrabold text-base shadow-xs shrink-0">L</div>
                 <span class="font-extrabold text-base sm:text-lg tracking-tight text-[#1E2928] whitespace-nowrap">LoveCodePlay</span>
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-tint text-primary border border-tint whitespace-nowrap shrink-0">AI Lab</span>
+                <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-tint text-primary border border-tint whitespace-nowrap shrink-0">AI Lab</span>
             </a>
 
-            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-[#5A6E6C]">
+            <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-[#5A6E6C]">
                 <a href="#/" onclick="navigateTo('/'); return false;" class="hover:text-[#2E6F6B] transition whitespace-nowrap">Витрина (<span class="js-total-projects">11</span>)</a>
-                <div class="relative group py-2">
-                    <button class="flex items-center gap-1 hover:text-[#2E6F6B] transition whitespace-nowrap">
+                <div class="relative group py-2" id="projects-dropdown-wrap">
+                    <button type="button" onclick="toggleHeaderDropdown(event)" class="flex items-center gap-1 hover:text-[#2E6F6B] transition whitespace-nowrap">
                         <span>Лендинги продуктов</span>
                         <i data-lucide="chevron-down" class="w-4 h-4"></i>
                     </button>
@@ -106,16 +106,16 @@
             </nav>
 
             <div class="flex items-center gap-2 shrink-0">
-                <button onclick="openQuickFeedbackModal()" class="px-3.5 py-2 rounded-xl bg-tint text-primary border border-tint text-xs sm:text-sm font-semibold hover:bg-[#dfeeec] transition whitespace-nowrap">
+                <button onclick="openQuickFeedbackModal()" class="px-3 sm:px-3.5 py-2 rounded-xl bg-tint text-primary border border-tint text-xs sm:text-sm font-semibold hover:bg-[#dfeeec] transition whitespace-nowrap">
                     Предложить идею
                 </button>
-                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl border border-[#E6EFEF] text-[#1E2928] hover:bg-[#F7FAFA]" aria-label="Меню">
+                <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl border border-[#E6EFEF] text-[#1E2928] hover:bg-[#F7FAFA]" aria-label="Меню">
                     <i data-lucide="menu" class="w-5 h-5"></i>
                 </button>
             </div>
         </div>
 
-        <div id="mobile-nav" class="hidden md:hidden border-t border-[#E6EFEF] bg-white px-4 py-4 space-y-3">
+        <div id="mobile-nav" class="hidden lg:hidden border-t border-[#E6EFEF] bg-white px-4 py-4 space-y-2.5">
             <a href="#/" onclick="navigateTo('/'); toggleMobileMenu(); return false;" class="block py-2 text-sm font-semibold text-[#1E2928]">Главная витрина (<span class="js-total-projects">11</span> проектов)</a>
             <a href="#/project/magic-of-calm" onclick="navigateTo('/project/magic-of-calm'); toggleMobileMenu(); return false;" class="block py-2 text-sm font-semibold text-[#2E6F6B]">🐼 Бережные сказки</a>
             <a href="#/sample-tale" onclick="navigateTo('/sample-tale'); toggleMobileMenu(); return false;" class="block py-2 text-sm font-semibold text-[#1E2928]">📚 Библиотека примеров сказок</a>
@@ -234,7 +234,7 @@
                         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tint text-primary text-xs font-semibold mb-3">
                             <span>Синхронизировано с каналом «Мама-продакт | LoveCodePlay»</span>
                         </div>
-                        <h1 class="text-2xl sm:text-4xl font-extrabold text-[#1E2928] mb-3">Авторский блог и видеоразборы</h1>
+                        <h1 class="text-2xl sm:text-4xl font-extrabold text-[#1E2928] tracking-tight mb-3">Авторский блог и видеоразборы</h1>
                         <p class="text-sm sm:text-base text-[#5A6E6C] max-w-2xl leading-relaxed">
                             Каждая статья открывается на собственной странице со шпаргалкой, ссылкой на оригинал в Дзене и прямым доступом к приложениям, а видео и ролики открываются в модальном окне.
                         </p>
@@ -295,9 +295,12 @@
                     <div class="hq-caption">LOVECODEPLAY • INTERNAL VALIDATION HQ</div>
                     <h1 class="text-xl font-bold text-[#1E2928] mt-0.5">/admin — Воронки, реальные сигналы, сценарии писем и визуальный редактор</h1>
                 </div>
-                <div class="flex items-center gap-2.5">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button onclick="downloadFreshSitemapXml()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-tint text-primary border border-[#CBE0DE] hover:bg-[#dfeeec] transition">
+                        🗺️ Скачать sitemap.xml
+                    </button>
                     <button onclick="triggerSimulatedLead()" class="text-xs font-medium text-[#5A6E6C] hover:text-[#1E2928] underline">
-                        + Симулировать визит гостя
+                        + Симулировать визит
                     </button>
                     <button onclick="navigateTo('/')" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-[#CBE0DE] bg-white text-[#1E2928] hover:bg-[#EBF3F2] transition">
                         ← На публичный сайт
@@ -453,13 +456,18 @@
                     </div>
                 </section>
 
-                <!-- 5. ВИЗУАЛЬНЫЙ РЕДАКТОР БЕЗ КОДА -->
+                <!-- 5. ВИЗУАЛЬНЫЙ РЕДАКТОР БЕЗ КОДА И SEO SITEMAP -->
                 <section class="space-y-3 pb-16">
-                    <div class="hq-caption">5. ВИЗУАЛЬНЫЙ РЕДАКТОР: ДОБАВИТЬ СТАТЬЮ, ВИДЕО ИЛИ ПОДСТРАНИЦУ (БЕЗ КОДА)</div>
+                    <div class="hq-caption">5. ВИЗУАЛЬНЫЙ РЕДАКТОР: ДОБАВИТЬ СТАТЬЮ, ВИДЕО ИЛИ ПОДСТРАНИЦУ + SITEMAP.XML</div>
                     <div class="bg-white rounded-2xl border border-[#DCE5E4] p-6 space-y-6">
-                        <div class="flex flex-wrap gap-2 pb-4 border-b border-[#E8EFEF]">
-                            <button type="button" id="cms-tab-post" onclick="switchVisualCmsMode('post')" class="px-4 py-2 rounded-xl bg-primary text-white text-xs font-semibold transition">📄 Новая статья или Видео</button>
-                            <button type="button" id="cms-tab-landing" onclick="switchVisualCmsMode('landing')" class="px-4 py-2 rounded-xl bg-[#F7FAFA] text-[#1E2928] border border-[#CBE0DE] text-xs font-semibold transition">🚀 Новый лендинг продукта</button>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#E8EFEF]">
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" id="cms-tab-post" onclick="switchVisualCmsMode('post')" class="px-4 py-2 rounded-xl bg-primary text-white text-xs font-semibold transition">📄 Новая статья или Видео</button>
+                                <button type="button" id="cms-tab-landing" onclick="switchVisualCmsMode('landing')" class="px-4 py-2 rounded-xl bg-[#F7FAFA] text-[#1E2928] border border-[#CBE0DE] text-xs font-semibold transition">🚀 Новый лендинг продукта</button>
+                            </div>
+                            <button type="button" onclick="downloadFreshSitemapXml()" class="px-4 py-2 rounded-xl bg-tint text-primary border border-[#CBE0DE] hover:bg-[#dfeeec] text-xs font-semibold transition">
+                                🗺️ Скачать свежий sitemap.xml
+                            </button>
                         </div>
 
                         <form id="visual-form-post" onsubmit="publishVisualPost(event)" class="space-y-4">
@@ -486,7 +494,7 @@
                                 <textarea id="vp-summary" rows="2" required placeholder="О чём этот материал в 1–2 предложениях..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#CBE0DE] text-sm"></textarea>
                             </div>
                             <div>
-                                <label class="hq-caption block mb-1.5">КАРТИНКА (ЗАГРУЗИТЬ ФАЙЛ ИЛИ ССЫЛКУ)</label>
+                                <label class="hq-caption block mb-1.5">ОБЛОЖКА (ЗАГРУЗИТЬ ФАЙЛ ИЛИ ССЫЛКУ)</label>
                                 <div class="flex flex-col sm:flex-row gap-2.5 items-start sm:items-center">
                                     <label class="px-4 py-2.5 rounded-xl bg-[#F7FAFA] border border-[#CBE0DE] text-xs font-semibold text-[#1E2928] hover:bg-tint cursor-pointer shrink-0 transition">
                                         <span>📷 Выбрать файл...</span>
@@ -497,7 +505,7 @@
                                 <div id="vp-image-preview" class="hidden mt-3"></div>
                             </div>
                             <div>
-                                <label class="hq-caption block mb-1.5">ПОЛНЫЙ ТЕКСТ СТАТЬИ (## ДЛЯ ПОДЗАГОЛОВКОВ)</label>
+                                <label class="hq-caption block mb-1.5">ПОЛНЫЙ ТЕКСТ СТАТЬИ (## ДЛЯ ПОДЗАГОЛОВКОВ, ![ПОДПИСЬ](ССЫЛКА) ДЛЯ КАРТИНОК)</label>
                                 <textarea id="vp-body" rows="6" placeholder="Разделяйте абзацы пустой строкой..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#CBE0DE] text-sm leading-relaxed"></textarea>
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1186,6 +1194,18 @@
             }
         });
 
+        window.toggleHeaderDropdown = function(e) {
+            if (e) e.stopPropagation();
+            const dd = document.getElementById('header-projects-dropdown');
+            if (dd) dd.classList.toggle('hidden');
+        };
+
+        document.addEventListener('click', (e) => {
+            const wrap = document.getElementById('projects-dropdown-wrap');
+            const dd = document.getElementById('header-projects-dropdown');
+            if (wrap && dd && !wrap.contains(e.target)) dd.classList.add('hidden');
+        });
+
         // 4. РОУТЕР И НАВИГАЦИЯ (С ПОДДЕРЖКОЙ КНОПКИ «НАЗАД» И СТАРЫХ URL)
         function normalizeIncomingRoute(rawRoute) {
             let clean = (rawRoute || '/').trim();
@@ -1219,6 +1239,7 @@
             views.forEach(id => document.getElementById(id)?.classList.add('hidden'));
             const pubHeader = document.getElementById('public-header');
             if (pubHeader) pubHeader.classList.remove('hidden');
+            document.getElementById('header-projects-dropdown')?.classList.add('hidden');
 
             const topicSlug = route.replace(/^\//, '');
 
@@ -1354,7 +1375,7 @@
             renderHomeCatalog();
         };
 
-        // 6. МИГРИРОВАННЫЕ СТРАНИЦЫ «БЕРЕЖНЫХ СКАЗОК»
+        // 6. МИГРИРОВАННЫЕ СТРАНИЦЫ «БЕРЕЖНЫХ СКАЗОК» (ЕДИНЫЙ H1 INTER)
         function renderThematicTopicsGrid(excludeSlug = '') {
             return `
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -1404,14 +1425,14 @@
                     <section class="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-10">
                         <div class="text-center max-w-2xl mx-auto">
                             <span class="inline-block px-3 py-1 rounded-full bg-tint text-teal-deep text-xs font-bold mb-3">Тарифы «Бережных сказок»</span>
-                            <h1 class="font-stillwater text-4xl sm:text-5xl font-bold text-[#2A2520] mb-4">Выберите свой формат «Бережных сказок»</h1>
+                            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#1E2928] leading-[1.15] mb-4">Выберите свой формат «Бережных сказок»</h1>
                             <p class="text-sm sm:text-base text-[#4A433C]">Первые <strong>3 персональные сказки всегда остаются бесплатными</strong>, чтобы вы сами убедились, как работает бережный ритуал.</p>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div class="bg-white rounded-3xl border border-gold-soft p-7 flex flex-col justify-between">
                                 <div>
                                     <div class="text-xs font-bold uppercase tracking-wider text-teal-deep mb-1">Пакет из 10 уникальных сказок</div>
-                                    <h2 class="font-stillwater text-3xl font-bold text-[#2A2520] mb-2">Прогулка по лесу</h2>
+                                    <h2 class="text-2xl font-extrabold text-[#1E2928] mb-2">Прогулка по лесу</h2>
                                     <div class="text-3xl font-extrabold text-teal-deep mb-4">490 ₽</div>
                                     <p class="text-sm text-[#4A433C] leading-relaxed mb-6">Идеально, чтобы помочь ребёнку прожить конкретный этап: первый день в саду, поход к стоматологу, страх темноты или кризис капризов.</p>
                                 </div>
@@ -1420,7 +1441,7 @@
                             <div class="bg-white rounded-3xl border-2 border-[#008080] p-7 flex flex-col justify-between shadow-sm">
                                 <div>
                                     <div class="text-xs font-bold uppercase tracking-wider text-teal-deep mb-1">Безлимитный доступ</div>
-                                    <h2 class="font-stillwater text-3xl font-bold text-[#2A2520] mb-2">Жизнь в роще</h2>
+                                    <h2 class="text-2xl font-extrabold text-[#1E2928] mb-2">Жизнь в роще</h2>
                                     <div class="text-3xl font-extrabold text-teal-deep mb-4">990 ₽</div>
                                     <p class="text-sm text-[#4A433C] leading-relaxed mb-6">Для тех, кому нужен надёжный ежедневный островок спокойствия перед сном каждый вечер. Сказки от всех тревог без ограничений.</p>
                                 </div>
@@ -1428,7 +1449,7 @@
                             </div>
                         </div>
                         <div class="bg-white rounded-3xl border border-gold-soft p-6 sm:p-8 space-y-4">
-                            <h3 class="font-stillwater text-2xl font-bold text-[#2A2520]">Как безопасно оплатить через Telegram Tribute</h3>
+                            <h3 class="text-xl font-extrabold text-[#1E2928]">Как безопасно оплатить через Telegram Tribute</h3>
                             <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm text-[#4A433C]">
                                 <div><strong class="text-teal-deep block mb-1">01. Нажмите кнопку покупки</strong>Вы перейдёте в официальный сервис Telegram Tribute для цифровых товаров.</div>
                                 <div><strong class="text-teal-deep block mb-1">02. Удобная оплата</strong>Поддерживаются банковские карты, СБП и оплата из-за рубежа.</div>
@@ -1444,7 +1465,7 @@
                     <section class="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-10">
                         <div class="bg-white rounded-3xl border border-gold-soft p-7 sm:p-10 text-center space-y-5">
                             <span class="inline-block px-3 py-1 rounded-full bg-tint text-teal-deep text-xs font-bold">🎁 Именной подарок со смыслом</span>
-                            <h1 class="font-stillwater text-4xl sm:text-5xl font-bold text-[#2A2520]">Персональная иллюстрированная книга-сказка в подарок ребёнку</h1>
+                            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#1E2928] leading-[1.15]">Персональная иллюстрированная книга-сказка в подарок ребёнку</h1>
                             <p class="text-sm sm:text-base text-[#4A433C] max-w-2xl mx-auto leading-relaxed">Подарите не очередной пластиковый конструктор, а волшебную терапевтическую PDF-книгу, созданную индивидуально под вашего ребёнка — с его именем, возрастом, любимыми игрушками и иллюстрациями.</p>
                             <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
                                 <a href="https://t.me/tribute/app?startapp=ptL2" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-teal-deep text-white font-bold text-sm transition">Заказать персональную книгу за 2 088 ₽ ↗</a>
@@ -1458,7 +1479,7 @@
                         </div>
                         <div class="bg-white rounded-3xl border border-gold-soft p-6 sm:p-8 space-y-4">
                             <div class="text-xs font-bold uppercase tracking-wider text-teal-deep">Пример сказки-подарка</div>
-                            <h2 class="font-stillwater text-3xl font-bold text-[#2A2520]">✨ Полина и Звёздный Единорог</h2>
+                            <h2 class="text-2xl font-extrabold text-[#1E2928]">✨ Полина и Звёздный Единорог</h2>
                             <p class="text-sm text-[#2A2520] leading-relaxed whitespace-pre-line">Привет, Полина. Это я, панда Тихая Вода. Когда внутри становится тихо и ты молчишь, это не значит, что магия исчезла — она затаилась и готовится проявиться, как первый лучик солнца.\n\nНа тихой поляне стоит мольберт из чистого лунного света. Пять лет — это пять волшебных звёзд в твоей палитре. От плавных движений твоей руки появляется твой личный Звёздный Единорог. Он понимает твой язык тишины и дарит светящуюся искорку в твои пальчики, которыми ты держишь карандаш.</p>
                             <div class="p-4 rounded-2xl bg-[#FCFAF6] border border-gold-soft text-xs text-[#4A433C]">
                                 <strong>📖 Подсказка для мамы:</strong> Когда Полина замыкается, предложите порисовать вместе в тишине.<br>
@@ -1474,12 +1495,12 @@
                     <section class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-10">
                         <div class="text-center max-w-2xl mx-auto">
                             <span class="inline-block px-3 py-1 rounded-full bg-tint text-teal-deep text-xs font-bold mb-3">📚 Библиотека примеров</span>
-                            <h1 class="font-stillwater text-4xl sm:text-5xl font-bold text-[#2A2520] mb-4">Библиотека «Бережных сказок»: как работает магия слов</h1>
+                            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#1E2928] leading-[1.15] mb-4">Библиотека «Бережных сказок»: как работает магия слов</h1>
                             <p class="text-sm sm:text-base text-[#4A433C]">Выберите актуальную ситуацию, чтобы прочитать пример терапевтической сказки, разбор детского психолога и подсказку для мамы.</p>
                         </div>
                         ${renderThematicTopicsGrid()}
                         <div class="bg-white rounded-3xl border-2 border-[#008080] p-7 text-center space-y-3">
-                            <h2 class="font-stillwater text-3xl font-bold text-[#2A2520]">Персональная сказка с именем вашего ребёнка работает в 4 раза глубже</h2>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1E2928]">Персональная сказка с именем вашего ребёнка работает в 4 раза глубже</h2>
                             <p class="text-sm text-[#4A433C] max-w-xl mx-auto">Первые 3 сказки в генераторе бесплатны — попробуйте прямо сейчас за 1 минуту.</p>
                             <div class="pt-2"><a href="https://magic-of-calm.ai.studio/" onclick="trackMvpOutboundClick('magic-of-calm', 'sample-tale')" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-teal-deep text-white font-bold text-sm transition">Создать свою сказку бесплатно ↗</a></div>
                         </div>
@@ -1493,7 +1514,7 @@
                     <section class="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-10">
                         <div class="space-y-4">
                             <span class="inline-block px-3 py-1 rounded-full bg-tint text-teal-deep text-xs font-bold">${t.emoji} ${t.badge}</span>
-                            <h1 class="font-stillwater text-4xl sm:text-5xl font-bold text-[#2A2520] leading-tight">${t.title}</h1>
+                            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#1E2928] leading-[1.15]">${t.title}</h1>
                             <p class="text-base sm:text-lg text-[#4A433C] leading-relaxed">${t.lead}</p>
                             <div class="flex flex-wrap items-center gap-3 pt-2">
                                 <a href="https://magic-of-calm.ai.studio/" onclick="trackMvpOutboundClick('magic-of-calm', 'topic-${t.slug}')" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-teal-deep text-white font-bold text-sm transition">${t.ctaBtn} ↗</a>
@@ -1502,7 +1523,7 @@
                         </div>
 
                         <div class="bg-white rounded-3xl border border-gold-soft p-6 sm:p-8 space-y-3">
-                            <h2 class="font-stillwater text-3xl font-bold text-[#2A2520]">${t.whyTitle}</h2>
+                            <h2 class="text-2xl font-extrabold text-[#1E2928]">${t.whyTitle}</h2>
                             ${t.whyParagraphs.map(p => `<p class="text-sm sm:text-base text-[#4A433C] leading-relaxed">${p}</p>`).join('')}
                             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
                                 ${t.cards.map(c => `<div class="p-4 rounded-2xl bg-[#FCFAF6] border border-gold-soft"><div class="text-xs font-extrabold text-teal-deep mb-1">${c.num}. ${c.title}</div><p class="text-xs text-[#4A433C]">${c.desc}</p></div>`).join('')}
@@ -1511,7 +1532,7 @@
 
                         <div class="bg-white rounded-3xl border-2 border-gold-soft p-6 sm:p-8 space-y-4">
                             <div class="text-xs font-bold uppercase tracking-wider text-teal-deep">Пример терапевтической сказки</div>
-                            <h2 class="font-stillwater text-3xl font-bold text-[#2A2520]">${t.taleTitle}</h2>
+                            <h2 class="text-2xl font-extrabold text-[#1E2928]">${t.taleTitle}</h2>
                             <p class="text-sm sm:text-base text-[#2A2520] leading-relaxed whitespace-pre-line">${t.taleText}</p>
                             <div class="p-4 rounded-2xl bg-tint/60 border border-[#CBE0DE] text-xs sm:text-sm text-[#1E2928]">
                                 <strong>🧠 Разбор детского психолога:</strong> ${t.psychologistComment}
@@ -1524,7 +1545,7 @@
 
                         ${t.reviews?.length ? `
                             <div class="space-y-4">
-                                <h3 class="font-stillwater text-3xl font-bold text-[#2A2520]">Отзывы родителей</h3>
+                                <h3 class="text-2xl font-extrabold text-[#1E2928]">Отзывы родителей</h3>
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     ${t.reviews.map(r => `<div class="bg-white rounded-2xl border border-gold-soft p-5"><div class="text-xs font-bold text-teal-deep mb-1.5">${r.author}</div><p class="text-xs sm:text-sm text-[#4A433C] leading-relaxed">${r.text}</p></div>`).join('')}
                                 </div>
@@ -1533,13 +1554,13 @@
 
                         ${t.faqs?.length ? `
                             <div class="bg-white rounded-3xl border border-gold-soft p-6 sm:p-8 space-y-4">
-                                <h3 class="font-stillwater text-3xl font-bold text-[#2A2520]">Частые вопросы родителей</h3>
+                                <h3 class="text-2xl font-extrabold text-[#1E2928]">Частые вопросы родителей</h3>
                                 ${t.faqs.map(f => `<div class="border-b border-[#E6EFEF] last:border-0 pb-3 last:pb-0"><div class="font-bold text-sm text-[#2A2520] mb-1">${f.q}</div><p class="text-xs sm:text-sm text-[#4A433C]">${f.a}</p></div>`).join('')}
                             </div>
                         ` : ''}
 
                         <div class="pt-4 space-y-4">
-                            <h3 class="font-stillwater text-2xl font-bold text-[#2A2520]">Другие темы «Бережных сказок»</h3>
+                            <h3 class="text-xl font-extrabold text-[#1E2928]">Другие темы «Бережных сказок»</h3>
                             ${renderThematicTopicsGrid(t.slug)}
                         </div>
                     </section>
@@ -1583,7 +1604,7 @@
             if (window.lucide) window.lucide.createIcons();
         }
 
-        // 8. ЛЕНДИНГ ПРОЕКТА (`/project/:slug`)
+        // 8. ЛЕНДИНГ ПРОЕКТА (`/project/:slug`) — БЕЗ URL-ПЛАШКИ, ЕДИНЫЙ H1
         function renderProjectLandingPage(slug) {
             const p = PROJECTS_DATA.find(item => item.slug === slug) || PROJECTS_DATA[0];
             const container = document.getElementById('project-landing-container');
@@ -1600,7 +1621,7 @@
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
                             <div class="text-xs font-bold uppercase tracking-wider text-teal-deep mb-1">Мастерская Тихой Воды</div>
-                            <h2 class="font-stillwater text-3xl font-bold text-[#2A2520]">Примеры сказок, подарочные книги и темы</h2>
+                            <h2 class="text-2xl font-extrabold text-[#1E2928]">Примеры сказок, подарочные книги и темы</h2>
                         </div>
                         <div class="flex flex-wrap gap-2">
                             <button onclick="navigateTo('/sample-tale')" class="px-3.5 py-2 rounded-xl bg-teal-deep text-white text-xs font-bold transition">📚 Библиотека примеров (6)</button>
@@ -1647,15 +1668,14 @@
             container.innerHTML = `
                 <section class="${heroBgClass} border-b border-[#E6EFEF] py-10 sm:py-16">
                     <div class="max-w-4xl mx-auto px-4 sm:px-6">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                        <div class="mb-6">
                             <button onclick="navigateTo('/')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-primary hover:underline"><i data-lucide="arrow-left" class="w-4 h-4"></i><span>Все ${PROJECTS_DATA.length} проектов LoveCodePlay</span></button>
-                            <span class="text-xs font-mono text-[#5A6E6C] bg-white px-3 py-1 rounded-lg border border-[#E6EFEF]">lovecodeplay.ru/#/project/${p.slug}</span>
                         </div>
                         <div class="flex flex-wrap items-center gap-2.5 mb-4">
                             <span class="px-3 py-1 rounded-full text-xs font-semibold bg-tint text-primary border border-tint">${p.categoryLabel}</span>
                             <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white border border-[#DCE5E4] text-[#5A6E6C]">${isMvp ? '🟢 Живой MVP запущен' : '🟡 Сбор сигналов и лист ожидания'}</span>
                         </div>
-                        <h1 class="text-3xl sm:text-5xl font-extrabold text-[#1E2928] leading-[1.15] mb-5 ${p.isStillwaterTheme ? 'font-stillwater sm:text-6xl' : ''}">${p.title}</h1>
+                        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#1E2928] leading-[1.15] mb-5">${p.title}</h1>
                         <p class="text-base sm:text-xl text-[#5A6E6C] leading-relaxed mb-8">${p.tagline}</p>
                         ${p.imageUrl ? `<div class="mb-8 rounded-3xl overflow-hidden border border-[#CBE0DE] bg-white shadow-xs"><img src="${p.imageUrl}" alt="${p.title}" class="w-full max-h-96 object-cover"></div>` : ''}
                         <div class="flex flex-wrap items-center gap-3">
@@ -1739,17 +1759,33 @@
             if (window.lucide) window.lucide.createIcons();
         }
 
-        // 9. СТАТЬИ БЛОГА И ВИДЕО-ПОПАПЫ
+        // 9. СТАТЬИ БЛОГА (С ПОДДЕРЖКОЙ КАРТИНОК И РЕДАКТОРОМ ТОЛЬКО ДЛЯ АДМИНА)
+        function renderMarkdownBlocks(rawText) {
+            return rawText.split(/\n\s*\n/).map(block => {
+                const trimmed = block.trim();
+                if (!trimmed) return '';
+                if (trimmed.startsWith('## ')) {
+                    return `<h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2928] mt-8 mb-3">${trimmed.replace(/^##\s+/, '')}</h2>`;
+                }
+                const imgMatch = trimmed.match(/^!\[(.*?)\]\((.*?)\)$/);
+                if (imgMatch) {
+                    const alt = imgMatch[1] || 'Иллюстрация к статье';
+                    const src = imgMatch[2].trim();
+                    return `<figure class="my-6"><img src="${src}" alt="${alt}" class="w-full rounded-2xl border border-[#CBE0DE] shadow-xs object-cover max-h-[520px]">${alt && alt !== 'Иллюстрация' ? `<figcaption class="text-xs text-[#5A6E6C] text-center mt-2">${alt}</figcaption>` : ''}</figure>`;
+                }
+                return `<p class="text-base sm:text-lg text-[#1E2928]/90 leading-relaxed mb-5 whitespace-pre-line">${trimmed}</p>`;
+            }).join('');
+        }
+
         function buildStructuredArticleSections(post) {
             if (customArticleBodies[post.id]) {
-                return customArticleBodies[post.id].split(/\n\s*\n/).map(block => {
-                    const trimmed = block.trim();
-                    if (trimmed.startsWith('## ')) return `<h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2928] mt-8 mb-3">${trimmed.replace(/^##\s+/, '')}</h2>`;
-                    return `<p class="text-base sm:text-lg text-[#1E2928]/90 leading-relaxed mb-5 whitespace-pre-line">${trimmed}</p>`;
-                }).join('');
+                return renderMarkdownBlocks(customArticleBodies[post.id]);
             }
             if (post.sections && post.sections.length > 0) {
-                return post.sections.map(sec => `<h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2928] mt-8 mb-3">${sec.h2}</h2><p class="text-base sm:text-lg text-[#1E2928]/90 leading-relaxed mb-5 whitespace-pre-line">${sec.p}</p>`).join('');
+                return post.sections.map(sec => {
+                    const h2 = sec.h2 ? `<h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2928] mt-8 mb-3">${sec.h2}</h2>` : '';
+                    return h2 + renderMarkdownBlocks(sec.p || '');
+                }).join('');
             }
             return `
                 <div class="p-6 sm:p-8 rounded-3xl bg-[#F7FAFA] border border-[#CBE0DE] my-6 space-y-4">
@@ -1818,14 +1854,39 @@
             const bodyHtml = buildStructuredArticleSections(post);
             const cheatSheetText = post.cheatSheet || `Главная мысль: Бережная среда и понятные микро-шаги работают лучше крика и давления. Попробуйте инструмент «${proj.shortTitle}» ниже.`;
 
-            container.innerHTML = `
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-6 pb-4 border-b border-[#E6EFEF]">
-                    <div class="flex items-center gap-3">
-                        <button onclick="navigateTo('/blog')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-primary hover:underline"><i data-lucide="arrow-left" class="w-4 h-4"></i><span>Ко всем статьям</span></button>
-                        <span class="text-[#CBE0DE]">•</span>
-                        <button onclick="navigateTo('/project/${proj.slug}')" class="text-xs sm:text-sm text-[#5A6E6C] hover:text-primary transition">К проекту «${proj.shortTitle}»</button>
+            const ownerOnlyEditorHtml = isOwnerSessionClaimed ? `
+                <div class="mt-6 pt-5 border-t border-dashed border-[#CBE0DE]">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-primary bg-tint px-2.5 py-1 rounded-lg">🔒 Режим владельца (гости это не видят)</span>
+                        <button onclick="toggleArticleEditorBox()" class="text-xs font-semibold text-primary hover:underline">✏️ Редактировать / вставить полный текст и картинки</button>
                     </div>
-                    <span class="text-xs font-mono text-[#5A6E6C] bg-[#F7FAFA] px-2.5 py-1 rounded-lg border border-[#E6EFEF]">lovecodeplay.ru/#/blog/${post.id}</span>
+                    <div id="article-editor-box" class="hidden mt-4 p-5 rounded-2xl bg-[#F7FAFA] border border-[#CBE0DE] space-y-3">
+                        <div class="text-xs text-[#4A433C] leading-relaxed">
+                            <strong>Как форматировать:</strong> разделяйте абзацы пустой строкой • подзаголовок начинайте с <code>## Заголовок</code> • картинки вставляются кнопкой ниже.
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <label class="px-3.5 py-2 rounded-xl bg-white border border-[#CBE0DE] text-xs font-semibold text-[#1E2928] hover:bg-tint cursor-pointer transition">
+                                <span>📷 Вставить картинку в текст</span>
+                                <input type="file" accept="image/*" onchange="insertImageIntoArticleEditor(this)" class="hidden">
+                            </label>
+                            <button type="button" onclick="insertSubheadingIntoArticleEditor()" class="px-3.5 py-2 rounded-xl bg-white border border-[#CBE0DE] text-xs font-semibold text-[#1E2928] hover:bg-tint transition">
+                                + Подзаголовок (##)
+                            </button>
+                        </div>
+                        <textarea id="article-custom-textarea" rows="8" class="w-full p-3.5 rounded-xl border border-[#CBE0DE] bg-white text-xs sm:text-sm leading-relaxed" placeholder="Вставьте сюда полный текст статьи из Дзена...">${customArticleBodies[post.id] || ''}</textarea>
+                        <div class="flex items-center gap-3">
+                            <button onclick="saveCustomArticleText('${post.id}')" class="px-5 py-2.5 rounded-xl bg-primary text-white text-xs font-semibold transition">Сохранить изменения</button>
+                            <span id="article-editor-status" class="text-xs font-semibold text-primary hidden">✓ Сохранено в облако!</span>
+                        </div>
+                    </div>
+                </div>
+            ` : '';
+
+            container.innerHTML = `
+                <div class="flex flex-wrap items-center gap-3 mb-6 pb-4 border-b border-[#E6EFEF]">
+                    <button onclick="navigateTo('/blog')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-primary hover:underline"><i data-lucide="arrow-left" class="w-4 h-4"></i><span>Ко всем статьям</span></button>
+                    <span class="text-[#CBE0DE]">•</span>
+                    <button onclick="navigateTo('/project/${proj.slug}')" class="text-xs sm:text-sm text-[#5A6E6C] hover:text-primary transition">К проекту «${proj.shortTitle}»</button>
                 </div>
 
                 <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-[#5A6E6C] mb-4">
@@ -1838,7 +1899,7 @@
                     </a>
                 </div>
 
-                <h1 class="text-2xl sm:text-4xl font-extrabold text-[#1E2928] leading-[1.2] mb-6">${post.title}</h1>
+                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#1E2928] leading-[1.2] mb-6">${post.title}</h1>
 
                 ${post.imageUrl ? `<div class="rounded-3xl overflow-hidden border border-[#CBE0DE] mb-8 bg-[#F7FAFA]"><img src="${post.imageUrl}" alt="${post.title}" class="w-full max-h-96 object-cover"></div>` : ''}
 
@@ -1855,14 +1916,9 @@
                     <a href="${post.url}" target="_blank" rel="noopener noreferrer" class="font-semibold text-primary hover:underline flex items-center gap-1.5">
                         <span>Открыть оригинал и комментарии на Яндекс.Дзене</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                     </a>
-                    <button onclick="toggleArticleEditorBox()" class="text-[#94A8A6] hover:text-[#1E2928] underline">Вставить полный текст статьи</button>
                 </div>
 
-                <div id="article-editor-box" class="hidden mt-4 p-4 rounded-2xl bg-[#F7FAFA] border border-[#CBE0DE] space-y-3">
-                    <div class="text-xs font-semibold text-[#1E2928]">Вставьте полный текст статьи из Дзена (абзацы разделяйте пустой строкой):</div>
-                    <textarea id="article-custom-textarea" rows="6" class="w-full p-3 rounded-xl border border-[#CBE0DE] text-xs" placeholder="Полный текст вашей статьи...">${customArticleBodies[post.id] || ''}</textarea>
-                    <button onclick="saveCustomArticleText('${post.id}')" class="px-4 py-2 rounded-xl bg-primary text-white text-xs font-semibold">Сохранить текст</button>
-                </div>
+                ${ownerOnlyEditorHtml}
             `;
             if (window.lucide) window.lucide.createIcons();
         }
@@ -1871,14 +1927,51 @@
             document.getElementById('article-editor-box')?.classList.toggle('hidden');
         };
 
+        window.insertSubheadingIntoArticleEditor = function() {
+            const ta = document.getElementById('article-custom-textarea');
+            if (!ta) return;
+            const snippet = '\n\n## Новый подзаголовок\n\n';
+            const pos = ta.selectionStart || ta.value.length;
+            ta.value = ta.value.slice(0, pos) + snippet + ta.value.slice(pos);
+            ta.focus();
+        };
+
+        window.insertImageIntoArticleEditor = function(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const maxW = 760;
+                    const scale = Math.min(1, maxW / img.width);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+                    const ta = document.getElementById('article-custom-textarea');
+                    if (ta) {
+                        const snippet = `\n\n![Иллюстрация](${dataUrl})\n\n`;
+                        const pos = ta.selectionStart || ta.value.length;
+                        ta.value = ta.value.slice(0, pos) + snippet + ta.value.slice(pos);
+                        ta.focus();
+                    }
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+            input.value = '';
+        };
+
         window.saveCustomArticleText = async function(postId) {
             const val = document.getElementById('article-custom-textarea')?.value.trim();
             if (!val) return;
             customArticleBodies[postId] = val;
             if (db && currentUser) {
                 try {
-                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'article_bodies'), {
-                        bodiesJson: JSON.stringify(customArticleBodies), updatedAt: new Date().toISOString()
+                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'article_bodies', postId), {
+                        body: val, updatedAt: new Date().toISOString()
                     });
                 } catch (e) {}
             }
@@ -2156,7 +2249,43 @@
             renderAdminHQ();
         };
 
-        // 11. АДМИНКА `/admin`
+        // 11. АДМИНКА `/admin` И ГЕНЕРАЦИЯ SITEMAP.XML
+        window.downloadFreshSitemapXml = function() {
+            const today = getMoscowDateKey();
+            const urls = [
+                { loc: 'https://lovecodeplay.ru/', changefreq: 'weekly', priority: '1.0' },
+                { loc: 'https://lovecodeplay.ru/tariffs', changefreq: 'monthly', priority: '0.8' },
+                { loc: 'https://lovecodeplay.ru/gift', changefreq: 'monthly', priority: '0.8' },
+                { loc: 'https://lovecodeplay.ru/sample-tale', changefreq: 'monthly', priority: '0.8' },
+                { loc: 'https://lovecodeplay.ru/fears', changefreq: 'monthly', priority: '0.8' },
+                { loc: 'https://lovecodeplay.ru/siblings', changefreq: 'monthly', priority: '0.8' },
+                { loc: 'https://lovecodeplay.ru/courage', changefreq: 'monthly', priority: '0.8' },
+                { loc: 'https://lovecodeplay.ru/hero', changefreq: 'monthly', priority: '0.8' },
+                { loc: 'https://lovecodeplay.ru/night', changefreq: 'monthly', priority: '0.8' },
+                { loc: 'https://lovecodeplay.ru/caprizy', changefreq: 'monthly', priority: '0.8' },
+                { loc: 'https://lovecodeplay.ru/blog', changefreq: 'weekly', priority: '0.8' }
+            ];
+            PROJECTS_DATA.forEach(p => {
+                urls.push({
+                    loc: `https://lovecodeplay.ru/project/${p.slug}`,
+                    changefreq: p.status === 'mvp' ? 'weekly' : 'monthly',
+                    priority: p.slug === 'magic-of-calm' ? '0.9' : (p.status === 'mvp' ? '0.7' : '0.6')
+                });
+            });
+            DZEN_POSTS.filter(post => post.type === 'Статья').forEach(post => {
+                urls.push({ loc: `https://lovecodeplay.ru/blog/${post.id}`, changefreq: 'monthly', priority: '0.6' });
+            });
+
+            const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+                urls.map(u => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`).join('\n') +
+                `\n</urlset>\n`;
+
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([xml], { type: 'application/xml;charset=utf-8;' }));
+            a.download = 'sitemap.xml';
+            a.click();
+        };
+
         window.signInOwnerWithGoogle = async function() {
             const msg = document.getElementById('admin-auth-msg');
             if (!auth) { window.claimOwnerInPreview(); return; }
@@ -2571,12 +2700,20 @@
                             const gtmSnap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'hq_gtm_matrix'));
                             if (gtmSnap.exists() && gtmSnap.data().stateJson) gtmState = JSON.parse(gtmSnap.data().stateJson);
 
-                            const bodiesSnap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'article_bodies'));
-                            if (bodiesSnap.exists() && bodiesSnap.data().bodiesJson) {
-                                customArticleBodies = JSON.parse(bodiesSnap.data().bodiesJson);
-                                if (!document.getElementById('view-article').classList.contains('hidden') && currentArticlePostId) renderDedicatedArticlePage(currentArticlePostId);
+                            const legacyBodiesSnap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'article_bodies'));
+                            if (legacyBodiesSnap.exists() && legacyBodiesSnap.data().bodiesJson) {
+                                Object.assign(customArticleBodies, JSON.parse(legacyBodiesSnap.data().bodiesJson));
                             }
                         } catch (e) {}
+
+                        onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'article_bodies'), (snap) => {
+                            snap.forEach(d => {
+                                if (d.data()?.body) customArticleBodies[d.id] = d.data().body;
+                            });
+                            if (!document.getElementById('view-article').classList.contains('hidden') && currentArticlePostId) {
+                                renderDedicatedArticlePage(currentArticlePostId);
+                            }
+                        }, () => {});
 
                         onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'leads'), (snap) => {
                             const arr = [];
